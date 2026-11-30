@@ -1,6 +1,6 @@
 # RepoPilot — Durable Repository Agent
 
-[![CI](https://github.com/yhl0211/repopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/yhl0211/repopilot/actions/workflows/ci.yml)
+[![CI](https://github.com/MeandmySandcastle/repopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/MeandmySandcastle/repopilot/actions/workflows/ci.yml)
 
 在线演示：<https://durable-repo-agent.like-algebra.workers.dev>
 
