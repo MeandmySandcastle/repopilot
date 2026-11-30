@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/MeandmySandcastle/repopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/MeandmySandcastle/repopilot/actions/workflows/ci.yml)
 
-在线演示：<https://durable-repo-agent.like-algebra.workers.dev>
+公开代码：<https://github.com/MeandmySandcastle/repopilot>  
+在线演示：<https://durable-repo-agent.like-algebra.workers.dev>  
+真实写入沙箱：<https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1>
 
 RepoPilot 是一个面向 GitHub 仓库的可恢复协作 Agent。它把 webhook 事件变成持久 Ticket，调用受限的只读工具收集证据，生成结构化诊断；外部写入必须经过人工审批，并由 Transactional Outbox 在重试和崩溃恢复时抑制重复评论。
 
@@ -100,6 +102,15 @@ npm run eval:heldout     # 对四个冻结的陌生公开仓库执行 live 读�
 | 回归测试 | - | 10 个文件、51 项通过 | 覆盖函数、状态机、写入去重和故障路径 |
 
 Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任务上下文 SHA-256；比较脚本会拒绝不同输入的结果。表中 100% 仅指冻结的本地确定性用例。
+
+### 真实 GitHub 写入证据
+
+在独立公开沙箱 Issue 中，验证脚本使用真实 GitHub REST API 连续执行两次相同逻辑动作：首次创建评论，第二次通过隐藏的稳定 `effect_key` 找回同一 comment，最终远端评论数保持为 1。
+
+- [沙箱 Issue](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1)
+- [真实 Publisher 生成的评论](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1#issuecomment-7282387139)
+- 原始验证结果：`artifacts/github-sandbox-write.json`
+- 陌生仓库原始评测：`evals/results/heldout-live-latest.json`
 
 ## 关键目录
 

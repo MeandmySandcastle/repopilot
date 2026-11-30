@@ -25,3 +25,5 @@ npm run verify:github-write
 ```
 
 脚本输出会保存到 `artifacts/github-sandbox-write.json`，文件只记录仓库、Issue、comment URL 和去重结果，不保存 Token。
+
+2026-11-30 的公开验证结果：首次调用 `deduplicated=false`，第二次调用 `deduplicated=true`，两次返回同一个 comment id。可从[沙箱 Issue](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1)和[真实评论](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1#issuecomment-7282387139)复核。

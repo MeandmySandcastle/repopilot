@@ -1,0 +1,11 @@
+{
+  "verified_at": "2026-11-30T15:04:28.782Z",
+  "repository": "meandmysandcastle/repopilot-sandbox",
+  "issue_number": 1,
+  "effect_key": "github.comment:repopilot-staging:v1",
+  "first_call_deduplicated": false,
+  "second_call_deduplicated": true,
+  "same_remote_comment": true,
+  "issue_url": "https://github.com/meandmysandcastle/repopilot-sandbox/issues/1",
+  "comment_url": "https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1#issuecomment-7282387139"
+}

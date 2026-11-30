@@ -3,7 +3,7 @@
   "dataset": "repopilot-heldout-repositories-v1",
   "dataset_sha256": "8b76d1b75b3029698d8f7aad2da257c98a1416803d94ba467441f7dea19356eb",
   "frozen_at": "2026-11-30T20:45:00+08:00",
-  "evaluated_at": "2026-11-30T12:44:31.832Z",
+  "evaluated_at": "2026-11-30T15:06:14.679Z",
   "adapter": "HttpGitHubReadClient",
   "token_used": false,
   "summary": {
@@ -13,7 +13,7 @@
     "assertions": 16,
     "passed_assertions": 16,
     "assertion_pass_rate": 1,
-    "p95_latency_ms": 2181.58
+    "p95_latency_ms": 2143.31
   },
   "scope": "Live held-out repository adapter and evidence-reference evaluation. It does not measure LLM answer quality or repository write safety.",
   "results": [
@@ -32,11 +32,11 @@
           "ref": "main",
           "size": 1639,
           "truncated": false,
-          "latency_ms": 879.23
+          "latency_ms": 901.39
         },
         "issue_list": {
           "count": 4,
-          "latency_ms": 796.65,
+          "latency_ms": 762.81,
           "urls": [
             "https://github.com/pallets/flask/pull/5918",
             "https://github.com/pallets/flask/issues/6146",
@@ -48,11 +48,11 @@
           "number": 5918,
           "url": "https://github.com/pallets/flask/pull/5918",
           "state": "open",
-          "latency_ms": 505.6
+          "latency_ms": 479.02
         }
       },
       "errors": [],
-      "latency_ms": 2181.58,
+      "latency_ms": 2143.31,
       "passed": true
     },
     {
@@ -70,11 +70,11 @@
           "ref": "master",
           "size": 22830,
           "truncated": false,
-          "latency_ms": 463.76
+          "latency_ms": 529.71
         },
         "issue_list": {
           "count": 5,
-          "latency_ms": 718.94,
+          "latency_ms": 575.17,
           "urls": [
             "https://github.com/fastapi/fastapi/pull/16572",
             "https://github.com/fastapi/fastapi/pull/16802",
@@ -87,11 +87,11 @@
           "number": 16572,
           "url": "https://github.com/fastapi/fastapi/pull/16572",
           "state": "open",
-          "latency_ms": 477.36
+          "latency_ms": 454.37
         }
       },
       "errors": [],
-      "latency_ms": 1660.14,
+      "latency_ms": 1559.32,
       "passed": true
     },
     {
@@ -109,28 +109,28 @@
           "ref": "main",
           "size": 8317,
           "truncated": false,
-          "latency_ms": 362.42
+          "latency_ms": 357.22
         },
         "issue_list": {
           "count": 5,
-          "latency_ms": 617.66,
+          "latency_ms": 633.58,
           "urls": [
-            "https://github.com/modelcontextprotocol/typescript-sdk/issues/3253",
-            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3181",
-            "https://github.com/modelcontextprotocol/typescript-sdk/pull/2842",
-            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3146",
-            "https://github.com/modelcontextprotocol/typescript-sdk/issues/2464"
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3256",
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3257",
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3255",
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3254",
+            "https://github.com/modelcontextprotocol/typescript-sdk/issues/3253"
           ]
         },
         "issue_detail": {
-          "number": 3253,
-          "url": "https://github.com/modelcontextprotocol/typescript-sdk/issues/3253",
+          "number": 3256,
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3256",
           "state": "open",
-          "latency_ms": 890.88
+          "latency_ms": 462.02
         }
       },
       "errors": [],
-      "latency_ms": 1871,
+      "latency_ms": 1452.88,
       "passed": true
     },
     {
@@ -148,28 +148,28 @@
           "ref": "main",
           "size": 58395,
           "truncated": false,
-          "latency_ms": 488.77
+          "latency_ms": 489.36
         },
         "issue_list": {
           "count": 5,
-          "latency_ms": 575.6,
+          "latency_ms": 769.08,
           "urls": [
-            "https://github.com/langfuse/langfuse/pull/21157",
-            "https://github.com/langfuse/langfuse/pull/21102",
-            "https://github.com/langfuse/langfuse/pull/21153",
+            "https://github.com/langfuse/langfuse/pull/20962",
+            "https://github.com/langfuse/langfuse/pull/21078",
             "https://github.com/langfuse/langfuse/pull/21155",
-            "https://github.com/langfuse/langfuse/pull/21171"
+            "https://github.com/langfuse/langfuse/pull/21176",
+            "https://github.com/langfuse/langfuse/pull/17383"
           ]
         },
         "issue_detail": {
-          "number": 21157,
-          "url": "https://github.com/langfuse/langfuse/pull/21157",
+          "number": 20962,
+          "url": "https://github.com/langfuse/langfuse/pull/20962",
           "state": "open",
-          "latency_ms": 656.18
+          "latency_ms": 496.25
         }
       },
       "errors": [],
-      "latency_ms": 1720.66,
+      "latency_ms": 1754.81,
       "passed": true
     }
   ]
