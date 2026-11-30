@@ -248,12 +248,13 @@ export class ActionStore {
     leaseToken: string,
     reason: string,
     nowMs = Date.now(),
+    permanent = false,
   ) {
     return this.storage.transactionSync(() => {
       const current = this.requireLease(outboxId, leaseToken);
       const attemptCount = Number(current.attempt_count);
       const maxAttempts = Number(current.max_attempts);
-      const deadLetter = attemptCount >= maxAttempts;
+      const deadLetter = permanent || attemptCount >= maxAttempts;
       const now = new Date(nowMs).toISOString();
       const nextAttemptAt = deadLetter
         ? null

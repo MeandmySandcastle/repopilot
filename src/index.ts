@@ -660,7 +660,16 @@ export class RepositoryAgent extends DurableObject<Env> {
     try {
       const outbox = this.actions.markDelivering(outboxId);
       const action = JSON.parse(String(outbox.payload_json)) as CommentAction;
-      const published = await this.publishComment(String(outbox.effect_key), action);
+      let published: GitHubPublishResult;
+      try {
+        published = await this.publishComment(String(outbox.effect_key), action);
+      } catch (error) {
+        this.actions.markUncertain(
+          outboxId,
+          error instanceof Error ? error.message : "github_publish_failed",
+        );
+        throw error;
+      }
       if (simulateLostResponse && Number(outbox.attempt_count) === 1) {
         const uncertain = this.actions.markUncertain(
           outboxId,
@@ -740,11 +749,18 @@ export class RepositoryAgent extends DurableObject<Env> {
         published = await this.publishComment(String(claimed.effect_key), action);
       } catch (error) {
         const reason = error instanceof Error ? error.message : "github_publish_failed";
-        const failed = this.actions.markDispatchFailure(outboxId, leaseToken, reason, nowMs);
+        const retryable = error instanceof GitHubPublishError ? error.retryable : true;
+        const failed = this.actions.markDispatchFailure(
+          outboxId,
+          leaseToken,
+          reason,
+          nowMs,
+          !retryable,
+        );
         return json(
           {
             error: error instanceof GitHubPublishError ? error.code : "github_publish_failed",
-            retryable: error instanceof GitHubPublishError ? error.retryable : true,
+            retryable,
             outbox: failed,
           },
           { status: 503 },
