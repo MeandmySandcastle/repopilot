@@ -1,0 +1,27 @@
+# GitHub 写入安全边界
+
+RepoPilot 的真实写入只支持 `github.comment`，并且必须先经过结构化草稿、人工审批、action hash 校验和 Transactional Outbox。运行时还需要同时满足以下条件：
+
+1. `GITHUB_WRITE_MODE=http`；
+2. 目标仓库完整匹配 `GITHUB_WRITE_REPOSITORIES` 白名单；
+3. `GITHUB_WRITE_TOKEN` 对目标仓库具有最小的 Issues write 权限；
+4. Outbox 使用同一个稳定 `effect_key` 重试。
+
+Publisher 在评论正文末尾加入不可见标记：
+
+```html
+<!-- repopilot-effect:<effect_key> -->
+```
+
+每次 POST 前会分页读取已有评论并对账。若已经找到同一标记，则返回现有 comment id 和 URL，不再次写入。这样可以处理“GitHub 已接受评论，但调用方没有收到响应”的不确定窗口。若评论超过安全对账上限，Publisher 会拒绝继续写入。
+
+公开演示固定使用 `GITHUB_WRITE_MODE=fixture`，因此不会触达真实仓库。真实验证只在 `yhl0211/repopilot-sandbox` 执行，验证脚本会连续调用两次并断言第二次命中已有 comment。
+
+```powershell
+$env:GITHUB_WRITE_TOKEN = '<fine-grained sandbox token>'
+$env:GITHUB_WRITE_REPOSITORY = 'yhl0211/repopilot-sandbox'
+$env:GITHUB_WRITE_ISSUE = '1'
+npm run verify:github-write
+```
+
+脚本输出会保存到 `artifacts/github-sandbox-write.json`，文件只记录仓库、Issue、comment URL 和去重结果，不保存 Token。

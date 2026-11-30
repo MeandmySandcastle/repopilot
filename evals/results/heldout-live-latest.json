@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "dataset": "repopilot-heldout-repositories-v1",
+  "dataset_sha256": "8b76d1b75b3029698d8f7aad2da257c98a1416803d94ba467441f7dea19356eb",
+  "frozen_at": "2026-11-30T20:45:00+08:00",
+  "evaluated_at": "2026-11-30T12:44:31.832Z",
+  "adapter": "HttpGitHubReadClient",
+  "token_used": false,
+  "summary": {
+    "cases": 4,
+    "passed_cases": 4,
+    "case_pass_rate": 1,
+    "assertions": 16,
+    "passed_assertions": 16,
+    "assertion_pass_rate": 1,
+    "p95_latency_ms": 2181.58
+  },
+  "scope": "Live held-out repository adapter and evidence-reference evaluation. It does not measure LLM answer quality or repository write safety.",
+  "results": [
+    {
+      "id": "heldout-flask",
+      "repository": "pallets/flask",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "README.md",
+          "ref": "main",
+          "size": 1639,
+          "truncated": false,
+          "latency_ms": 879.23
+        },
+        "issue_list": {
+          "count": 4,
+          "latency_ms": 796.65,
+          "urls": [
+            "https://github.com/pallets/flask/pull/5918",
+            "https://github.com/pallets/flask/issues/6146",
+            "https://github.com/pallets/flask/pull/5665",
+            "https://github.com/pallets/flask/pull/5660"
+          ]
+        },
+        "issue_detail": {
+          "number": 5918,
+          "url": "https://github.com/pallets/flask/pull/5918",
+          "state": "open",
+          "latency_ms": 505.6
+        }
+      },
+      "errors": [],
+      "latency_ms": 2181.58,
+      "passed": true
+    },
+    {
+      "id": "heldout-fastapi",
+      "repository": "fastapi/fastapi",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "README.md",
+          "ref": "master",
+          "size": 22830,
+          "truncated": false,
+          "latency_ms": 463.76
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 718.94,
+          "urls": [
+            "https://github.com/fastapi/fastapi/pull/16572",
+            "https://github.com/fastapi/fastapi/pull/16802",
+            "https://github.com/fastapi/fastapi/pull/16621",
+            "https://github.com/fastapi/fastapi/pull/15813",
+            "https://github.com/fastapi/fastapi/pull/16424"
+          ]
+        },
+        "issue_detail": {
+          "number": 16572,
+          "url": "https://github.com/fastapi/fastapi/pull/16572",
+          "state": "open",
+          "latency_ms": 477.36
+        }
+      },
+      "errors": [],
+      "latency_ms": 1660.14,
+      "passed": true
+    },
+    {
+      "id": "heldout-mcp-typescript",
+      "repository": "modelcontextprotocol/typescript-sdk",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "README.md",
+          "ref": "main",
+          "size": 8317,
+          "truncated": false,
+          "latency_ms": 362.42
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 617.66,
+          "urls": [
+            "https://github.com/modelcontextprotocol/typescript-sdk/issues/3253",
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3181",
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/2842",
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3146",
+            "https://github.com/modelcontextprotocol/typescript-sdk/issues/2464"
+          ]
+        },
+        "issue_detail": {
+          "number": 3253,
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/issues/3253",
+          "state": "open",
+          "latency_ms": 890.88
+        }
+      },
+      "errors": [],
+      "latency_ms": 1871,
+      "passed": true
+    },
+    {
+      "id": "heldout-langfuse",
+      "repository": "langfuse/langfuse",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "README.md",
+          "ref": "main",
+          "size": 58395,
+          "truncated": false,
+          "latency_ms": 488.77
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 575.6,
+          "urls": [
+            "https://github.com/langfuse/langfuse/pull/21157",
+            "https://github.com/langfuse/langfuse/pull/21102",
+            "https://github.com/langfuse/langfuse/pull/21153",
+            "https://github.com/langfuse/langfuse/pull/21155",
+            "https://github.com/langfuse/langfuse/pull/21171"
+          ]
+        },
+        "issue_detail": {
+          "number": 21157,
+          "url": "https://github.com/langfuse/langfuse/pull/21157",
+          "state": "open",
+          "latency_ms": 656.18
+        }
+      },
+      "errors": [],
+      "latency_ms": 1720.66,
+      "passed": true
+    }
+  ]
+}

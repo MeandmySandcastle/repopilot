@@ -1,0 +1,19 @@
+WEBHOOK_SECRET=replace-with-a-long-random-secret
+ALLOWED_SENDERS=yhl0211
+AGENT_LOGIN=repopilot
+MODEL_MODE=local-demo
+# Switch MODEL_MODE to glm and set the two values below for a real model run.
+GLM_API_KEY=replace-with-your-glm-key
+GLM_MODEL=glm-5.3-flash
+GITHUB_READ_MODE=fixture
+# Set GITHUB_READ_MODE=http for live GitHub REST reads. Keep this token read-only.
+GITHUB_TOKEN=replace-with-a-read-only-github-token
+# Keep fixture for the public demo. Use http only in an isolated staging environment.
+GITHUB_WRITE_MODE=fixture
+GITHUB_WRITE_TOKEN=replace-with-a-fine-grained-token-limited-to-the-sandbox-repository
+GITHUB_WRITE_REPOSITORIES=yhl0211/repopilot-sandbox
+# Optional. Configure both keys or neither; telemetry failure does not block Agent work.
+LANGFUSE_PUBLIC_KEY=
+LANGFUSE_SECRET_KEY=
+LANGFUSE_BASE_URL=https://cloud.langfuse.com
+LANGFUSE_TIMEOUT_MS=1500

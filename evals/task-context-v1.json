@@ -1,0 +1,18 @@
+{
+  "27": {
+    "subjectTitle": "Windows cache failure",
+    "body": "Windows CI fails after checkout"
+  },
+  "28": {
+    "subjectTitle": "Where is installation documented?",
+    "body": "Please answer from README.md"
+  },
+  "29": {
+    "subjectTitle": "CI path regression",
+    "body": "Investigate failing checks"
+  },
+  "30": {
+    "subjectTitle": "General repository question",
+    "body": "Clarify the issue"
+  }
+}

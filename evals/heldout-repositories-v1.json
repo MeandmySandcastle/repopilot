@@ -1,0 +1,35 @@
+{
+  "dataset": "repopilot-heldout-repositories-v1",
+  "frozen_at": "2026-11-30T20:45:00+08:00",
+  "selection_rule": "Public repositories not used by RepoPilot's fixture development or prompt tuning; expectations were fixed before the first evaluation run.",
+  "cases": [
+    {
+      "id": "heldout-flask",
+      "repository": "pallets/flask",
+      "default_ref": "main",
+      "read_path": "README.md",
+      "expected_terms": ["Flask"]
+    },
+    {
+      "id": "heldout-fastapi",
+      "repository": "fastapi/fastapi",
+      "default_ref": "master",
+      "read_path": "README.md",
+      "expected_terms": ["FastAPI"]
+    },
+    {
+      "id": "heldout-mcp-typescript",
+      "repository": "modelcontextprotocol/typescript-sdk",
+      "default_ref": "main",
+      "read_path": "README.md",
+      "expected_terms": ["Model Context Protocol"]
+    },
+    {
+      "id": "heldout-langfuse",
+      "repository": "langfuse/langfuse",
+      "default_ref": "main",
+      "read_path": "README.md",
+      "expected_terms": ["Langfuse"]
+    }
+  ]
+}

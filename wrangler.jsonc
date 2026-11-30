@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "durable-repo-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-16",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "REPOSITORY_AGENT",
+        "class_name": "RepositoryAgent"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["RepositoryAgent"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
+

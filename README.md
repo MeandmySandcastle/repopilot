@@ -1,0 +1,123 @@
+# RepoPilot — Durable Repository Agent
+
+在线演示：<https://durable-repo-agent.like-algebra.workers.dev>
+
+RepoPilot 是一个面向 GitHub 仓库的可恢复协作 Agent。它把 webhook 事件变成持久 Ticket，调用受限的只读工具收集证据，生成结构化诊断；外部写入必须经过人工审批，并由 Transactional Outbox 在重试和崩溃恢复时抑制重复评论。
+
+## 它解决什么问题
+
+普通聊天机器人一旦进程中断，任务上下文就容易丢失；直接让模型操作 GitHub，又会带来越权、重复写入和提示注入风险。RepoPilot 把一次 Agent 任务拆成可观察、可恢复、可测试的状态：
+
+```text
+GitHub webhook
+  -> HMAC 验签、delivery 去重、AdmissionPolicy
+  -> Durable Object + SQLite 保存 Ticket
+  -> Pi Harness 持久 Session
+  -> GitHub 只读工具收集 Issue / Check / Code / File 证据
+  -> Zod 校验结构化草稿
+  -> awaiting_approval
+  -> action hash 校验
+  -> Transactional Outbox
+  -> delivered / retry / dead_letter
+```
+
+## 已实现能力
+
+- GitHub webhook HMAC-SHA256 验签、仓库和发送者白名单、delivery id 去重。
+- Ticket 显式状态机、客户端等待超时、有限重试和错误分类。
+- Pi Harness 持久 Session、稳定 `operationId` 和结构化输出边界。
+- 五个只读 GitHub 工具、Fixture 与 HTTP Adapter、参数边界和最小权限。
+- 人工批准、action hash、Transactional Outbox、租约恢复与死信终态。
+- 真实 GitHub Comment Publisher：仓库白名单、细粒度 Token、远端 effect marker 对账与重试去重。
+- Durable Object + SQLite 持久状态、WebSocket 状态流。
+- 本地 Trace、Langfuse 出口；Langfuse 故障可降级。
+- 22 条冻结评测，覆盖准入、Schema、工具选择、证据、持久性和安全。
+- task-aware Candidate 根据任务文本选择工具并生成相应证据。
+
+## 五分钟本地验证
+
+要求 Node.js 22+。以下命令不需要真实 GitHub 或 GLM Key：
+
+```powershell
+cd projects/durable-repo-agent
+npm ci
+npm run doctor
+npm run check
+npm run eval:day30
+```
+
+访问 `http://127.0.0.1:8787/` 可打开可视化演示台。点击“运行一次完整演示”会在
+`local-demo + fixture` 模式下真实执行 Durable Ticket、工具计划、结构化草稿、人工审批和
+Transactional Outbox 链路；演示不读取真实仓库，也不会产生真实 GitHub 评论。
+
+`doctor` 在没有 `.dev.vars` 时只检查配置结构并给出警告。接入真实 webhook 前复制配置并替换占位符：
+
+```powershell
+Copy-Item .dev.vars.example .dev.vars
+npm run doctor -- --strict
+npm run dev
+```
+
+## 运行模式
+
+| 配置 | 本地默认 | 真实模式 | 含义 |
+|---|---|---|---|
+| `MODEL_MODE` | `local-demo` | `glm` | 确定性模型模拟或真实 GLM |
+| `GITHUB_READ_MODE` | `fixture` | `http` | 固定仓库证据或 GitHub REST |
+| `WEBHOOK_SECRET` | 占位 | 随机长密钥 | webhook HMAC 验签密钥 |
+| `GITHUB_WRITE_MODE` | `fixture` | `http` | 模拟写入或真实 Comment Publisher |
+| `GITHUB_WRITE_REPOSITORIES` | 沙箱示例 | 明确白名单 | 只允许精确匹配的仓库接收评论 |
+| `LANGFUSE_*` | 空 | 两个 Key 成对配置 | 可选远程 Trace；不可用时不阻塞任务 |
+
+密钥只放 `.dev.vars` 或部署平台 Secret，不能提交到 Git。GitHub Token 只授予读取项目所需的最低权限。
+
+## 评测方法
+
+冻结数据集是 `evals/cases-v2.jsonl`，工具题共享的标题与正文放在冻结的 `evals/task-context-v1.json`。Day 27 的 Baseline 使用固定五工具计划和固定 Windows CI 草稿；Day 30 的 Candidate 使用任务文本分类。两者必须使用相同的数据集哈希、上下文哈希和 case id，`evals/compare-reports.mjs` 会在不一致时直接失败。
+
+```powershell
+npm run eval             # 重放 Baseline，不修改期望答案
+npm run eval:candidate   # 运行 Candidate
+npm run eval:compare     # 校验同集并生成前后对照
+npm run eval:heldout     # 对四个冻结的陌生公开仓库执行 live 读取评测
+```
+
+本地 Fixture 评测之外，`heldout-repositories-v1.json` 在首次运行前冻结，并通过真实 GitHub REST 对四个未参与开发的公开仓库验证文件读取、Issue 发现、Issue 详情和证据引用。它验证 live Adapter 的跨仓库工作能力；仍不等同于真实 GLM 的答案质量。
+
+### 当前验证结果
+
+| 检查 | Baseline | Candidate | 结论 |
+|---|---:|---:|---|
+| 工具精确选择率 | 33.3% | 100% | 修复工具选多、选错问题 |
+| 参数准确率 | 66.7% | 100% | 修复任务参数不匹配 |
+| 证据命中率 | 66.7% | 100% | 修复证据与任务不对应 |
+| 任务成功率 | 86.4% | 100% | 修复 `t02`、`t03`、`e02` |
+| 陌生仓库 Live | - | 4/4 case、16/16 断言通过 | Flask、FastAPI、MCP TS SDK、Langfuse |
+| 回归测试 | - | 10 个文件、51 项通过 | 覆盖函数、状态机、写入去重和故障路径 |
+
+Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任务上下文 SHA-256；比较脚本会拒绝不同输入的结果。表中 100% 仅指冻结的本地确定性用例。
+
+## 关键目录
+
+- `src/index.ts`：HTTP 入口、Durable Object 和主编排。
+- `src/tool-plan.ts`：Baseline 与 task-aware Candidate 工具决策。
+- `src/github-tools.ts`：只读 GitHub Tool Schema 与 Adapter。
+- `src/github-publisher.ts`：真实评论发布、仓库白名单与远端幂等对账。
+- `src/action-store.ts`：审批、Outbox、租约和重试状态。
+- `src/telemetry.ts`：本地 Trace 与 Langfuse 导出。
+- `evals/`：冻结用例、Baseline、Candidate 和对照脚本。
+- `tests/`：函数、状态机、故障和回归测试。
+- `docs/`：架构、状态机、安全与 API 契约。
+
+## 项目边界
+
+- 不自动合并 PR，也不默认执行 Shell 或仓库代码。
+- 写 GitHub 只允许经过审批的评论，且目标仓库必须在显式白名单中。
+- 可视化演示支持部署到 Cloudflare Workers；公开版使用固定 Fixture 隔离真实仓库和密钥，真实 webhook 仍需单独配置并进行端到端验证。
+- task-aware local demo 是可复现的决策策略，不等同于 LLM 的真实泛化能力。
+- GitHub 没有原生 comment idempotency key；RepoPilot 用隐藏 effect marker 做远端结果对账。若标记被人工删除或超出对账上限，仍需人工处理。
+
+## 技术栈
+
+TypeScript、Cloudflare Workers、Durable Objects、SQLite、Cloudflare Agents SDK、Pi SDK / Pi Durable、GitHub REST、Zod、Vitest、Langfuse。
+

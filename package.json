@@ -1,0 +1,36 @@
+{
+  "name": "durable-repo-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "node --experimental-strip-types evals/run-baseline.mjs",
+    "eval:candidate": "node --experimental-strip-types evals/run-candidate.mjs",
+    "eval:compare": "node evals/compare-reports.mjs",
+    "eval:heldout": "tsx evals/run-heldout-live.mjs",
+    "eval:day30": "npm run eval:candidate && npm run eval:compare",
+    "verify:github-write": "tsx scripts/verify-github-write.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@earendil-works/chord": "1.5.2",
+    "@earendil-works/pi-ai": "1.5.2",
+    "@earendil-works/pi-durable": "1.5.2",
+    "@earendil-works/pi-schema": "1.5.2",
+    "agents": "0.33.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261116.1",
+    "@types/node": "26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0",
+    "wrangler": "4.162.0"
+  }
+}

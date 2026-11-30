@@ -1,0 +1,407 @@
+export type CommentAction = {
+  type: "github.comment";
+  repository: string;
+  issueNumber: number;
+  body: string;
+};
+
+export type ApprovalDecision = "approve" | "deny";
+
+export const OUTBOX_MAX_ATTEMPTS = 3;
+
+export function computeOutboxRetryDelayMs(attemptCount: number): number {
+  return Math.min(30_000, 250 * 2 ** Math.max(0, attemptCount - 1));
+}
+
+export class ActionConflictError extends Error {
+  constructor(readonly code: string, message: string) {
+    super(message);
+  }
+}
+
+function canonicalize(value: unknown): string {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(canonicalize).join(",")}]`;
+  const record = value as Record<string, unknown>;
+  return `{${Object.keys(record)
+    .sort()
+    .map((key) => `${JSON.stringify(key)}:${canonicalize(record[key])}`)
+    .join(",")}}`;
+}
+
+export async function actionHash(action: CommentAction): Promise<string> {
+  const bytes = new TextEncoder().encode(canonicalize(action));
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return [...digest].map((value) => value.toString(16).padStart(2, "0")).join("");
+}
+
+export class ActionStore {
+  constructor(private readonly storage: DurableObjectStorage) {}
+
+  migrate(): void {
+    const sql = this.storage.sql;
+    sql.exec(`
+      CREATE TABLE IF NOT EXISTS approvals (
+        approval_id TEXT PRIMARY KEY,
+        ticket_id TEXT NOT NULL,
+        action_type TEXT NOT NULL,
+        action_payload_json TEXT NOT NULL,
+        action_hash TEXT NOT NULL,
+        status TEXT NOT NULL,
+        requested_at TEXT NOT NULL,
+        decided_at TEXT,
+        decided_by TEXT,
+        FOREIGN KEY (ticket_id) REFERENCES tickets(ticket_id),
+        UNIQUE(ticket_id, action_hash)
+      )
+    `);
+    sql.exec(`
+      CREATE TABLE IF NOT EXISTS outbox (
+        outbox_id TEXT PRIMARY KEY,
+        approval_id TEXT NOT NULL UNIQUE,
+        effect_key TEXT NOT NULL UNIQUE,
+        action_type TEXT NOT NULL,
+        payload_json TEXT NOT NULL,
+        status TEXT NOT NULL,
+        attempt_count INTEGER NOT NULL DEFAULT 0,
+        max_attempts INTEGER NOT NULL DEFAULT 3,
+        next_attempt_at TEXT,
+        lease_owner TEXT,
+        lease_token TEXT,
+        lease_until TEXT,
+        remote_result_json TEXT,
+        last_error TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        FOREIGN KEY (approval_id) REFERENCES approvals(approval_id)
+      )
+    `);
+    this.ensureOutboxColumn("max_attempts", "INTEGER NOT NULL DEFAULT 3");
+    this.ensureOutboxColumn("next_attempt_at", "TEXT");
+    this.ensureOutboxColumn("lease_owner", "TEXT");
+    this.ensureOutboxColumn("lease_token", "TEXT");
+    this.ensureOutboxColumn("lease_until", "TEXT");
+    sql.exec(`
+      CREATE TABLE IF NOT EXISTS simulated_github_comments (
+        effect_key TEXT PRIMARY KEY,
+        remote_comment_id TEXT NOT NULL,
+        repository TEXT NOT NULL,
+        issue_number INTEGER NOT NULL,
+        body TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      )
+    `);
+    sql.exec("CREATE INDEX IF NOT EXISTS idx_approvals_ticket ON approvals(ticket_id)");
+    sql.exec("CREATE INDEX IF NOT EXISTS idx_outbox_status ON outbox(status)");
+    sql.exec(
+      "CREATE INDEX IF NOT EXISTS idx_outbox_dispatch ON outbox(status, next_attempt_at, lease_until, created_at)",
+    );
+  }
+
+  createCommentApproval(ticketId: string, action: CommentAction, hash: string) {
+    return this.storage.transactionSync(() => {
+      const existing = this.storage.sql
+        .exec<Record<string, SqlStorageValue>>(
+          "SELECT * FROM approvals WHERE ticket_id = ? AND action_hash = ?",
+          ticketId,
+          hash,
+        )
+        .toArray()[0];
+      if (existing) return { deduplicated: true, approval: existing };
+
+      const ticket = this.storage.sql
+        .exec<Record<string, SqlStorageValue>>("SELECT ticket_id FROM tickets WHERE ticket_id = ?", ticketId)
+        .toArray()[0];
+      if (!ticket) throw new ActionConflictError("ticket_not_found", "Ticket does not exist.");
+
+      const approvalId = `apr_${crypto.randomUUID()}`;
+      const now = new Date().toISOString();
+      this.storage.sql.exec(
+        `INSERT INTO approvals
+          (approval_id, ticket_id, action_type, action_payload_json, action_hash, status, requested_at)
+         VALUES (?, ?, 'github.comment', ?, ?, 'pending', ?)`,
+        approvalId,
+        ticketId,
+        JSON.stringify(action),
+        hash,
+        now,
+      );
+      return { deduplicated: false, approval: this.getApproval(approvalId)! };
+    });
+  }
+
+  decideApproval(
+    approvalId: string,
+    decision: ApprovalDecision,
+    actor: string,
+    suppliedHash: string,
+  ) {
+    return this.storage.transactionSync(() => {
+      const approval = this.getApproval(approvalId);
+      if (!approval) throw new ActionConflictError("approval_not_found", "Approval does not exist.");
+      if (approval.action_hash !== suppliedHash) {
+        throw new ActionConflictError(
+          "approval_mismatch",
+          "The approved hash does not match the current action payload.",
+        );
+      }
+
+      if (approval.status !== "pending") {
+        return {
+          deduplicated: true,
+          approval,
+          outbox: this.getOutboxByApproval(approvalId) ?? null,
+        };
+      }
+
+      const now = new Date().toISOString();
+      const status = decision === "approve" ? "approved" : "denied";
+      this.storage.sql.exec(
+        `UPDATE approvals SET status = ?, decided_at = ?, decided_by = ? WHERE approval_id = ?`,
+        status,
+        now,
+        actor,
+        approvalId,
+      );
+
+      let outbox: Record<string, SqlStorageValue> | null = null;
+      if (decision === "approve") {
+        const outboxId = `out_${crypto.randomUUID()}`;
+        const effectKey = `github.comment:${approvalId}:${suppliedHash}`;
+        this.storage.sql.exec(
+          `INSERT INTO outbox
+            (outbox_id, approval_id, effect_key, action_type, payload_json, status, created_at, updated_at)
+           VALUES (?, ?, ?, 'github.comment', ?, 'pending', ?, ?)`,
+          outboxId,
+          approvalId,
+          effectKey,
+          approval.action_payload_json,
+          now,
+          now,
+        );
+        outbox = this.getOutbox(outboxId)!;
+      }
+      return { deduplicated: false, approval: this.getApproval(approvalId)!, outbox };
+    });
+  }
+
+  getApproval(approvalId: string): Record<string, SqlStorageValue> | undefined {
+    return this.storage.sql
+      .exec<Record<string, SqlStorageValue>>("SELECT * FROM approvals WHERE approval_id = ?", approvalId)
+      .toArray()[0];
+  }
+
+  getOutbox(outboxId: string): Record<string, SqlStorageValue> | undefined {
+    return this.storage.sql
+      .exec<Record<string, SqlStorageValue>>("SELECT * FROM outbox WHERE outbox_id = ?", outboxId)
+      .toArray()[0];
+  }
+
+  getOutboxByApproval(approvalId: string): Record<string, SqlStorageValue> | undefined {
+    return this.storage.sql
+      .exec<Record<string, SqlStorageValue>>("SELECT * FROM outbox WHERE approval_id = ?", approvalId)
+      .toArray()[0];
+  }
+
+  claimNext(workerId: string, nowMs = Date.now(), leaseMs = 5_000) {
+    return this.storage.transactionSync(() => {
+      const now = new Date(nowMs).toISOString();
+      const candidate = this.storage.sql
+        .exec<Record<string, SqlStorageValue>>(
+          `SELECT * FROM outbox
+           WHERE attempt_count < max_attempts
+             AND (
+               (status IN ('pending', 'uncertain') AND (next_attempt_at IS NULL OR next_attempt_at <= ?))
+               OR (status = 'leased' AND lease_until <= ?)
+             )
+           ORDER BY created_at, outbox_id
+           LIMIT 1`,
+          now,
+          now,
+        )
+        .toArray()[0];
+      if (!candidate) return null;
+
+      const leaseToken = crypto.randomUUID();
+      const leaseUntil = new Date(nowMs + Math.max(100, leaseMs)).toISOString();
+      this.storage.sql.exec(
+        `UPDATE outbox
+         SET status = 'leased',
+             lease_owner = ?,
+             lease_token = ?,
+             lease_until = ?,
+             attempt_count = attempt_count + 1,
+             updated_at = ?
+         WHERE outbox_id = ?`,
+        workerId,
+        leaseToken,
+        leaseUntil,
+        now,
+        candidate.outbox_id,
+      );
+      return this.getOutbox(String(candidate.outbox_id))!;
+    });
+  }
+
+  markDispatchFailure(
+    outboxId: string,
+    leaseToken: string,
+    reason: string,
+    nowMs = Date.now(),
+  ) {
+    return this.storage.transactionSync(() => {
+      const current = this.requireLease(outboxId, leaseToken);
+      const attemptCount = Number(current.attempt_count);
+      const maxAttempts = Number(current.max_attempts);
+      const deadLetter = attemptCount >= maxAttempts;
+      const now = new Date(nowMs).toISOString();
+      const nextAttemptAt = deadLetter
+        ? null
+        : new Date(nowMs + computeOutboxRetryDelayMs(attemptCount)).toISOString();
+      this.storage.sql.exec(
+        `UPDATE outbox
+         SET status = ?, next_attempt_at = ?, lease_owner = NULL, lease_token = NULL,
+             lease_until = NULL, last_error = ?, updated_at = ?
+         WHERE outbox_id = ?`,
+        deadLetter ? "dead_letter" : "pending",
+        nextAttemptAt,
+        reason,
+        now,
+        outboxId,
+      );
+      return this.getOutbox(outboxId)!;
+    });
+  }
+
+  markDispatchDelivered(outboxId: string, leaseToken: string, remoteResult: unknown) {
+    return this.storage.transactionSync(() => {
+      this.requireLease(outboxId, leaseToken);
+      const now = new Date().toISOString();
+      this.storage.sql.exec(
+        `UPDATE outbox
+         SET status = 'delivered', remote_result_json = ?, last_error = NULL,
+             next_attempt_at = NULL, lease_owner = NULL, lease_token = NULL,
+             lease_until = NULL, updated_at = ?
+         WHERE outbox_id = ?`,
+        JSON.stringify(remoteResult),
+        now,
+        outboxId,
+      );
+      return this.getOutbox(outboxId)!;
+    });
+  }
+
+  markDelivering(outboxId: string) {
+    return this.storage.transactionSync(() => {
+      const current = this.getOutbox(outboxId);
+      if (!current) throw new ActionConflictError("outbox_not_found", "Outbox item does not exist.");
+      if (current.status === "delivered") return current;
+      const now = new Date().toISOString();
+      this.storage.sql.exec(
+        `UPDATE outbox
+         SET status = 'delivering', attempt_count = attempt_count + 1, updated_at = ?
+         WHERE outbox_id = ?`,
+        now,
+        outboxId,
+      );
+      return this.getOutbox(outboxId)!;
+    });
+  }
+
+  publishFixtureComment(effectKey: string, action: CommentAction) {
+    return this.storage.transactionSync(() => {
+      const existing = this.storage.sql
+        .exec<Record<string, SqlStorageValue>>(
+          "SELECT * FROM simulated_github_comments WHERE effect_key = ?",
+          effectKey,
+        )
+        .toArray()[0];
+      if (existing) return { deduplicated: true, remote: existing };
+      const remoteCommentId = `fixture_comment_${crypto.randomUUID()}`;
+      const now = new Date().toISOString();
+      this.storage.sql.exec(
+        `INSERT INTO simulated_github_comments
+          (effect_key, remote_comment_id, repository, issue_number, body, created_at)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        effectKey,
+        remoteCommentId,
+        action.repository,
+        action.issueNumber,
+        action.body,
+        now,
+      );
+      return {
+        deduplicated: false,
+        remote: this.storage.sql
+          .exec<Record<string, SqlStorageValue>>(
+            "SELECT * FROM simulated_github_comments WHERE effect_key = ?",
+            effectKey,
+          )
+          .toArray()[0],
+      };
+    });
+  }
+
+  markUncertain(outboxId: string, reason: string) {
+    const now = new Date().toISOString();
+    this.storage.sql.exec(
+      `UPDATE outbox SET status = 'uncertain', last_error = ?, updated_at = ? WHERE outbox_id = ?`,
+      reason,
+      now,
+      outboxId,
+    );
+    return this.getOutbox(outboxId)!;
+  }
+
+  markDelivered(outboxId: string, remoteResult: unknown) {
+    const now = new Date().toISOString();
+    this.storage.sql.exec(
+      `UPDATE outbox
+       SET status = 'delivered', remote_result_json = ?, last_error = NULL,
+           next_attempt_at = NULL, lease_owner = NULL, lease_token = NULL,
+           lease_until = NULL, updated_at = ?
+       WHERE outbox_id = ?`,
+      JSON.stringify(remoteResult),
+      now,
+      outboxId,
+    );
+    return this.getOutbox(outboxId)!;
+  }
+
+  countFixtureComments(effectKey: string): number {
+    const row = this.storage.sql
+      .exec<Record<string, SqlStorageValue>>(
+        "SELECT COUNT(*) AS count FROM simulated_github_comments WHERE effect_key = ?",
+        effectKey,
+      )
+      .toArray()[0];
+    return typeof row?.count === "number" ? row.count : 0;
+  }
+
+  listOutbox(): Record<string, SqlStorageValue>[] {
+    return this.storage.sql
+      .exec<Record<string, SqlStorageValue>>("SELECT * FROM outbox ORDER BY created_at, outbox_id")
+      .toArray();
+  }
+
+  private requireLease(outboxId: string, leaseToken: string): Record<string, SqlStorageValue> {
+    const current = this.getOutbox(outboxId);
+    if (!current) throw new ActionConflictError("outbox_not_found", "Outbox item does not exist.");
+    if (current.status !== "leased" || current.lease_token !== leaseToken) {
+      throw new ActionConflictError(
+        "lease_lost",
+        "The worker no longer owns this Outbox lease; its result must be discarded.",
+      );
+    }
+    return current;
+  }
+
+  private ensureOutboxColumn(name: string, definition: string): void {
+    const columns = this.storage.sql
+      .exec<Record<string, SqlStorageValue>>("PRAGMA table_info(outbox)")
+      .toArray();
+    if (!columns.some((column) => column.name === name)) {
+      this.storage.sql.exec(`ALTER TABLE outbox ADD COLUMN ${name} ${definition}`);
+    }
+  }
+}
