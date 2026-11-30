@@ -5,6 +5,20 @@ export type CommentAction = {
   body: string;
 };
 
+export type DraftPrAction = {
+  type: "github.draft_pr";
+  repository: string;
+  base: string;
+  branch: string;
+  path: string;
+  content: string;
+  commitMessage: string;
+  title: string;
+  body: string;
+};
+
+export type RepositoryAction = CommentAction | DraftPrAction;
+
 export type ApprovalDecision = "approve" | "deny";
 
 export const OUTBOX_MAX_ATTEMPTS = 3;
@@ -29,7 +43,7 @@ function canonicalize(value: unknown): string {
     .join(",")}}`;
 }
 
-export async function actionHash(action: CommentAction): Promise<string> {
+export async function actionHash(action: RepositoryAction): Promise<string> {
   const bytes = new TextEncoder().encode(canonicalize(action));
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   return [...digest].map((value) => value.toString(16).padStart(2, "0")).join("");
@@ -99,6 +113,14 @@ export class ActionStore {
   }
 
   createCommentApproval(ticketId: string, action: CommentAction, hash: string) {
+    return this.createApproval(ticketId, action, hash);
+  }
+
+  createDraftPrApproval(ticketId: string, action: DraftPrAction, hash: string) {
+    return this.createApproval(ticketId, action, hash);
+  }
+
+  private createApproval(ticketId: string, action: RepositoryAction, hash: string) {
     return this.storage.transactionSync(() => {
       const existing = this.storage.sql
         .exec<Record<string, SqlStorageValue>>(
@@ -119,9 +141,10 @@ export class ActionStore {
       this.storage.sql.exec(
         `INSERT INTO approvals
           (approval_id, ticket_id, action_type, action_payload_json, action_hash, status, requested_at)
-         VALUES (?, ?, 'github.comment', ?, ?, 'pending', ?)`,
+         VALUES (?, ?, ?, ?, ?, 'pending', ?)`,
         approvalId,
         ticketId,
+        action.type,
         JSON.stringify(action),
         hash,
         now,
@@ -167,14 +190,16 @@ export class ActionStore {
       let outbox: Record<string, SqlStorageValue> | null = null;
       if (decision === "approve") {
         const outboxId = `out_${crypto.randomUUID()}`;
-        const effectKey = `github.comment:${approvalId}:${suppliedHash}`;
+        const actionType = String(approval.action_type);
+        const effectKey = `${actionType}:${approvalId}:${suppliedHash}`;
         this.storage.sql.exec(
           `INSERT INTO outbox
             (outbox_id, approval_id, effect_key, action_type, payload_json, status, created_at, updated_at)
-           VALUES (?, ?, ?, 'github.comment', ?, 'pending', ?, ?)`,
+           VALUES (?, ?, ?, ?, ?, 'pending', ?, ?)`,
           outboxId,
           approvalId,
           effectKey,
+          actionType,
           approval.action_payload_json,
           now,
           now,

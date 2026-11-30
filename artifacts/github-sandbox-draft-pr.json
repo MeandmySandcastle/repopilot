@@ -1,0 +1,12 @@
+{
+  "verified_at": "2026-11-30T16:07:35.506Z",
+  "repository": "meandmysandcastle/repopilot-sandbox",
+  "effect_key": "github.draft_pr:repopilot-staging:v1",
+  "first_call_deduplicated": true,
+  "second_call_deduplicated": true,
+  "same_remote_pull_request": true,
+  "pull_request_number": 2,
+  "pull_request_url": "https://github.com/MeandmySandcastle/repopilot-sandbox/pull/2",
+  "branch": "repopilot/draft-pr-staging-v1",
+  "path": "artifacts/repopilot-draft-pr-staging.md"
+}

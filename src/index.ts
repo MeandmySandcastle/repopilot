@@ -3,6 +3,8 @@ import { createRegistry, Harness } from "@earendil-works/pi-durable";
 import { PiHarness } from "agents/harness/pi";
 import { Lifecycle } from "agents/lifecycle";
 
+import { authorizeControlRequest, autoAnalyzeWebhooksEnabled } from "./control-auth";
+
 import {
   buildAnalysisPrompt,
   buildTaskAwareDemoDraft,
@@ -27,12 +29,19 @@ import {
   actionHash,
   type ApprovalDecision,
   type CommentAction,
+  type DraftPrAction,
+  type RepositoryAction,
 } from "./action-store";
 import {
   createGitHubCommentPublisher,
   GitHubPublishError,
   type GitHubPublishResult,
 } from "./github-publisher";
+import {
+  createGitHubDraftPrPublisher,
+  type GitHubDraftPrPublishResult,
+  validateDraftPrAction,
+} from "./github-draft-pr-publisher";
 import { TicketStore } from "./ticket-store";
 import { LangfuseOtlpExporter, TelemetryStore } from "./telemetry";
 import { DEMO_HTML } from "./demo-page";
@@ -61,6 +70,8 @@ export interface Env {
   LANGFUSE_SECRET_KEY?: string;
   LANGFUSE_BASE_URL?: string;
   LANGFUSE_TIMEOUT_MS?: string;
+  CONTROL_TOKEN?: string;
+  AUTO_ANALYZE_WEBHOOKS?: string;
 }
 
 function json(value: unknown, init: ResponseInit = {}): Response {
@@ -132,6 +143,11 @@ export class RepositoryAgent extends DurableObject<Env> {
   private readonly modelRuntime = new RepositoryModelRuntime(this.env);
   private readonly github = createGitHubReadClient(this.env.GITHUB_READ_MODE, this.env.GITHUB_TOKEN);
   private readonly githubPublisher = createGitHubCommentPublisher(
+    this.env.GITHUB_WRITE_MODE,
+    this.env.GITHUB_WRITE_TOKEN,
+    this.env.GITHUB_WRITE_REPOSITORIES,
+  );
+  private readonly githubDraftPrPublisher = createGitHubDraftPrPublisher(
     this.env.GITHUB_WRITE_MODE,
     this.env.GITHUB_WRITE_TOKEN,
     this.env.GITHUB_WRITE_REPOSITORIES,
@@ -218,7 +234,21 @@ export class RepositoryAgent extends DurableObject<Env> {
         decision: facts.decision,
       });
 
-      return json(result, { status: result.deduplicated ? 200 : 202 });
+      const autoAnalysisScheduled =
+        !result.deduplicated &&
+        Boolean(result.ticketId) &&
+        autoAnalyzeWebhooksEnabled(this.env.AUTO_ANALYZE_WEBHOOKS);
+      if (autoAnalysisScheduled) {
+        this.ctx.waitUntil(this.runWebhookAnalysis(String(result.ticketId)));
+      }
+
+      return json(
+        {
+          ...result,
+          autoAnalysis: autoAnalysisScheduled ? "scheduled" : "disabled",
+        },
+        { status: result.deduplicated ? 200 : 202 },
+      );
     }
 
     if (request.method === "GET" && url.pathname === "/tickets") {
@@ -275,6 +305,11 @@ export class RepositoryAgent extends DurableObject<Env> {
     const proposalMatch = url.pathname.match(/^\/tickets\/([^/]+)\/comment-proposal$/);
     if (proposalMatch && request.method === "POST") {
       return this.createCommentProposal(decodeURIComponent(proposalMatch[1]));
+    }
+
+    const draftPrProposalMatch = url.pathname.match(/^\/tickets\/([^/]+)\/draft-pr-proposal$/);
+    if (draftPrProposalMatch && request.method === "POST") {
+      return this.createDraftPrProposal(decodeURIComponent(draftPrProposalMatch[1]), request);
     }
 
     const memoryCandidateMatch = url.pathname.match(/^\/tickets\/([^/]+)\/memory-candidate$/);
@@ -508,6 +543,20 @@ export class RepositoryAgent extends DurableObject<Env> {
     );
   }
 
+  private async runWebhookAnalysis(ticketId: string): Promise<void> {
+    try {
+      await this.submitAnalysis(ticketId, true);
+    } catch (error) {
+      const binding = this.store.getAnalysisBinding(ticketId);
+      if (binding && !["completed", "failed", "blocked", "retry_wait"].includes(binding.state)) {
+        this.store.failAnalysis(
+          ticketId,
+          error instanceof Error ? error.message : "automatic_analysis_failed",
+        );
+      }
+    }
+  }
+
   private async runPublicDemo(): Promise<Response> {
     const deliveryId = `demo-${crypto.randomUUID()}`;
     const ingestion = this.store.ingest({
@@ -656,13 +705,65 @@ export class RepositoryAgent extends DurableObject<Env> {
     }
   }
 
+  private async createDraftPrProposal(ticketId: string, request: Request): Promise<Response> {
+    const ticket = this.store.getTicket(ticketId);
+    if (!ticket) return json({ error: "ticket_not_found" }, { status: 404 });
+    if (ticket.state !== "completed") {
+      return json(
+        {
+          error: "analysis_not_completed",
+          meaning: "A draft PR can only be proposed after structured analysis completes.",
+        },
+        { status: 409 },
+      );
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = (await request.json()) as Record<string, unknown>;
+    } catch {
+      return json({ error: "invalid_json" }, { status: 400 });
+    }
+    const required = ["base", "branch", "path", "content", "commitMessage", "title"] as const;
+    if (required.some((key) => typeof body[key] !== "string")) {
+      return json({ error: "draft_pr_fields_required", fields: required }, { status: 400 });
+    }
+
+    try {
+      const action = validateDraftPrAction({
+        type: "github.draft_pr",
+        repository: String(ticket.repository),
+        base: String(body.base),
+        branch: String(body.branch),
+        path: String(body.path),
+        content: String(body.content),
+        commitMessage: String(body.commitMessage),
+        title: String(body.title),
+        body: typeof body.body === "string" ? body.body : "",
+      });
+      const hash = await actionHash(action);
+      const result = this.actions.createDraftPrApproval(ticketId, action, hash);
+      return json(
+        {
+          ...result,
+          action,
+          actionHash: hash,
+          meaning: "The single-file draft PR is stored for review. No branch or PR exists yet.",
+        },
+        { status: result.deduplicated ? 200 : 201 },
+      );
+    } catch (error) {
+      return this.actionError(error);
+    }
+  }
+
   private async deliverOutbox(outboxId: string, simulateLostResponse: boolean): Promise<Response> {
     try {
       const outbox = this.actions.markDelivering(outboxId);
-      const action = JSON.parse(String(outbox.payload_json)) as CommentAction;
-      let published: GitHubPublishResult;
+      const action = JSON.parse(String(outbox.payload_json)) as RepositoryAction;
+      let published: GitHubPublishResult | GitHubDraftPrPublishResult;
       try {
-        published = await this.publishComment(String(outbox.effect_key), action);
+        published = await this.publishAction(String(outbox.effect_key), action);
       } catch (error) {
         this.actions.markUncertain(
           outboxId,
@@ -691,7 +792,7 @@ export class RepositoryAgent extends DurableObject<Env> {
         outbox: delivered,
         publisher: published,
       };
-      if (!this.githubPublisher) {
+      if (action.type === "github.comment" && !this.githubPublisher) {
         response.fixtureCommentCount = this.actions.countFixtureComments(String(outbox.effect_key));
       }
       return json(response);
@@ -743,10 +844,10 @@ export class RepositoryAgent extends DurableObject<Env> {
         );
       }
 
-      const action = JSON.parse(String(claimed.payload_json)) as CommentAction;
-      let published: GitHubPublishResult;
+      const action = JSON.parse(String(claimed.payload_json)) as RepositoryAction;
+      let published: GitHubPublishResult | GitHubDraftPrPublishResult;
       try {
-        published = await this.publishComment(String(claimed.effect_key), action);
+        published = await this.publishAction(String(claimed.effect_key), action);
       } catch (error) {
         const reason = error instanceof Error ? error.message : "github_publish_failed";
         const retryable = error instanceof GitHubPublishError ? error.retryable : true;
@@ -772,7 +873,7 @@ export class RepositoryAgent extends DurableObject<Env> {
         outbox: delivered,
         publisher: published,
       };
-      if (!this.githubPublisher) {
+      if (action.type === "github.comment" && !this.githubPublisher) {
         response.fixtureCommentCount = this.actions.countFixtureComments(String(claimed.effect_key));
       }
       return json(response);
@@ -798,6 +899,23 @@ export class RepositoryAgent extends DurableObject<Env> {
     };
   }
 
+  private async publishAction(
+    effectKey: string,
+    action: RepositoryAction,
+  ): Promise<GitHubPublishResult | GitHubDraftPrPublishResult> {
+    if (action.type === "github.comment") return this.publishComment(effectKey, action);
+    if (action.type === "github.draft_pr") {
+      if (!this.githubDraftPrPublisher) {
+        throw new GitHubPublishError(
+          "draft_pr_http_required",
+          "Draft PR actions are disabled in fixture write mode.",
+        );
+      }
+      return this.githubDraftPrPublisher.publish(effectKey, action as DraftPrAction);
+    }
+    throw new GitHubPublishError("unsupported_action_type", "The Outbox action type is unsupported.");
+  }
+
   private actionError(error: unknown): Response {
     if (error instanceof ActionConflictError) {
       return json(
@@ -806,9 +924,20 @@ export class RepositoryAgent extends DurableObject<Env> {
       );
     }
     if (error instanceof GitHubPublishError) {
+      const validationError =
+        error.code.startsWith("invalid_") ||
+        error.code === "empty_comment" ||
+        error.code === "draft_pr_fields_required";
       return json(
         { error: error.code, reason: error.message, retryable: error.retryable },
-        { status: error.code === "repository_not_allowed" ? 403 : 502 },
+        {
+          status:
+            error.code === "repository_not_allowed" || error.code === "github_write_forbidden"
+              ? 403
+              : validationError
+                ? 422
+                : 502,
+        },
       );
     }
     throw error;
@@ -980,6 +1109,10 @@ export default {
       const repository = `${decodeURIComponent(match[1])}/${decodeURIComponent(match[2])}`;
       if (request.method === "POST" && match[3] === "/webhooks/github") {
         return handleGitHubWebhook(request, env, repository);
+      }
+      const authorization = await authorizeControlRequest(request, env.CONTROL_TOKEN);
+      if (!authorization.authorized) {
+        return json({ error: authorization.error }, { status: authorization.status });
       }
       const id = env.REPOSITORY_AGENT.idFromName(repository.toLowerCase());
       const forwardedUrl = new URL(request.url);

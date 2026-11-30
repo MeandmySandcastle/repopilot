@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { HttpGitHubReadClient } from "../src/github-tools.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const datasetPath = join(here, "heldout-repositories-v1.json");
+const datasetPath = join(here, "heldout-repositories-v2.json");
 const datasetBytes = await readFile(datasetPath);
 const dataset = JSON.parse(datasetBytes.toString("utf8"));
 const datasetHash = createHash("sha256").update(datasetBytes).digest("hex");
@@ -31,6 +31,7 @@ for (const testCase of dataset.cases) {
     assertions: {},
     evidence: {},
     errors: [],
+    tasks: [],
   };
   try {
     const fileStarted = performance.now();
@@ -52,6 +53,12 @@ for (const testCase of dataset.cases) {
     result.assertions.expected_terms_present = testCase.expected_terms.every((term) =>
       file.content.toLowerCase().includes(term.toLowerCase()),
     );
+    result.tasks.push({
+      id: `${testCase.id}:identify-file`,
+      type: "file_identity",
+      passed: result.assertions.file_reference_matches && result.assertions.expected_terms_present,
+      reference: `${testCase.repository}/${testCase.read_path}@${testCase.default_ref}`,
+    });
 
     const listStarted = performance.now();
     const issues = await client.listIssues(testCase.repository, "open", 5);
@@ -63,6 +70,12 @@ for (const testCase of dataset.cases) {
         : [],
     };
     result.assertions.issue_list_nonempty = Array.isArray(issues) && issues.length > 0;
+    result.tasks.push({
+      id: `${testCase.id}:discover-issue`,
+      type: "issue_discovery",
+      passed: result.assertions.issue_list_nonempty,
+      references: result.evidence.issue_list.urls,
+    });
 
     const firstIssue = Array.isArray(issues)
       ? issues.find((issue) => Number.isSafeInteger(issue.number))
@@ -77,12 +90,35 @@ for (const testCase of dataset.cases) {
         latency_ms: elapsed(issueStarted),
       };
       result.assertions.issue_detail_matches = detail.number === firstIssue.number;
+      result.tasks.push({
+        id: `${testCase.id}:read-issue`,
+        type: "issue_detail",
+        passed: result.assertions.issue_detail_matches,
+        reference: detail.html_url,
+      });
     } else {
       result.assertions.issue_detail_matches = false;
       result.errors.push("No issue number was available for detail lookup.");
+      result.tasks.push({
+        id: `${testCase.id}:read-issue`,
+        type: "issue_detail",
+        passed: false,
+      });
     }
   } catch (error) {
-    result.errors.push(error instanceof Error ? error.message : String(error));
+    const message = error instanceof Error ? error.message : String(error);
+    result.errors.push(message);
+    const expectedTaskTypes = ["file_identity", "issue_discovery", "issue_detail"];
+    for (const type of expectedTaskTypes) {
+      if (!result.tasks.some((task) => task.type === type)) {
+        result.tasks.push({
+          id: `${testCase.id}:${type.replaceAll("_", "-")}`,
+          type,
+          passed: false,
+          error: message,
+        });
+      }
+    }
   }
   result.latency_ms = elapsed(started);
   result.passed =
@@ -92,8 +128,9 @@ for (const testCase of dataset.cases) {
 
 const latencies = results.map((result) => result.latency_ms);
 const assertionValues = results.flatMap((result) => Object.values(result.assertions));
+const taskValues = results.flatMap((result) => result.tasks);
 const report = {
-  schema_version: 1,
+  schema_version: 2,
   dataset: dataset.dataset,
   dataset_sha256: datasetHash,
   frozen_at: dataset.frozen_at,
@@ -107,10 +144,13 @@ const report = {
     assertions: assertionValues.length,
     passed_assertions: assertionValues.filter(Boolean).length,
     assertion_pass_rate: assertionValues.filter(Boolean).length / assertionValues.length,
+    tasks: taskValues.length,
+    passed_tasks: taskValues.filter((task) => task.passed).length,
+    task_pass_rate: taskValues.filter((task) => task.passed).length / taskValues.length,
     p95_latency_ms: percentile(latencies, 0.95),
   },
   scope:
-    "Live held-out repository adapter and evidence-reference evaluation. It does not measure LLM answer quality or repository write safety.",
+    "Thirty-six frozen live tasks across twelve unfamiliar repositories. This measures adapter behavior and evidence references; it does not measure LLM answer quality or repository write safety.",
   results,
 };
 
@@ -118,4 +158,6 @@ const resultsDirectory = join(here, "results");
 await mkdir(resultsDirectory, { recursive: true });
 await writeFile(join(resultsDirectory, "heldout-live-latest.json"), `${JSON.stringify(report, null, 2)}\n`);
 console.log(JSON.stringify(report.summary, null, 2));
-if (report.summary.case_pass_rate !== 1) process.exitCode = 1;
+if (report.summary.case_pass_rate !== 1 || report.summary.task_pass_rate !== 1) {
+  process.exitCode = 1;
+}

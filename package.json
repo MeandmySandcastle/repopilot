@@ -14,6 +14,9 @@
     "eval:heldout": "tsx evals/run-heldout-live.mjs",
     "eval:day30": "npm run eval && npm run eval:candidate && npm run eval:compare",
     "verify:github-write": "tsx scripts/verify-github-write.mjs",
+    "verify:github-draft-pr": "tsx scripts/verify-github-draft-pr.mjs",
+    "staging:configure-webhook": "node scripts/configure-github-webhook.mjs",
+    "staging:e2e": "node scripts/run-live-e2e.mjs",
     "doctor": "node scripts/doctor.mjs",
     "check": "npm run typecheck && npm test"
   },

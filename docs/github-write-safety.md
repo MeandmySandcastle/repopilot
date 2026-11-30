@@ -27,3 +27,5 @@ npm run verify:github-write
 脚本输出会保存到 `artifacts/github-sandbox-write.json`，文件只记录仓库、Issue、comment URL 和去重结果，不保存 Token。
 
 2026-11-30 的公开验证结果：首次调用 `deduplicated=false`，第二次调用 `deduplicated=true`，两次返回同一个 comment id。可从[沙箱 Issue](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1)和[真实评论](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1#issuecomment-7282387139)复核。
+
+Draft PR 复用相同的审批、action hash 和 Outbox 约束，并进一步限制为单文件、64 KiB、`repopilot/` 分支和显式仓库白名单。若进程在建分支或提交文件后中断，重试只会在比较结果恰好包含一个获批文件且内容相同时继续创建 PR；否则以 `branch_conflict` 停止。公开证据为[沙箱 Draft PR #2](https://github.com/MeandmySandcastle/repopilot-sandbox/pull/2)。

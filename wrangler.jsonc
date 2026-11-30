@@ -19,6 +19,34 @@
   ],
   "observability": {
     "enabled": true
+  },
+  "env": {
+    "staging": {
+      "name": "repopilot-staging",
+      "vars": {
+        "ALLOWED_SENDERS": "MeandmySandcastle",
+        "AGENT_LOGIN": "repopilot",
+        "AUTO_ANALYZE_WEBHOOKS": "true",
+        "MODEL_MODE": "local-demo",
+        "GITHUB_READ_MODE": "http",
+        "GITHUB_WRITE_MODE": "http",
+        "GITHUB_WRITE_REPOSITORIES": "MeandmySandcastle/repopilot-sandbox"
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "REPOSITORY_AGENT",
+            "class_name": "RepositoryAgent"
+          }
+        ]
+      },
+      "migrations": [
+        {
+          "tag": "v1",
+          "new_sqlite_classes": ["RepositoryAgent"]
+        }
+      ]
+    }
   }
 }
 

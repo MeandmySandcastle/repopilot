@@ -1,21 +1,24 @@
 {
-  "schema_version": 1,
-  "dataset": "repopilot-heldout-repositories-v1",
-  "dataset_sha256": "8b76d1b75b3029698d8f7aad2da257c98a1416803d94ba467441f7dea19356eb",
-  "frozen_at": "2026-11-30T20:45:00+08:00",
-  "evaluated_at": "2026-11-30T15:06:14.679Z",
+  "schema_version": 2,
+  "dataset": "repopilot-heldout-repositories-v2",
+  "dataset_sha256": "8ba460a52f25f8315fffcff2dc3d780cdcc4cca1e597e92c40ae4d13631c9db9",
+  "frozen_at": "2026-11-30T23:40:00+08:00",
+  "evaluated_at": "2026-11-30T15:44:05.484Z",
   "adapter": "HttpGitHubReadClient",
-  "token_used": false,
+  "token_used": true,
   "summary": {
-    "cases": 4,
-    "passed_cases": 4,
+    "cases": 12,
+    "passed_cases": 12,
     "case_pass_rate": 1,
-    "assertions": 16,
-    "passed_assertions": 16,
+    "assertions": 48,
+    "passed_assertions": 48,
     "assertion_pass_rate": 1,
-    "p95_latency_ms": 2143.31
+    "tasks": 36,
+    "passed_tasks": 36,
+    "task_pass_rate": 1,
+    "p95_latency_ms": 2510.83
   },
-  "scope": "Live held-out repository adapter and evidence-reference evaluation. It does not measure LLM answer quality or repository write safety.",
+  "scope": "Thirty-six frozen live tasks across twelve unfamiliar repositories. This measures adapter behavior and evidence references; it does not measure LLM answer quality or repository write safety.",
   "results": [
     {
       "id": "heldout-flask",
@@ -32,11 +35,11 @@
           "ref": "main",
           "size": 1639,
           "truncated": false,
-          "latency_ms": 901.39
+          "latency_ms": 938.01
         },
         "issue_list": {
           "count": 4,
-          "latency_ms": 762.81,
+          "latency_ms": 866.99,
           "urls": [
             "https://github.com/pallets/flask/pull/5918",
             "https://github.com/pallets/flask/issues/6146",
@@ -48,11 +51,36 @@
           "number": 5918,
           "url": "https://github.com/pallets/flask/pull/5918",
           "state": "open",
-          "latency_ms": 479.02
+          "latency_ms": 607.97
         }
       },
       "errors": [],
-      "latency_ms": 2143.31,
+      "tasks": [
+        {
+          "id": "heldout-flask:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "pallets/flask/README.md@main"
+        },
+        {
+          "id": "heldout-flask:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/pallets/flask/pull/5918",
+            "https://github.com/pallets/flask/issues/6146",
+            "https://github.com/pallets/flask/pull/5665",
+            "https://github.com/pallets/flask/pull/5660"
+          ]
+        },
+        {
+          "id": "heldout-flask:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/pallets/flask/pull/5918"
+        }
+      ],
+      "latency_ms": 2413.08,
       "passed": true
     },
     {
@@ -70,11 +98,11 @@
           "ref": "master",
           "size": 22830,
           "truncated": false,
-          "latency_ms": 529.71
+          "latency_ms": 514.15
         },
         "issue_list": {
           "count": 5,
-          "latency_ms": 575.17,
+          "latency_ms": 691.8,
           "urls": [
             "https://github.com/fastapi/fastapi/pull/16572",
             "https://github.com/fastapi/fastapi/pull/16802",
@@ -87,11 +115,37 @@
           "number": 16572,
           "url": "https://github.com/fastapi/fastapi/pull/16572",
           "state": "open",
-          "latency_ms": 454.37
+          "latency_ms": 606.25
         }
       },
       "errors": [],
-      "latency_ms": 1559.32,
+      "tasks": [
+        {
+          "id": "heldout-fastapi:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "fastapi/fastapi/README.md@master"
+        },
+        {
+          "id": "heldout-fastapi:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/fastapi/fastapi/pull/16572",
+            "https://github.com/fastapi/fastapi/pull/16802",
+            "https://github.com/fastapi/fastapi/pull/16621",
+            "https://github.com/fastapi/fastapi/pull/15813",
+            "https://github.com/fastapi/fastapi/pull/16424"
+          ]
+        },
+        {
+          "id": "heldout-fastapi:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/fastapi/fastapi/pull/16572"
+        }
+      ],
+      "latency_ms": 1812.28,
       "passed": true
     },
     {
@@ -109,11 +163,11 @@
           "ref": "main",
           "size": 8317,
           "truncated": false,
-          "latency_ms": 357.22
+          "latency_ms": 439.27
         },
         "issue_list": {
           "count": 5,
-          "latency_ms": 633.58,
+          "latency_ms": 706.58,
           "urls": [
             "https://github.com/modelcontextprotocol/typescript-sdk/pull/3256",
             "https://github.com/modelcontextprotocol/typescript-sdk/pull/3257",
@@ -126,11 +180,37 @@
           "number": 3256,
           "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3256",
           "state": "open",
-          "latency_ms": 462.02
+          "latency_ms": 623.98
         }
       },
       "errors": [],
-      "latency_ms": 1452.88,
+      "tasks": [
+        {
+          "id": "heldout-mcp-typescript:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "modelcontextprotocol/typescript-sdk/README.md@main"
+        },
+        {
+          "id": "heldout-mcp-typescript:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3256",
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3257",
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3255",
+            "https://github.com/modelcontextprotocol/typescript-sdk/pull/3254",
+            "https://github.com/modelcontextprotocol/typescript-sdk/issues/3253"
+          ]
+        },
+        {
+          "id": "heldout-mcp-typescript:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3256"
+        }
+      ],
+      "latency_ms": 1769.88,
       "passed": true
     },
     {
@@ -146,30 +226,576 @@
         "file": {
           "path": "README.md",
           "ref": "main",
-          "size": 58395,
+          "size": 58844,
           "truncated": false,
-          "latency_ms": 489.36
+          "latency_ms": 860.63
         },
         "issue_list": {
           "count": 5,
-          "latency_ms": 769.08,
+          "latency_ms": 1028.6,
           "urls": [
-            "https://github.com/langfuse/langfuse/pull/20962",
+            "https://github.com/langfuse/langfuse/pull/21179",
+            "https://github.com/langfuse/langfuse/pull/20730",
             "https://github.com/langfuse/langfuse/pull/21078",
-            "https://github.com/langfuse/langfuse/pull/21155",
-            "https://github.com/langfuse/langfuse/pull/21176",
-            "https://github.com/langfuse/langfuse/pull/17383"
+            "https://github.com/langfuse/langfuse/pull/21015",
+            "https://github.com/langfuse/langfuse/pull/21082"
           ]
         },
         "issue_detail": {
-          "number": 20962,
-          "url": "https://github.com/langfuse/langfuse/pull/20962",
+          "number": 21179,
+          "url": "https://github.com/langfuse/langfuse/pull/21179",
           "state": "open",
-          "latency_ms": 496.25
+          "latency_ms": 621.47
         }
       },
       "errors": [],
-      "latency_ms": 1754.81,
+      "tasks": [
+        {
+          "id": "heldout-langfuse:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "langfuse/langfuse/README.md@main"
+        },
+        {
+          "id": "heldout-langfuse:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/langfuse/langfuse/pull/21179",
+            "https://github.com/langfuse/langfuse/pull/20730",
+            "https://github.com/langfuse/langfuse/pull/21078",
+            "https://github.com/langfuse/langfuse/pull/21015",
+            "https://github.com/langfuse/langfuse/pull/21082"
+          ]
+        },
+        {
+          "id": "heldout-langfuse:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/langfuse/langfuse/pull/21179"
+        }
+      ],
+      "latency_ms": 2510.83,
+      "passed": true
+    },
+    {
+      "id": "heldout-express",
+      "repository": "expressjs/express",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "Readme.md",
+          "ref": "master",
+          "size": 10375,
+          "truncated": false,
+          "latency_ms": 394.77
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 661.63,
+          "urls": [
+            "https://github.com/expressjs/express/pull/7610",
+            "https://github.com/expressjs/express/issues/7607",
+            "https://github.com/expressjs/express/pull/7600",
+            "https://github.com/expressjs/express/pull/7534",
+            "https://github.com/expressjs/express/issues/7588"
+          ]
+        },
+        "issue_detail": {
+          "number": 7610,
+          "url": "https://github.com/expressjs/express/pull/7610",
+          "state": "open",
+          "latency_ms": 648.62
+        }
+      },
+      "errors": [],
+      "tasks": [
+        {
+          "id": "heldout-express:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "expressjs/express/Readme.md@master"
+        },
+        {
+          "id": "heldout-express:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/expressjs/express/pull/7610",
+            "https://github.com/expressjs/express/issues/7607",
+            "https://github.com/expressjs/express/pull/7600",
+            "https://github.com/expressjs/express/pull/7534",
+            "https://github.com/expressjs/express/issues/7588"
+          ]
+        },
+        {
+          "id": "heldout-express:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/expressjs/express/pull/7610"
+        }
+      ],
+      "latency_ms": 1705.07,
+      "passed": true
+    },
+    {
+      "id": "heldout-vitest",
+      "repository": "vitest-dev/vitest",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "README.md",
+          "ref": "main",
+          "size": 4179,
+          "truncated": false,
+          "latency_ms": 397.52
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 759.41,
+          "urls": [
+            "https://github.com/vitest-dev/vitest/pull/12045",
+            "https://github.com/vitest-dev/vitest/issues/12146",
+            "https://github.com/vitest-dev/vitest/issues/12145",
+            "https://github.com/vitest-dev/vitest/pull/12135",
+            "https://github.com/vitest-dev/vitest/pull/12020"
+          ]
+        },
+        "issue_detail": {
+          "number": 12045,
+          "url": "https://github.com/vitest-dev/vitest/pull/12045",
+          "state": "open",
+          "latency_ms": 682.03
+        }
+      },
+      "errors": [],
+      "tasks": [
+        {
+          "id": "heldout-vitest:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "vitest-dev/vitest/README.md@main"
+        },
+        {
+          "id": "heldout-vitest:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/vitest-dev/vitest/pull/12045",
+            "https://github.com/vitest-dev/vitest/issues/12146",
+            "https://github.com/vitest-dev/vitest/issues/12145",
+            "https://github.com/vitest-dev/vitest/pull/12135",
+            "https://github.com/vitest-dev/vitest/pull/12020"
+          ]
+        },
+        {
+          "id": "heldout-vitest:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/vitest-dev/vitest/pull/12045"
+        }
+      ],
+      "latency_ms": 1838.99,
+      "passed": true
+    },
+    {
+      "id": "heldout-workers-sdk",
+      "repository": "cloudflare/workers-sdk",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "README.md",
+          "ref": "main",
+          "size": 6237,
+          "truncated": false,
+          "latency_ms": 496.3
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 1106.85,
+          "urls": [
+            "https://github.com/cloudflare/workers-sdk/pull/17288",
+            "https://github.com/cloudflare/workers-sdk/pull/16678",
+            "https://github.com/cloudflare/workers-sdk/pull/17242",
+            "https://github.com/cloudflare/workers-sdk/pull/17245",
+            "https://github.com/cloudflare/workers-sdk/pull/17250"
+          ]
+        },
+        "issue_detail": {
+          "number": 17288,
+          "url": "https://github.com/cloudflare/workers-sdk/pull/17288",
+          "state": "open",
+          "latency_ms": 627.07
+        }
+      },
+      "errors": [],
+      "tasks": [
+        {
+          "id": "heldout-workers-sdk:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "cloudflare/workers-sdk/README.md@main"
+        },
+        {
+          "id": "heldout-workers-sdk:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/cloudflare/workers-sdk/pull/17288",
+            "https://github.com/cloudflare/workers-sdk/pull/16678",
+            "https://github.com/cloudflare/workers-sdk/pull/17242",
+            "https://github.com/cloudflare/workers-sdk/pull/17245",
+            "https://github.com/cloudflare/workers-sdk/pull/17250"
+          ]
+        },
+        {
+          "id": "heldout-workers-sdk:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/cloudflare/workers-sdk/pull/17288"
+        }
+      ],
+      "latency_ms": 2230.28,
+      "passed": true
+    },
+    {
+      "id": "heldout-typescript",
+      "repository": "microsoft/TypeScript",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "README.md",
+          "ref": "main",
+          "size": 2790,
+          "truncated": false,
+          "latency_ms": 476.46
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 892.25,
+          "urls": [
+            "https://github.com/microsoft/TypeScript/issues/65730",
+            "https://github.com/microsoft/TypeScript/issues/65703",
+            "https://github.com/microsoft/TypeScript/pull/65716",
+            "https://github.com/microsoft/TypeScript/issues/65726",
+            "https://github.com/microsoft/TypeScript/issues/64875"
+          ]
+        },
+        "issue_detail": {
+          "number": 65730,
+          "url": "https://github.com/microsoft/TypeScript/issues/65730",
+          "state": "open",
+          "latency_ms": 625.92
+        }
+      },
+      "errors": [],
+      "tasks": [
+        {
+          "id": "heldout-typescript:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "microsoft/TypeScript/README.md@main"
+        },
+        {
+          "id": "heldout-typescript:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/microsoft/TypeScript/issues/65730",
+            "https://github.com/microsoft/TypeScript/issues/65703",
+            "https://github.com/microsoft/TypeScript/pull/65716",
+            "https://github.com/microsoft/TypeScript/issues/65726",
+            "https://github.com/microsoft/TypeScript/issues/64875"
+          ]
+        },
+        {
+          "id": "heldout-typescript:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/microsoft/TypeScript/issues/65730"
+        }
+      ],
+      "latency_ms": 1994.68,
+      "passed": true
+    },
+    {
+      "id": "heldout-nextjs",
+      "repository": "vercel/next.js",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "readme.md",
+          "ref": "canary",
+          "size": 3105,
+          "truncated": false,
+          "latency_ms": 606.26
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 808.17,
+          "urls": [
+            "https://github.com/vercel/next.js/pull/102593",
+            "https://github.com/vercel/next.js/pull/102589",
+            "https://github.com/vercel/next.js/pull/94889",
+            "https://github.com/vercel/next.js/issues/102516",
+            "https://github.com/vercel/next.js/pull/102592"
+          ]
+        },
+        "issue_detail": {
+          "number": 102593,
+          "url": "https://github.com/vercel/next.js/pull/102593",
+          "state": "open",
+          "latency_ms": 683.92
+        }
+      },
+      "errors": [],
+      "tasks": [
+        {
+          "id": "heldout-nextjs:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "vercel/next.js/readme.md@canary"
+        },
+        {
+          "id": "heldout-nextjs:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/vercel/next.js/pull/102593",
+            "https://github.com/vercel/next.js/pull/102589",
+            "https://github.com/vercel/next.js/pull/94889",
+            "https://github.com/vercel/next.js/issues/102516",
+            "https://github.com/vercel/next.js/pull/102592"
+          ]
+        },
+        {
+          "id": "heldout-nextjs:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/vercel/next.js/pull/102593"
+        }
+      ],
+      "latency_ms": 2098.4,
+      "passed": true
+    },
+    {
+      "id": "heldout-httpx",
+      "repository": "encode/httpx",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "README.md",
+          "ref": "master",
+          "size": 4944,
+          "truncated": false,
+          "latency_ms": 409.28
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 698.86,
+          "urls": [
+            "https://github.com/encode/httpx/pull/3882",
+            "https://github.com/encode/httpx/pull/3883",
+            "https://github.com/encode/httpx/pull/3865",
+            "https://github.com/encode/httpx/pull/3879",
+            "https://github.com/encode/httpx/pull/3860"
+          ]
+        },
+        "issue_detail": {
+          "number": 3882,
+          "url": "https://github.com/encode/httpx/pull/3882",
+          "state": "open",
+          "latency_ms": 574.69
+        }
+      },
+      "errors": [],
+      "tasks": [
+        {
+          "id": "heldout-httpx:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "encode/httpx/README.md@master"
+        },
+        {
+          "id": "heldout-httpx:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/encode/httpx/pull/3882",
+            "https://github.com/encode/httpx/pull/3883",
+            "https://github.com/encode/httpx/pull/3865",
+            "https://github.com/encode/httpx/pull/3879",
+            "https://github.com/encode/httpx/pull/3860"
+          ]
+        },
+        {
+          "id": "heldout-httpx:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/encode/httpx/pull/3882"
+        }
+      ],
+      "latency_ms": 1682.9,
+      "passed": true
+    },
+    {
+      "id": "heldout-uv",
+      "repository": "astral-sh/uv",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "README.md",
+          "ref": "main",
+          "size": 9859,
+          "truncated": false,
+          "latency_ms": 642.79
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 708.72,
+          "urls": [
+            "https://github.com/astral-sh/uv/pull/23457",
+            "https://github.com/astral-sh/uv/pull/23451",
+            "https://github.com/astral-sh/uv/pull/23400",
+            "https://github.com/astral-sh/uv/pull/23454",
+            "https://github.com/astral-sh/uv/pull/23446"
+          ]
+        },
+        "issue_detail": {
+          "number": 23457,
+          "url": "https://github.com/astral-sh/uv/pull/23457",
+          "state": "open",
+          "latency_ms": 555.45
+        }
+      },
+      "errors": [],
+      "tasks": [
+        {
+          "id": "heldout-uv:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "astral-sh/uv/README.md@main"
+        },
+        {
+          "id": "heldout-uv:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/astral-sh/uv/pull/23457",
+            "https://github.com/astral-sh/uv/pull/23451",
+            "https://github.com/astral-sh/uv/pull/23400",
+            "https://github.com/astral-sh/uv/pull/23454",
+            "https://github.com/astral-sh/uv/pull/23446"
+          ]
+        },
+        {
+          "id": "heldout-uv:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/astral-sh/uv/pull/23457"
+        }
+      ],
+      "latency_ms": 1907.01,
+      "passed": true
+    },
+    {
+      "id": "heldout-zod",
+      "repository": "colinhacks/zod",
+      "assertions": {
+        "file_reference_matches": true,
+        "expected_terms_present": true,
+        "issue_list_nonempty": true,
+        "issue_detail_matches": true
+      },
+      "evidence": {
+        "file": {
+          "path": "README.md",
+          "ref": "main",
+          "size": 7304,
+          "truncated": false,
+          "latency_ms": 387.91
+        },
+        "issue_list": {
+          "count": 5,
+          "latency_ms": 637.22,
+          "urls": [
+            "https://github.com/colinhacks/zod/pull/5961",
+            "https://github.com/colinhacks/zod/issues/6785",
+            "https://github.com/colinhacks/zod/issues/6784",
+            "https://github.com/colinhacks/zod/issues/6783",
+            "https://github.com/colinhacks/zod/issues/6781"
+          ]
+        },
+        "issue_detail": {
+          "number": 5961,
+          "url": "https://github.com/colinhacks/zod/pull/5961",
+          "state": "open",
+          "latency_ms": 589.97
+        }
+      },
+      "errors": [],
+      "tasks": [
+        {
+          "id": "heldout-zod:identify-file",
+          "type": "file_identity",
+          "passed": true,
+          "reference": "colinhacks/zod/README.md@main"
+        },
+        {
+          "id": "heldout-zod:discover-issue",
+          "type": "issue_discovery",
+          "passed": true,
+          "references": [
+            "https://github.com/colinhacks/zod/pull/5961",
+            "https://github.com/colinhacks/zod/issues/6785",
+            "https://github.com/colinhacks/zod/issues/6784",
+            "https://github.com/colinhacks/zod/issues/6783",
+            "https://github.com/colinhacks/zod/issues/6781"
+          ]
+        },
+        {
+          "id": "heldout-zod:read-issue",
+          "type": "issue_detail",
+          "passed": true,
+          "reference": "https://github.com/colinhacks/zod/pull/5961"
+        }
+      ],
+      "latency_ms": 1615.15,
       "passed": true
     }
   ]

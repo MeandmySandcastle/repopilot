@@ -1,6 +1,8 @@
 WEBHOOK_SECRET=replace-with-a-long-random-secret
 ALLOWED_SENDERS=MeandmySandcastle
 AGENT_LOGIN=repopilot
+CONTROL_TOKEN=replace-with-a-separate-long-random-control-token
+AUTO_ANALYZE_WEBHOOKS=false
 MODEL_MODE=local-demo
 # Switch MODEL_MODE to glm and set the two values below for a real model run.
 GLM_API_KEY=replace-with-your-glm-key

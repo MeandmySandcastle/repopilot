@@ -1,0 +1,19 @@
+{
+  "dataset": "repopilot-heldout-repositories-v2",
+  "frozen_at": "2026-11-30T23:40:00+08:00",
+  "selection_rule": "Twelve public repositories from different ecosystems that were not used by RepoPilot fixtures. Each repository contributes three frozen tasks: identify a file, discover an issue, and read that issue's detail.",
+  "cases": [
+    { "id": "heldout-flask", "repository": "pallets/flask", "default_ref": "main", "read_path": "README.md", "expected_terms": ["Flask"] },
+    { "id": "heldout-fastapi", "repository": "fastapi/fastapi", "default_ref": "master", "read_path": "README.md", "expected_terms": ["FastAPI"] },
+    { "id": "heldout-mcp-typescript", "repository": "modelcontextprotocol/typescript-sdk", "default_ref": "main", "read_path": "README.md", "expected_terms": ["Model Context Protocol"] },
+    { "id": "heldout-langfuse", "repository": "langfuse/langfuse", "default_ref": "main", "read_path": "README.md", "expected_terms": ["Langfuse"] },
+    { "id": "heldout-express", "repository": "expressjs/express", "default_ref": "master", "read_path": "Readme.md", "expected_terms": ["Express"] },
+    { "id": "heldout-vitest", "repository": "vitest-dev/vitest", "default_ref": "main", "read_path": "README.md", "expected_terms": ["Vitest"] },
+    { "id": "heldout-workers-sdk", "repository": "cloudflare/workers-sdk", "default_ref": "main", "read_path": "README.md", "expected_terms": ["Workers"] },
+    { "id": "heldout-typescript", "repository": "microsoft/TypeScript", "default_ref": "main", "read_path": "README.md", "expected_terms": ["TypeScript"] },
+    { "id": "heldout-nextjs", "repository": "vercel/next.js", "default_ref": "canary", "read_path": "readme.md", "expected_terms": ["Next.js"] },
+    { "id": "heldout-httpx", "repository": "encode/httpx", "default_ref": "master", "read_path": "README.md", "expected_terms": ["HTTPX"] },
+    { "id": "heldout-uv", "repository": "astral-sh/uv", "default_ref": "main", "read_path": "README.md", "expected_terms": ["uv"] },
+    { "id": "heldout-zod", "repository": "colinhacks/zod", "default_ref": "main", "read_path": "README.md", "expected_terms": ["Zod"] }
+  ]
+}

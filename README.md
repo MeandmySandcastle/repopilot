@@ -6,7 +6,7 @@
 在线演示：<https://durable-repo-agent.like-algebra.workers.dev>  
 真实写入沙箱：<https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1>
 
-RepoPilot 是一个面向 GitHub 仓库的可恢复协作 Agent。它把 webhook 事件变成持久 Ticket，调用受限的只读工具收集证据，生成结构化诊断；外部写入必须经过人工审批，并由 Transactional Outbox 在重试和崩溃恢复时抑制重复评论。
+RepoPilot 是一个面向 GitHub 仓库的可恢复协作 Agent。它把 webhook 事件变成持久 Ticket，调用受限的只读工具收集证据，生成结构化诊断；外部写入必须经过人工审批，并由 Transactional Outbox 在重试和崩溃恢复时抑制重复副作用。
 
 ![RepoPilot 可视化演示](artifacts/repopilot-demo.png)
 
@@ -35,6 +35,7 @@ GitHub webhook
 - 五个只读 GitHub 工具、Fixture 与 HTTP Adapter、参数边界和最小权限。
 - 人工批准、action hash、Transactional Outbox、租约恢复与死信终态。
 - 真实 GitHub Comment Publisher：仓库白名单、细粒度 Token、远端 effect marker 对账与重试去重。
+- 审批保护的单文件 Draft PR：限定 `repopilot/` 分支、相对路径与 64 KiB 内容上限；中断后校验提交范围再续跑。
 - Durable Object + SQLite 持久状态、WebSocket 状态流。
 - 本地 Trace、Langfuse 出口；Langfuse 故障可降级。
 - 22 条冻结评测，覆盖准入、Schema、工具选择、证据、持久性和安全。
@@ -72,7 +73,7 @@ npm run dev
 | `GITHUB_READ_MODE` | `fixture` | `http` | 固定仓库证据或 GitHub REST |
 | `WEBHOOK_SECRET` | 占位 | 随机长密钥 | webhook HMAC 验签密钥 |
 | `GITHUB_WRITE_MODE` | `fixture` | `http` | 模拟写入或真实 Comment Publisher |
-| `GITHUB_WRITE_REPOSITORIES` | 沙箱示例 | 明确白名单 | 只允许精确匹配的仓库接收评论 |
+| `GITHUB_WRITE_REPOSITORIES` | 沙箱示例 | 明确白名单 | 只允许精确匹配的仓库接收评论或 Draft PR |
 | `LANGFUSE_*` | 空 | 两个 Key 成对配置 | 可选远程 Trace；不可用时不阻塞任务 |
 
 密钥只放 `.dev.vars` 或部署平台 Secret，不能提交到 Git。GitHub Token 只授予读取项目所需的最低权限。
@@ -85,12 +86,12 @@ npm run dev
 npm run eval             # 重放 Baseline，不修改期望答案
 npm run eval:candidate   # 运行 Candidate
 npm run eval:compare     # 校验同集并生成前后对照
-npm run eval:heldout     # 对四个冻结的陌生公开仓库执行 live 读取评测
+npm run eval:heldout     # 对 12 个冻结的陌生公开仓库执行 36 个 live 读取任务
 ```
 
 `npm run eval:day30` 会依次重建 Baseline、Candidate 和对照报告。所需的故障实验记录已固定在 `evals/recorded/`，因此新克隆的仓库不依赖作者电脑上的 `outputs/` 目录。
 
-本地 Fixture 评测之外，`heldout-repositories-v1.json` 在首次运行前冻结，并通过真实 GitHub REST 对四个未参与开发的公开仓库验证文件读取、Issue 发现、Issue 详情和证据引用。它验证 live Adapter 的跨仓库工作能力；仍不等同于真实 GLM 的答案质量。
+本地 Fixture 评测之外，`heldout-repositories-v2.json` 在首次运行前冻结，并通过真实 GitHub REST 对 12 个未参与开发的公开仓库执行文件识别、Issue 发现和 Issue 原文读取，共 36 个任务。它验证 live Adapter 的跨仓库工作能力；仍不等同于真实 GLM 的答案质量。
 
 ### 当前验证结果
 
@@ -100,8 +101,8 @@ npm run eval:heldout     # 对四个冻结的陌生公开仓库执行 live 读�
 | 参数准确率 | 66.7% | 100% | 修复任务参数不匹配 |
 | 证据命中率 | 66.7% | 100% | 修复证据与任务不对应 |
 | 任务成功率 | 86.4% | 100% | 修复 `t02`、`t03`、`e02` |
-| 陌生仓库 Live | - | 4/4 case、16/16 断言通过 | Flask、FastAPI、MCP TS SDK、Langfuse |
-| 回归测试 | - | 10 个文件、51 项通过 | 覆盖函数、状态机、写入去重和故障路径 |
+| 陌生仓库 Live | - | 12/12 case、36/36 任务、48/48 断言通过 | 12 个跨生态公开仓库，P95 2.511s |
+| 回归测试 | - | 12 个文件、72 项通过 | 覆盖函数、状态机、写入去重和故障路径 |
 
 Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任务上下文 SHA-256；比较脚本会拒绝不同输入的结果。表中 100% 仅指冻结的本地确定性用例。
 
@@ -111,8 +112,16 @@ Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任
 
 - [沙箱 Issue](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1)
 - [真实 Publisher 生成的评论](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1#issuecomment-7282387139)
+- [真实 Draft PR #2](https://github.com/MeandmySandcastle/repopilot-sandbox/pull/2)
 - 原始验证结果：`artifacts/github-sandbox-write.json`
+- Draft PR 原始验证结果：`artifacts/github-sandbox-draft-pr.json`
 - 陌生仓库原始评测：`evals/results/heldout-live-latest.json`
+
+## 真实端到端 staging
+
+`staging` 环境把真实 GitHub Webhook 与公开 Fixture Demo 隔离。Webhook 通过 HMAC 后可以自动启动持久分析；除 Webhook 外的查询、审批和交付接口必须携带独立的 `CONTROL_TOKEN`。端到端运行器会创建一条带唯一运行编号的真实 Issue 评论，等待 Ticket 完成，再执行人工审批和 Outbox 写回，并把 Ticket、Trace、审批和远端评论 URL 保存为证据。
+
+配置方法、权限边界与运行命令见 `docs/live-staging.md`。线上环境未完成前，仓库不会声称真实 Webhook 全链路已经通过。
 
 ## 关键目录
 
@@ -120,6 +129,7 @@ Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任
 - `src/tool-plan.ts`：Baseline 与 task-aware Candidate 工具决策。
 - `src/github-tools.ts`：只读 GitHub Tool Schema 与 Adapter。
 - `src/github-publisher.ts`：真实评论发布、仓库白名单与远端幂等对账。
+- `src/github-draft-pr-publisher.ts`：受限 Draft PR、分支恢复和远端对账。
 - `src/action-store.ts`：审批、Outbox、租约和重试状态。
 - `src/telemetry.ts`：本地 Trace 与 Langfuse 导出。
 - `evals/`：冻结用例、Baseline、Candidate 和对照脚本。
@@ -129,7 +139,7 @@ Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任
 ## 项目边界
 
 - 不自动合并 PR，也不默认执行 Shell 或仓库代码。
-- 写 GitHub 只允许经过审批的评论，且目标仓库必须在显式白名单中。
+- GitHub 评论和单文件 Draft PR 都必须经过审批，且目标仓库必须在显式白名单中；项目不自动合并 PR。
 - 可视化演示支持部署到 Cloudflare Workers；公开版使用固定 Fixture 隔离真实仓库和密钥，真实 webhook 仍需单独配置并进行端到端验证。
 - task-aware local demo 是可复现的决策策略，不等同于 LLM 的真实泛化能力。
 - GitHub 没有原生 comment idempotency key；RepoPilot 用隐藏 effect marker 做远端结果对账。若标记被人工删除或超出对账上限，仍需人工处理。
