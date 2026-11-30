@@ -1,8 +1,12 @@
 # RepoPilot — Durable Repository Agent
 
+[![CI](https://github.com/yhl0211/repopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/yhl0211/repopilot/actions/workflows/ci.yml)
+
 在线演示：<https://durable-repo-agent.like-algebra.workers.dev>
 
 RepoPilot 是一个面向 GitHub 仓库的可恢复协作 Agent。它把 webhook 事件变成持久 Ticket，调用受限的只读工具收集证据，生成结构化诊断；外部写入必须经过人工审批，并由 Transactional Outbox 在重试和崩溃恢复时抑制重复评论。
+
+![RepoPilot 可视化演示](artifacts/repopilot-demo.png)
 
 ## 它解决什么问题
 
