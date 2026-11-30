@@ -1,0 +1,25 @@
+﻿{
+    "recovery_ticket_id":  "t_88c76b0c-5d57-4229-a12a-99ebd20aaaeb",
+    "recovery_outbox_id":  "out_49afafc3-f104-489c-92c6-bacfe0288699",
+    "state_after_crash":  "leased",
+    "lease_owner_after_crash":  "worker-A",
+    "concurrent_worker_result":  "idle",
+    "recovered_by":  "github.comment:apr_ea91010b-a395-4bad-9332-e9142267afae:4fa5d3f28cbf58d0b25eb676251347bebb16ac2b7a073fe9b26d1f6477f22d02",
+    "recovered_attempt_count":  2,
+    "recovered_final_status":  "delivered",
+    "recovered_remote_comment_count":  1,
+    "dead_letter_ticket_id":  "t_00130c0e-b5cc-4142-9756-eeec52d4645c",
+    "dead_letter_outbox_id":  "out_fe18e733-36e4-45a1-9369-e6c97940ac71",
+    "retry_states":  [
+                         "pending",
+                         "pending",
+                         "dead_letter"
+                     ],
+    "retry_attempts":  [
+                           1,
+                           2,
+                           3
+                       ],
+    "final_dead_letter_status":  "dead_letter",
+    "dispatch_after_dead_letter":  "idle"
+}

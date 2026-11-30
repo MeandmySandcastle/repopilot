@@ -1,12 +1,11 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const workspaceRoot = resolve(projectRoot, "..", "..");
-const baselinePath = join(workspaceRoot, "outputs", "DurableRepoAgent", "Day27", "results", "eval-report.json");
-const candidatePath = join(workspaceRoot, "outputs", "DurableRepoAgent", "Day30", "results", "eval-report.json");
-const outputDir = join(workspaceRoot, "outputs", "DurableRepoAgent", "Day30", "results");
+const evalDir = dirname(fileURLToPath(import.meta.url));
+const baselinePath = join(evalDir, "results", "baseline", "eval-report.json");
+const candidatePath = join(evalDir, "results", "candidate", "eval-report.json");
+const outputDir = join(evalDir, "results", "comparison");
 
 const baseline = JSON.parse(await readFile(baselinePath, "utf8"));
 const candidate = JSON.parse(await readFile(candidatePath, "utf8"));

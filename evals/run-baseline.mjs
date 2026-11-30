@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildToolDemoDraft, parseStructuredDraft } from "../src/draft.ts";
@@ -8,11 +8,10 @@ import { decideAdmission } from "../src/policy.ts";
 import { buildLocalToolPlan } from "../src/tool-plan.ts";
 
 const evalDir = dirname(fileURLToPath(import.meta.url));
-const projectRoot = resolve(evalDir, "..");
-const workspaceRoot = resolve(projectRoot, "..", "..");
 const datasetPath = join(evalDir, "cases-v2.jsonl");
 const taskContextPath = join(evalDir, "task-context-v1.json");
-const outputDir = join(workspaceRoot, "outputs", "DurableRepoAgent", "Day27", "results");
+const recordedDir = join(evalDir, "recorded");
+const outputDir = join(evalDir, "results", "baseline");
 
 const datasetText = await readFile(datasetPath, "utf8");
 const cases = datasetText
@@ -134,12 +133,7 @@ async function evaluate(testCase) {
           ...missingUnknownTerms,
         ].join(",") || "none"}`;
   } else if (testCase.evaluator === "recorded") {
-    const artifactPath = join(
-      workspaceRoot,
-      "outputs",
-      "DurableRepoAgent",
-      testCase.input.artifact,
-    );
+    const artifactPath = join(recordedDir, testCase.input.artifact);
     try {
       observed = JSON.parse((await readFile(artifactPath, "utf8")).replace(/^\uFEFF/, ""));
       const mismatches = compareExpected(observed, testCase.expected);

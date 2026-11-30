@@ -4,4 +4,7 @@ node_modules/
 .dev.vars
 dist/
 coverage/
+evals/results/baseline/
+evals/results/candidate/
+evals/results/comparison/
 

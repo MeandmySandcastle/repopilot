@@ -12,7 +12,7 @@
     "eval:candidate": "node --experimental-strip-types evals/run-candidate.mjs",
     "eval:compare": "node evals/compare-reports.mjs",
     "eval:heldout": "tsx evals/run-heldout-live.mjs",
-    "eval:day30": "npm run eval:candidate && npm run eval:compare",
+    "eval:day30": "npm run eval && npm run eval:candidate && npm run eval:compare",
     "verify:github-write": "tsx scripts/verify-github-write.mjs",
     "doctor": "node scripts/doctor.mjs",
     "check": "npm run typecheck && npm test"

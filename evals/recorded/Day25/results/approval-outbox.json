@@ -1,0 +1,18 @@
+﻿{
+    "ticket_id":  "t_01849c26-a0b6-4560-bda3-b5c51884227f",
+    "analysis_state":  "completed",
+    "approval_id":  "apr_b0dc74c1-0a85-4242-bfa5-4381624198f5",
+    "action_hash":  "bed58f8c553355abd158d4ea8c69e5f8b78bb196052ed2e0702db9f73f6a1d23",
+    "wrong_hash_http_status":  409,
+    "status_after_wrong_hash":  "pending",
+    "approved_status":  "approved",
+    "outbox_id":  "out_2a028434-66f7-4b25-826b-285921b3ba10",
+    "outbox_initial_status":  "pending",
+    "lost_response_http_status":  503,
+    "status_after_lost_response":  "uncertain",
+    "retry_publisher_deduplicated":  true,
+    "final_outbox_status":  "delivered",
+    "final_attempt_count":  2,
+    "remote_comment_count":  1,
+    "repeat_remote_comment_count":  1
+}

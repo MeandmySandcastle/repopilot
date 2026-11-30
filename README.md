@@ -88,6 +88,8 @@ npm run eval:compare     # 校验同集并生成前后对照
 npm run eval:heldout     # 对四个冻结的陌生公开仓库执行 live 读取评测
 ```
 
+`npm run eval:day30` 会依次重建 Baseline、Candidate 和对照报告。所需的故障实验记录已固定在 `evals/recorded/`，因此新克隆的仓库不依赖作者电脑上的 `outputs/` 目录。
+
 本地 Fixture 评测之外，`heldout-repositories-v1.json` 在首次运行前冻结，并通过真实 GitHub REST 对四个未参与开发的公开仓库验证文件读取、Issue 发现、Issue 详情和证据引用。它验证 live Adapter 的跨仓库工作能力；仍不等同于真实 GLM 的答案质量。
 
 ### 当前验证结果
