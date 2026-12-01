@@ -1,4 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,6 +8,7 @@ const controlToken = process.env.REPOPILOT_CONTROL_TOKEN;
 const repository = process.env.REPOPILOT_REPOSITORY ?? "MeandmySandcastle/repopilot-sandbox";
 const issueNumber = Number(process.env.REPOPILOT_ISSUE ?? "1");
 const baseUrl = (process.env.REPOPILOT_BASE_URL ?? "").replace(/\/$/, "");
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 if (!githubToken || !controlToken || !baseUrl || !Number.isSafeInteger(issueNumber)) {
   throw new Error(
     "Set GITHUB_WRITE_TOKEN, REPOPILOT_CONTROL_TOKEN and REPOPILOT_BASE_URL; optionally set REPOPILOT_REPOSITORY and REPOPILOT_ISSUE.",
@@ -27,6 +29,31 @@ async function request(url, init = {}, kind = "RepoPilot") {
 }
 
 function repopilot(path, init = {}) {
+  if (process.env.REPOPILOT_HTTP_TRANSPORT === "powershell") {
+    const output = execFileSync(
+      "powershell.exe",
+      [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        join(root, "scripts", "invoke-repopilot.ps1"),
+      ],
+      {
+        cwd: root,
+        input: init.body ?? "",
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          REPOPILOT_CONTROL_TOKEN: controlToken,
+          REPOPILOT_REQUEST_URL: `${repositoryApi}${path}`,
+          REPOPILOT_REQUEST_METHOD: init.method ?? "GET",
+        },
+        stdio: ["pipe", "pipe", "pipe"],
+      },
+    );
+    return Promise.resolve(JSON.parse(output));
+  }
   return request(
     `${repositoryApi}${path}`,
     {
@@ -61,12 +88,22 @@ function github(path, init = {}) {
 async function poll(description, action, predicate, timeoutMs = 90_000) {
   const deadline = Date.now() + timeoutMs;
   let latest;
+  let lastError;
   while (Date.now() < deadline) {
-    latest = await action();
-    if (predicate(latest)) return latest;
+    try {
+      latest = await action();
+      lastError = undefined;
+      if (predicate(latest)) return latest;
+    } catch (error) {
+      // Polling reads are safe to repeat. Treat transient DNS/connectivity failures
+      // as an unavailable observation rather than terminating a durable workflow.
+      lastError = error instanceof Error ? error.message : String(error);
+    }
     await new Promise((resolve) => setTimeout(resolve, 1500));
   }
-  throw new Error(`${description} timed out; latest=${JSON.stringify(latest)}`);
+  throw new Error(
+    `${description} timed out; latest=${JSON.stringify(latest)}; last_error=${lastError ?? "none"}`,
+  );
 }
 
 const trigger = await github(`/repos/${repository}/issues/${issueNumber}/comments`, {
@@ -134,7 +171,6 @@ const report = {
   evidence_scope:
     "A real GitHub issue_comment webhook triggered durable analysis, human approval, Transactional Outbox delivery, and a real GitHub comment.",
 };
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 await mkdir(join(root, "artifacts"), { recursive: true });
 await writeFile(join(root, "artifacts", "live-e2e-latest.json"), `${JSON.stringify(report, null, 2)}\n`);
 console.log(JSON.stringify(report, null, 2));

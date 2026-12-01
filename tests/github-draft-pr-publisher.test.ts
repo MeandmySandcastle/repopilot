@@ -147,4 +147,42 @@ describe("HttpGitHubDraftPrPublisher", () => {
       retryable: false,
     });
   });
+
+  it("invokes the default runtime fetch with the Cloudflare global receiver", async () => {
+    const runtimeFetch = vi.fn(function (
+      this: unknown,
+      _input: RequestInfo | URL,
+      _init?: RequestInit,
+    ): Promise<Response> {
+      if (this !== globalThis) {
+        return Promise.reject(new TypeError("Illegal invocation"));
+      }
+      return Promise.resolve(
+        new Response(
+          JSON.stringify([
+            {
+              id: 94,
+              number: 9,
+              html_url: "https://github.com/example/pull/9",
+              body: "<!-- repopilot-effect:github.draft_pr:approval:runtime -->",
+            },
+          ]),
+          { status: 200 },
+        ),
+      );
+    });
+    vi.stubGlobal("fetch", runtimeFetch);
+
+    try {
+      const publisher = new HttpGitHubDraftPrPublisher("token", [
+        "MeandmySandcastle/repopilot-sandbox",
+      ]);
+      await expect(
+        publisher.publish("github.draft_pr:approval:runtime", action),
+      ).resolves.toMatchObject({ deduplicated: true, remote: { number: 9 } });
+      expect(runtimeFetch).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

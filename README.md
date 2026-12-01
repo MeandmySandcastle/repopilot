@@ -102,7 +102,7 @@ npm run eval:heldout     # 对 12 个冻结的陌生公开仓库执行 36 个 li
 | 证据命中率 | 66.7% | 100% | 修复证据与任务不对应 |
 | 任务成功率 | 86.4% | 100% | 修复 `t02`、`t03`、`e02` |
 | 陌生仓库 Live | - | 12/12 case、36/36 任务、48/48 断言通过 | 12 个跨生态公开仓库，P95 2.511s |
-| 回归测试 | - | 12 个文件、72 项通过 | 覆盖函数、状态机、写入去重和故障路径 |
+| 回归测试 | - | 12 个文件、74 项通过 | 覆盖函数、状态机、写入去重、运行时绑定和故障路径 |
 
 Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任务上下文 SHA-256；比较脚本会拒绝不同输入的结果。表中 100% 仅指冻结的本地确定性用例。
 
@@ -121,7 +121,14 @@ Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任
 
 `staging` 环境把真实 GitHub Webhook 与公开 Fixture Demo 隔离。Webhook 通过 HMAC 后可以自动启动持久分析；除 Webhook 外的查询、审批和交付接口必须携带独立的 `CONTROL_TOKEN`。端到端运行器会创建一条带唯一运行编号的真实 Issue 评论，等待 Ticket 完成，再执行人工审批和 Outbox 写回，并把 Ticket、Trace、审批和远端评论 URL 保存为证据。
 
-配置方法、权限边界与运行命令见 `docs/live-staging.md`。线上环境未完成前，仓库不会声称真实 Webhook 全链路已经通过。
+2026-12-01 的受控验证已跑通完整链路：真实 `issue_comment` Webhook 创建 Ticket，Ticket 到达 `completed`，人工审批后 Outbox 到达 `delivered`，并在沙箱 Issue 发布真实评论。运行耗时 18.117 秒；验证结束后，脚本删除临时 GitHub Token 并停用 Webhook。
+
+- [触发评论](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1#issuecomment-7302770614)
+- [Outbox 发布的评论](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1#issuecomment-7302774582)
+- 原始端到端证据：`artifacts/live-e2e-latest.json`
+- 配置方法、权限边界与运行命令：`docs/live-staging.md`
+
+该次 staging 使用 `MODEL_MODE=local-demo`，证明的是 Webhook、持久 Ticket、审批和真实写回机制，不代表真实 GLM 的回答质量或生产流量承载能力。
 
 ## 关键目录
 
@@ -140,7 +147,7 @@ Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任
 
 - 不自动合并 PR，也不默认执行 Shell 或仓库代码。
 - GitHub 评论和单文件 Draft PR 都必须经过审批，且目标仓库必须在显式白名单中；项目不自动合并 PR。
-- 可视化演示支持部署到 Cloudflare Workers；公开版使用固定 Fixture 隔离真实仓库和密钥，真实 webhook 仍需单独配置并进行端到端验证。
+- 可视化演示部署在 Cloudflare Workers；公开版使用固定 Fixture 隔离真实仓库和密钥，真实 webhook 通过独立 staging 做受控端到端验证。
 - task-aware local demo 是可复现的决策策略，不等同于 LLM 的真实泛化能力。
 - GitHub 没有原生 comment idempotency key；RepoPilot 用隐藏 effect marker 做远端结果对账。若标记被人工删除或超出对账上限，仍需人工处理。
 

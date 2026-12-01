@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-01T06:21:16.120Z",
+  "run_id": "live-20261201062058002",
+  "repository": "MeandmySandcastle/repopilot-sandbox",
+  "issue_number": 1,
+  "trigger_comment_url": "https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1#issuecomment-7302770614",
+  "ticket_id": "t_e48db01b-ac3c-463a-9cc1-0ffc13ae794a",
+  "ticket_state": "completed",
+  "operation_id": "ticket:t_e48db01b-ac3c-463a-9cc1-0ffc13ae794a:analysis:v1",
+  "approval_id": "apr_2e6a6ed2-f513-4cbc-8b83-2b156bcb606d",
+  "outbox_id": "out_4d68f777-4eec-4f55-977c-cd07985f4b27",
+  "outbox_status": "delivered",
+  "published_comment_url": "https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1#issuecomment-7302774582",
+  "publisher_deduplicated": false,
+  "trace_id": "a269ecb18acd4454979c165798dd7deb",
+  "event_types": [
+    "ticket_created",
+    "analysis_submitted",
+    "analysis_completed"
+  ],
+  "elapsed_ms": 18117,
+  "evidence_scope": "A real GitHub issue_comment webhook triggered durable analysis, human approval, Transactional Outbox delivery, and a real GitHub comment."
+}

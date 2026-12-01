@@ -100,6 +100,42 @@ describe("GitHub comment publisher", () => {
     });
   });
 
+  it("invokes the default runtime fetch with the Cloudflare global receiver", async () => {
+    const runtimeFetch = vi.fn(function (
+      this: unknown,
+      _input: RequestInfo | URL,
+      init?: RequestInit,
+    ): Promise<Response> {
+      if (this !== globalThis) {
+        return Promise.reject(new TypeError("Illegal invocation"));
+      }
+      return Promise.resolve(
+        init?.method === "POST"
+          ? Response.json(
+              {
+                id: 93,
+                html_url: "https://github.com/yhl0211/repopilot-sandbox/issues/1#issuecomment-93",
+              },
+              { status: 201 },
+            )
+          : Response.json([]),
+      );
+    });
+    vi.stubGlobal("fetch", runtimeFetch);
+
+    try {
+      const publisher = new HttpGitHubCommentPublisher("test-token", [
+        "yhl0211/repopilot-sandbox",
+      ]);
+      await expect(publisher.publish("github.comment:approval:runtime", action)).resolves.toMatchObject({
+        remote: { id: 93 },
+      });
+      expect(runtimeFetch).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("normalizes the configured allowlist", () => {
     expect([...parseWriteRepositories(" YHL0211/RepoPilot-Sandbox,example/other ")]).toEqual([
       "yhl0211/repopilot-sandbox",

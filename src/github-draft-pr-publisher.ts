@@ -116,7 +116,7 @@ export class HttpGitHubDraftPrPublisher {
   constructor(
     private readonly token: string,
     allowedRepositories: Iterable<string>,
-    private readonly fetchFn: FetchLike = fetch,
+    private readonly fetchFn: FetchLike = (input, init) => globalThis.fetch(input, init),
   ) {
     if (!token.trim()) {
       throw new GitHubPublishError("github_write_token_missing", "GitHub write token is required.");
