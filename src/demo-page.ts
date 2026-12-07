@@ -3,53 +3,184 @@ export const DEMO_HTML = String.raw`<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>RepoPilot — 可恢复仓库协作 Agent</title>
+  <title>RepoPilot — 可恢复的仓库协作 Agent</title>
   <style>
-    :root{--ink:#eaf2ff;--muted:#91a3bb;--panel:rgba(15,24,43,.82);--line:rgba(139,165,205,.18);--cyan:#41d9c3;--blue:#5e8cff;--amber:#ffbd68;--red:#ff6f7d;--bg:#07101f}
-    *{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,"PingFang SC",sans-serif;background:radial-gradient(circle at 15% 12%,#15305a 0,transparent 32%),radial-gradient(circle at 83% 8%,#123d43 0,transparent 28%),var(--bg);min-height:100vh}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:30px 30px}
-    .shell{width:min(1180px,calc(100% - 32px));margin:auto;padding:40px 0 64px;position:relative}
-    header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:14px}.logo{width:46px;height:46px;border:1px solid rgba(65,217,195,.4);border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(65,217,195,.18),rgba(94,140,255,.12));box-shadow:0 0 35px rgba(65,217,195,.12)}
-    .brand b{font-size:19px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);margin-top:2px}.live{font-size:12px;color:#b7c6db;border:1px solid var(--line);padding:8px 11px;border-radius:99px;background:rgba(4,10,22,.5)}.live i{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:7px;box-shadow:0 0 12px var(--cyan)}
-    .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:20px}.card{border:1px solid var(--line);background:var(--panel);box-shadow:0 24px 80px rgba(0,0,0,.22);border-radius:22px;backdrop-filter:blur(16px)}
-    .intro{padding:38px}.eyebrow{font-size:12px;color:var(--cyan);letter-spacing:.16em;text-transform:uppercase;font-weight:700}.intro h1{font-size:clamp(38px,5vw,65px);line-height:1.04;letter-spacing:-.045em;margin:15px 0 18px;max-width:720px}.intro h1 span{color:transparent;background:linear-gradient(90deg,var(--cyan),#81b4ff);background-clip:text}.intro p{font-size:16px;line-height:1.8;color:#b5c4d7;max-width:650px;margin:0 0 28px}
-    .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}button{border:0;border-radius:12px;padding:13px 18px;font-weight:750;font-size:14px;cursor:pointer;color:#04101b;background:linear-gradient(120deg,var(--cyan),#7dd9ff);box-shadow:0 10px 28px rgba(65,217,195,.18);transition:.2s transform,.2s opacity}button:hover{transform:translateY(-2px)}button:disabled{opacity:.55;cursor:wait;transform:none}.hint{font-size:12px;color:var(--muted)}
-    .scenario{padding:28px;display:flex;flex-direction:column}.scenario h2,.section-title{font-size:13px;color:#c9d6e7;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px}.issue{border:1px solid var(--line);background:#090f1d;border-radius:16px;padding:18px}.issue .tag{font-size:11px;color:#9fd7ff;background:rgba(94,140,255,.13);padding:5px 8px;border-radius:6px}.issue h3{font-size:17px;margin:14px 0 9px}.issue p{font-size:13px;line-height:1.65;color:#9eafc5;margin:0}.signal{margin-top:auto;padding-top:20px;display:flex;gap:8px;flex-wrap:wrap}.pill{font-size:11px;color:#aebfd2;border:1px solid var(--line);border-radius:99px;padding:6px 9px}.pill.safe{color:#9ee7d9;border-color:rgba(65,217,195,.28)}
-    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.metric{padding:18px}.metric strong{font-size:25px;display:block;margin-bottom:5px}.metric span{font-size:12px;color:var(--muted)}
-    .workspace{display:grid;grid-template-columns:.82fr 1.18fr;gap:20px}.flow,.result{padding:28px}.nodes{display:grid;gap:10px}.node{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:11px;border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(7,13,25,.7);transition:.25s}.node .num{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#111d33;color:#8fa6c3;font-size:12px}.node b{font-size:13px}.node small{display:block;color:var(--muted);margin-top:2px}.state{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#63758d}.node.active{border-color:rgba(94,140,255,.62);transform:translateX(3px);box-shadow:0 0 22px rgba(94,140,255,.1)}.node.active .num{background:var(--blue);color:white}.node.done{border-color:rgba(65,217,195,.34)}.node.done .num{background:rgba(65,217,195,.18);color:var(--cyan)}.node.done .state{color:var(--cyan)}
-    .result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.status{font-size:11px;padding:6px 9px;border-radius:99px;background:rgba(145,163,187,.1);color:#9cadc3}.status.ok{background:rgba(65,217,195,.12);color:var(--cyan)}.empty{min-height:290px;display:grid;place-items:center;text-align:center;color:var(--muted)}.empty svg{opacity:.5;margin-bottom:12px}.summary{font-size:17px;line-height:1.55;margin:0 0 16px}.evidence{display:grid;gap:9px}.evidence-item{padding:12px 13px;border-left:2px solid var(--blue);background:rgba(94,140,255,.07);border-radius:0 10px 10px 0}.evidence-item b{font-size:12px;color:#adc1e5}.evidence-item p{font-size:12px;color:#91a3bb;line-height:1.5;margin:5px 0 0}.receipt{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.receipt div{font-size:11px;color:var(--muted)}.receipt b{display:block;color:#d9e5f5;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.error{color:#ff9ea7;background:rgba(255,111,125,.08);border:1px solid rgba(255,111,125,.25);padding:14px;border-radius:12px;font-size:13px;line-height:1.6}
-    footer{margin-top:22px;color:#6e819a;font-size:11px;text-align:center;line-height:1.7}code{font-family:"SFMono-Regular",Consolas,monospace}
-    @media(max-width:850px){.hero,.workspace{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.scenario{min-height:300px}}@media(max-width:520px){.shell{width:min(100% - 20px,1180px);padding-top:20px}.intro,.scenario,.flow,.result{padding:22px}.receipt{grid-template-columns:1fr}.intro h1{font-size:40px}}
+    :root {
+      --canvas: #eef1ee;
+      --surface: #fafbf9;
+      --surface-muted: #f1f4f1;
+      --ink: #19221f;
+      --muted: #68736e;
+      --faint: #8e9893;
+      --line: #d7ddd8;
+      --line-strong: #c6cec8;
+      --accent: #235f54;
+      --accent-soft: #e4efeb;
+      --running: #9a692f;
+      --danger: #9a4444;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before { content: ""; display: block; height: 3px; background: var(--accent); }
+    button, input { font: inherit; }
+    button:focus-visible { outline: 3px solid rgba(35, 95, 84, .22); outline-offset: 3px; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 24px 0 48px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 0 20px; border-bottom: 1px solid var(--line-strong); }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: var(--ink); color: #fff; font: 600 15px/1 var(--mono); }
+    .brand b { display: block; font-size: 15px; letter-spacing: -.01em; }
+    .brand small { display: block; margin-top: 1px; color: var(--muted); font-size: 11px; }
+    .mode { display: flex; align-items: center; gap: 8px; color: var(--muted); font: 11px/1.4 var(--mono); }
+    .mode i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(320px, .86fr); gap: 56px; padding: 52px 0 46px; }
+    .eyebrow { margin-bottom: 15px; color: var(--accent); font: 700 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 0; font-size: clamp(34px, 4.2vw, 48px); line-height: 1.12; letter-spacing: -.042em; font-weight: 720; }
+    .intro > p { max-width: 650px; margin: 20px 0 25px; color: #4f5c57; font-size: 15px; line-height: 1.75; }
+    .actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    button { min-height: 42px; padding: 0 16px; border: 1px solid var(--accent); border-radius: 8px; color: #fff; background: var(--accent); font-size: 13px; font-weight: 650; cursor: pointer; transition: background .16s ease, transform .16s ease; }
+    button:hover { background: #194b42; transform: translateY(-1px); }
+    button:disabled { opacity: .58; cursor: wait; transform: none; }
+    .hint { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .scenario { align-self: start; padding-left: 26px; border-left: 1px solid var(--line-strong); }
+    .scenario-label, .section-title { margin: 0 0 14px; color: var(--muted); font: 700 11px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+    .issue-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--faint); font: 11px/1.4 var(--mono); }
+    .issue-meta span:first-child { color: var(--accent); }
+    .scenario h2 { margin: 15px 0 10px; font-size: 18px; line-height: 1.35; letter-spacing: -.015em; }
+    .scenario p { margin: 0; color: #56625d; font-size: 13px; line-height: 1.65; }
+    .controls { margin: 20px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+    .control { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 11px; }
+    .control b { color: #35423d; font-family: var(--mono); font-weight: 600; }
+    .proof { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+    .proof div { padding: 17px 20px; border-right: 1px solid var(--line); }
+    .proof div:first-child { padding-left: 0; }
+    .proof div:last-child { border-right: 0; }
+    .proof dt { margin: 0 0 5px; color: var(--muted); font-size: 11px; }
+    .proof dd { margin: 0; font: 650 18px/1.2 var(--mono); letter-spacing: -.02em; }
+    .workspace { display: grid; grid-template-columns: .86fr 1.14fr; gap: 18px; margin-top: 26px; }
+    .panel { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 8px 24px rgba(26, 39, 34, .045); }
+    .flow, .result-panel { padding: 22px; }
+    .nodes { border-top: 1px solid var(--line); }
+    .node { position: relative; display: grid; grid-template-columns: 31px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 67px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+    .node::before { content: ""; position: absolute; left: -22px; width: 2px; height: 0; background: var(--accent); transition: height .18s ease; }
+    .node .num { color: var(--faint); font: 11px/1 var(--mono); }
+    .node b { display: block; font-size: 12px; line-height: 1.4; }
+    .node small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .state { color: var(--faint); font: 9px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+    .node.active::before, .node.done::before { height: 100%; }
+    .node.active .num, .node.active .state { color: var(--running); }
+    .node.done .num, .node.done .state { color: var(--accent); }
+    .result-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .status { padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); background: var(--surface-muted); font: 10px/1 var(--mono); }
+    .status.ok { color: var(--accent); border-color: #b7d0c7; background: var(--accent-soft); }
+    .empty { min-height: 306px; display: grid; place-items: center; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
+    .empty-mark { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #3d4b46; font: 600 12px/1.4 var(--mono); }
+    .empty-mark i { width: 8px; height: 8px; border: 1px solid var(--faint); border-radius: 50%; }
+    .empty p { margin: 0; font-size: 12px; }
+    .summary { margin: 0; padding: 18px 0; border-top: 1px solid var(--line); color: #2e3a36; font-size: 15px; line-height: 1.65; }
+    .evidence { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .evidence-item { padding: 12px 14px; background: var(--surface); }
+    .evidence-item b { color: var(--accent); font: 600 11px/1.4 var(--mono); }
+    .evidence-item p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .receipt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .receipt div { min-width: 0; color: var(--faint); font: 10px/1.4 var(--mono); text-transform: uppercase; }
+    .receipt b { display: block; margin-top: 4px; overflow: hidden; color: #3d4945; font-size: 11px; text-overflow: ellipsis; text-transform: none; white-space: nowrap; }
+    .error { margin-top: 16px; padding: 13px 14px; border-left: 3px solid var(--danger); color: var(--danger); background: #f7eeee; font-size: 12px; line-height: 1.6; }
+    footer { margin-top: 20px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    code { font-family: var(--mono); }
+    @media (max-width: 840px) {
+      .hero, .workspace { grid-template-columns: 1fr; }
+      .hero { gap: 32px; padding: 40px 0; }
+      .scenario { padding-left: 0; padding-top: 24px; border-left: 0; border-top: 1px solid var(--line-strong); }
+      .proof { grid-template-columns: repeat(2, 1fr); }
+      .proof div:nth-child(2) { border-right: 0; }
+      .proof div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .proof div:nth-child(3) { padding-left: 0; }
+    }
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 24px, 1120px); padding-top: 18px; }
+      .brand small { display: none; }
+      .mode { max-width: none; font-size: 0; }
+      .mode::after { content: "fixture demo"; font: 10px/1.4 var(--mono); }
+      h1 { font-size: 34px; }
+      .issue-meta span:last-child { display: none; }
+      .scenario h2 { overflow-wrap: anywhere; font-size: 17px; }
+      .control { align-items: flex-start; }
+      .control b { max-width: 56%; overflow-wrap: anywhere; text-align: right; }
+      .proof div { padding: 14px 10px; }
+      .flow, .result-panel { padding: 18px; }
+      .node::before { left: -18px; }
+      .receipt { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
 </head>
 <body>
   <main class="shell">
-    <header><div class="brand"><div class="logo">⌁</div><div><b>RepoPilot</b><small>Durable Repository Agent</small></div></div><div class="live"><i></i>Cloudflare Edge Demo</div></header>
+    <header>
+      <div class="brand"><div class="logo">RP</div><div><b>RepoPilot</b><small>Repository automation with durable state</small></div></div>
+      <div class="mode"><i></i>Public demo · fixture data</div>
+    </header>
     <section class="hero">
-      <div class="card intro"><div class="eyebrow">Human-governed · recoverable · observable</div><h1>让仓库 Agent 在故障后<br/><span>继续正确地工作</span></h1><p>RepoPilot 将 GitHub 事件转成持久 Ticket，使用受限只读工具收集证据。任何外部写入都要经过人工审批，并由 Transactional Outbox 抑制超时重试造成的重复评论。</p><div class="actions"><button id="run">运行一次完整演示</button><span class="hint">使用固定仓库 Fixture，不访问真实 GitHub，也不消耗模型额度</span></div></div>
-      <aside class="card scenario"><h2>当前演示事件</h2><div class="issue"><span class="tag">issue_comment · #42</span><h3>Windows CI cache path fails after checkout</h3><p><b>@repopilot</b> 请检查 Windows runner 失败，而 Ubuntu 正常的原因，并给出基于仓库证据的回复草稿。</p></div><div class="signal"><span class="pill safe">✓ HMAC 边界</span><span class="pill safe">✓ 只读工具</span><span class="pill safe">✓ 人工批准</span><span class="pill">Fixture 模式</span></div></aside>
+      <div class="intro">
+        <div class="eyebrow">Recoverable GitHub agent</div>
+        <h1>分析有证据，写回有边界。</h1>
+        <p>RepoPilot 将 GitHub 事件保存为可恢复的 Ticket，再用受限工具收集仓库证据。外部写入需要人工批准，并通过 Transactional Outbox 控制重试造成的重复操作。</p>
+        <div class="actions"><button id="run">运行示例</button><span class="hint">固定仓库数据 · 不访问真实 GitHub · 不消耗模型额度</span></div>
+      </div>
+      <aside class="scenario">
+        <div class="scenario-label">演示输入</div>
+        <div class="issue-meta"><span>issue_comment / #42</span><span>fixture-repository</span></div>
+        <h2>Windows CI cache path fails after checkout</h2>
+        <p><b>@repopilot</b> 请解释 Windows runner 失败而 Ubuntu 正常的原因，并基于仓库证据生成回复草稿。</p>
+        <div class="controls">
+          <div class="control"><span>Webhook admission</span><b>HMAC + allowlist</b></div>
+          <div class="control"><span>Repository access</span><b>read only</b></div>
+          <div class="control"><span>External write</span><b>approval required</b></div>
+        </div>
+      </aside>
     </section>
-    <section class="metrics"><div class="card metric"><strong>22/22</strong><span>冻结任务用例通过</span></div><div class="card metric"><strong>5</strong><span>受限仓库只读工具</span></div><div class="card metric"><strong>1×</strong><span>故障重试后的逻辑副作用</span></div><div class="card metric"><strong>46</strong><span>回归测试通过</span></div></section>
+    <dl class="proof" aria-label="项目验证数据">
+      <div><dt>冻结评测任务</dt><dd>22 / 22</dd></div>
+      <div><dt>仓库只读工具</dt><dd>5</dd></div>
+      <div><dt>重试后逻辑副作用</dt><dd>1×</dd></div>
+      <div><dt>自动化测试</dt><dd>74</dd></div>
+    </dl>
     <section class="workspace">
-      <div class="card flow"><h2 class="section-title">运行链路</h2><div class="nodes" id="nodes">
-        <div class="node" data-step="0"><span class="num">01</span><div><b>Webhook Admission</b><small>验签、白名单与 Delivery 去重</small></div><span class="state">waiting</span></div>
-        <div class="node" data-step="1"><span class="num">02</span><div><b>Durable Ticket</b><small>SQLite 状态机与稳定 operationId</small></div><span class="state">waiting</span></div>
-        <div class="node" data-step="2"><span class="num">03</span><div><b>Evidence Tool Plan</b><small>Issue、CI、代码与文件只读证据</small></div><span class="state">waiting</span></div>
-        <div class="node" data-step="3"><span class="num">04</span><div><b>Human Approval</b><small>Action Hash 锁定待执行内容</small></div><span class="state">waiting</span></div>
-        <div class="node" data-step="4"><span class="num">05</span><div><b>Transactional Outbox</b><small>稳定业务键、租约与幂等交付</small></div><span class="state">waiting</span></div>
-      </div></div>
-      <div class="card result"><div class="result-head"><h2 class="section-title" style="margin:0">结构化 Agent 结果</h2><span class="status" id="status">READY</span></div><div id="result" class="empty"><div><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="26" stroke="#617795"/><path d="M20 32h24M32 20v24" stroke="#617795" stroke-width="2"/></svg><div>点击按钮查看实际 Durable Object 执行结果</div></div></div></div>
+      <div class="panel flow">
+        <h2 class="section-title">Execution trace</h2>
+        <div class="nodes" id="nodes">
+          <div class="node" data-step="0"><span class="num">01</span><div><b>Webhook Admission</b><small>验签、Sender 准入与 Delivery 去重</small></div><span class="state">idle</span></div>
+          <div class="node" data-step="1"><span class="num">02</span><div><b>Durable Ticket</b><small>SQLite 状态机与稳定 operationId</small></div><span class="state">idle</span></div>
+          <div class="node" data-step="2"><span class="num">03</span><div><b>Evidence Tool Plan</b><small>Issue、CI、代码与文件只读证据</small></div><span class="state">idle</span></div>
+          <div class="node" data-step="3"><span class="num">04</span><div><b>Human Approval</b><small>Action Hash 锁定待执行内容</small></div><span class="state">idle</span></div>
+          <div class="node" data-step="4"><span class="num">05</span><div><b>Transactional Outbox</b><small>稳定业务键、租约与幂等交付</small></div><span class="state">idle</span></div>
+        </div>
+      </div>
+      <div class="panel result-panel">
+        <div class="result-head"><h2 class="section-title" style="margin:0">Agent output</h2><span class="status" id="status">READY</span></div>
+        <div id="result" class="empty"><div><div class="empty-mark"><i></i>NO RUN SELECTED</div><p>运行示例后，这里会展示证据、Ticket 和 Outbox 回执。</p></div></div>
+      </div>
     </section>
-    <footer>公开演示运行在 local-demo + fixture 模式，重点验证状态持久化、工具边界、审批和幂等机制；不代表真实模型在未知仓库上的泛化质量。</footer>
+    <footer>演示采用 local-demo + fixture 模式，用于展示状态持久化、工具边界、审批和幂等机制；页面结果不代表模型在未知仓库上的泛化质量。</footer>
   </main>
   <script>
     const runButton=document.getElementById('run');const statusEl=document.getElementById('status');const resultEl=document.getElementById('result');const nodes=[...document.querySelectorAll('.node')];let timer;
-    function setStep(index){nodes.forEach((node,i)=>{node.classList.toggle('active',i===index);node.classList.toggle('done',i<index);node.querySelector('.state').textContent=i<index?'done':i===index?'running':'waiting';});}
+    function setStep(index){nodes.forEach((node,i)=>{node.classList.toggle('active',i===index);node.classList.toggle('done',i<index);node.querySelector('.state').textContent=i<index?'done':i===index?'running':'idle';});}
     function finishSteps(){nodes.forEach(node=>{node.classList.remove('active');node.classList.add('done');node.querySelector('.state').textContent='done';});}
     function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-    runButton.addEventListener('click',async()=>{runButton.disabled=true;runButton.textContent='Agent 正在运行…';statusEl.textContent='RUNNING';statusEl.className='status';resultEl.className='empty';resultEl.innerHTML='<div>正在创建持久 Ticket 并收集仓库证据…</div>';let step=0;setStep(0);timer=setInterval(()=>{step=Math.min(4,step+1);setStep(step);},620);
+    runButton.addEventListener('click',async()=>{runButton.disabled=true;runButton.textContent='正在运行…';statusEl.textContent='RUNNING';statusEl.className='status';resultEl.className='empty';resultEl.innerHTML='<div><div class="empty-mark"><i></i>COLLECTING EVIDENCE</div><p>正在创建持久 Ticket 并读取仓库数据。</p></div>';let step=0;setStep(0);timer=setInterval(()=>{step=Math.min(4,step+1);setStep(step);},620);
       try{const response=await fetch('/demo/api/run',{method:'POST'});const data=await response.json();if(!response.ok)throw new Error(data.reason||data.error||'demo_failed');clearInterval(timer);finishSteps();statusEl.textContent='COMPLETED';statusEl.className='status ok';const evidence=(data.draft.evidence||[]).map(item=>'<div class="evidence-item"><b>'+esc(item.reference)+'</b><p>'+esc(item.finding)+'</p></div>').join('');resultEl.className='';resultEl.innerHTML='<p class="summary">'+esc(data.draft.summary)+'</p><div class="evidence">'+evidence+'</div><div class="receipt"><div>Ticket<b>'+esc(data.ticket.ticket_id)+'</b></div><div>Operation<b>'+esc(data.ticket.operation_id)+'</b></div><div>Outbox<b>'+esc(data.delivery.outbox.status)+'</b></div></div>';
-      }catch(error){clearInterval(timer);nodes.forEach(node=>node.classList.remove('active'));statusEl.textContent='FAILED';resultEl.className='';resultEl.innerHTML='<div class="error">演示执行失败：'+esc(error.message)+'<br/>请稍后重试。</div>';}finally{runButton.disabled=false;runButton.textContent='再次运行演示';}});
+      }catch(error){clearInterval(timer);nodes.forEach(node=>node.classList.remove('active'));statusEl.textContent='FAILED';resultEl.className='';resultEl.innerHTML='<div class="error">演示执行失败：'+esc(error.message)+'<br/>请稍后重试。</div>';}finally{runButton.disabled=false;runButton.textContent='再次运行';}});
   </script>
 </body>
 </html>`;
