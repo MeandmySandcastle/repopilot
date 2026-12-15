@@ -3,10 +3,14 @@
 [![CI](https://github.com/MeandmySandcastle/repopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/MeandmySandcastle/repopilot/actions/workflows/ci.yml)
 
 公开代码：<https://github.com/MeandmySandcastle/repopilot>  
-在线演示：<https://durable-repo-agent.durable-repo-agent.workers.dev>
+交互演示（固定样例） [打开 RepoPilot](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/)
+
+原版 Worker [访问演示服务](https://durable-repo-agent.durable-repo-agent.workers.dev)
 真实写入沙箱：<https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1>
 
-RepoPilot 是一个面向 GitHub 仓库的可恢复协作 Agent。它把 webhook 事件变成持久 Ticket，调用受限的只读工具收集证据，生成结构化诊断；外部写入必须经过人工审批，并由 Transactional Outbox 在重试和崩溃恢复时抑制重复副作用。
+RepoPilot 根据 GitHub Issue 中的请求排查问题，引用仓库文件与 CI 记录生成回复草稿。模型只读。审批通过后，服务端负责发布评论或创建单文件草稿 PR。
+
+如果 GitHub 已经保存了评论，但本地没有收到响应，直接重试可能给用户发两条评论。RepoPilot 在重试时先查远端标记，已完成的任务则直接复用本地回执。[阅读投递机制与故障测试](docs/outbox-recovery.md)
 
 ![RepoPilot 可视化演示](artifacts/repopilot-demo.png)
 
@@ -21,9 +25,9 @@ GitHub webhook
   -> Pi Harness 持久 Session
   -> GitHub 只读工具收集 Issue / Check / Code / File 证据
   -> Zod 校验结构化草稿
-  -> awaiting_approval
-  -> action hash 校验
-  -> Transactional Outbox
+  -> completed + 待审提案
+  -> 决策时比对 action hash
+  -> Transactional Outbox / 领取租约 / 复核动作与授权
   -> delivered / retry / dead_letter
 ```
 
@@ -41,16 +45,26 @@ GitHub webhook
 - 22 条冻结评测，覆盖准入、Schema、工具选择、证据、持久性和安全。
 - task-aware Candidate 根据任务文本选择工具并生成相应证据。
 
+## 草稿能否追溯到工具结果
+
+本地演示根据本轮成功的只读工具结果生成草稿。如果 README 没有安装命令，或文件缺失、读取被截断，演示会标出无法核实的内容。固定的 12 条合成检查题中，尝试读取指定来源的任务由 4 条增至 12 条。9 条要求摘录证据，3 条检查缺少依据时能否停止推断。
+
+使用 `npm run eval:agent` 复测，使用 `npm run verify:agent` 核验前后报告。真实模型的调用路径与本地结果分开，详见[评测口径与复现步骤](docs/evidence-evaluation.md)。
+
+## 写入可靠性
+
+本地测试对同一审批并发发起 16 次手动投递和 16 次队列调度。交换两个入口的首次调用顺序，两轮各发出一次模拟 POST。完成后每轮再重复请求 10 次，均从本地读取回执。测试使用 SQLite 和模拟 HTTP 传输，详见 [复现实验](docs/outbox-recovery.md)。下方的真实沙箱记录是独立的历史验证。
+
 ## 五分钟本地验证
 
-要求 Node.js 22+。以下命令不需要真实 GitHub 或 GLM Key：
+本地与 CI 均使用 Node.js 24。请在仓库根目录运行。以下命令不需要真实 GitHub 或 GLM Key：
 
 ```powershell
-cd projects/durable-repo-agent
 npm ci
 npm run doctor
 npm run check
 npm run eval:day30
+npm run dev
 ```
 
 访问 `http://127.0.0.1:8787/` 可打开可视化演示台。点击“运行一次完整演示”会在
@@ -102,7 +116,7 @@ npm run eval:heldout     # 对 12 个冻结的陌生公开仓库执行 36 个 li
 | 证据命中率 | 66.7% | 100% | 修复证据与任务不对应 |
 | 任务成功率 | 86.4% | 100% | 修复 `t02`、`t03`、`e02` |
 | 陌生仓库 Live | - | 12/12 case、36/36 任务、48/48 断言通过 | 12 个跨生态公开仓库，P95 2.511s |
-| 回归测试 | - | 12 个文件、74 项通过 | 覆盖函数、状态机、写入去重、运行时绑定和故障路径 |
+| 回归测试 | - | 15 个文件、115 项通过 | 覆盖函数、状态机、写入去重、运行时绑定和故障路径 |
 
 Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任务上下文 SHA-256；比较脚本会拒绝不同输入的结果。表中 100% 仅指冻结的本地确定性用例。
 
@@ -137,7 +151,8 @@ Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任
 - `src/github-tools.ts`：只读 GitHub Tool Schema 与 Adapter。
 - `src/github-publisher.ts`：真实评论发布、仓库白名单与远端幂等对账。
 - `src/github-draft-pr-publisher.ts`：受限 Draft PR、分支恢复和远端对账。
-- `src/action-store.ts`：审批、Outbox、租约和重试状态。
+- `src/action-store.ts` 保存审批、发件箱、租约和重试状态。
+- `src/outbox-delivery.ts` 统一处理手动投递、队列调度与回执重放。
 - `src/telemetry.ts`：本地 Trace 与 Langfuse 导出。
 - `evals/`：冻结用例、Baseline、Candidate 和对照脚本。
 - `tests/`：函数、状态机、故障和回归测试。

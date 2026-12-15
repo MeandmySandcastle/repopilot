@@ -1,6 +1,6 @@
 # GitHub 写入安全边界
 
-RepoPilot 的真实写入只支持 `github.comment`，并且必须先经过结构化草稿、人工审批、action hash 校验和 Transactional Outbox。运行时还需要同时满足以下条件：
+RepoPilot 支持评论和单文件草稿 PR。两者共用[审批与投递机制](outbox-recovery.md)。发布评论时需要满足以下条件。
 
 1. `GITHUB_WRITE_MODE=http`；
 2. 目标仓库完整匹配 `GITHUB_WRITE_REPOSITORIES` 白名单；

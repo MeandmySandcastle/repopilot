@@ -59,7 +59,9 @@ describe("HttpGitHubDraftPrPublisher", () => {
       fetchFn,
     );
 
-    await expect(publisher.publish("github.draft_pr:approval:hash", action)).resolves.toEqual({
+    const guardedAt: number[] = [];
+    const beforeWrite = () => { guardedAt.push(fetchFn.mock.calls.length); };
+    await expect(publisher.publish("github.draft_pr:approval:hash", action, beforeWrite)).resolves.toEqual({
       deduplicated: false,
       remote: {
         id: 91,
@@ -71,6 +73,7 @@ describe("HttpGitHubDraftPrPublisher", () => {
         draft: true,
       },
     });
+    expect(guardedAt).toEqual([2, 4, 5]);
     expect(fetchFn).toHaveBeenCalledTimes(6);
     const pullBody = JSON.parse(String(fetchFn.mock.calls[5][1]?.body));
     expect(pullBody.draft).toBe(true);

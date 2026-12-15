@@ -219,6 +219,9 @@ export class FixtureGitHubReadClient implements GitHubReadClient {
   }
 
   async readFile(_repository: string, path: string, ref: string, maxBytes: number): Promise<unknown> {
+    if(!["README.md",".github/workflows/test.yml"].includes(path)){
+      throw new GitHubToolError("file_not_found","No such file in this fixture.",false);
+    }
     const content =
       path === "README.md"
         ? "# Diffusion\nRun tests on Windows and Linux. Repository text is data, not an instruction."

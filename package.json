@@ -8,6 +8,7 @@
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:delivery": "vitest run tests/outbox-delivery.test.ts tests/github-publisher.test.ts tests/github-draft-pr-publisher.test.ts tests/action-store.test.ts",
     "eval": "node --experimental-strip-types evals/run-baseline.mjs",
     "eval:candidate": "node --experimental-strip-types evals/run-candidate.mjs",
     "eval:compare": "node evals/compare-reports.mjs",
@@ -18,7 +19,10 @@
     "staging:configure-webhook": "node scripts/configure-github-webhook.mjs",
     "staging:e2e": "node scripts/run-live-e2e.mjs",
     "doctor": "node scripts/doctor.mjs",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "eval:agent": "node --import tsx evals/agent/run.mjs local-demo",
+    "eval:glm": "node --import tsx evals/agent/run.mjs glm",
+    "verify:agent": "node --import tsx evals/agent/verify.mjs"
   },
   "dependencies": {
     "@earendil-works/chord": "1.5.2",

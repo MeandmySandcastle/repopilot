@@ -34,9 +34,31 @@ export function buildLocalToolPlan(issueNumber: number): PlannedToolCall[] {
 // the same frozen evaluation set can be replayed without spending model tokens.
 // A real model should make the same decision from the prompt and tool schemas.
 export function buildTaskAwareToolPlan(task: RepositoryTask): PlannedToolCall[] {
-  const text = `${task.subjectTitle}\n${task.body}`.toLowerCase();
-  const isDocumentation = /\b(readme|docs?|documentation|install(?:ation|ing)?)\b/.test(text);
-  const isCi = /\b(ci|check(?:s)?|workflow|runner|regression|failing|failure)\b/.test(text);
+  const original = [task.subjectTitle, task.body].join("\n");
+  const text = original.toLowerCase();
+  const direct = original.match(
+    /(?:^|[\s"'(]|[\u4e00-\u9fff])((?:\.github\/|[\w-][\w.-]*\/)*[\w-][\w.-]*\.(?:tsx?|jsx?|py|go|rs|json|ya?ml|md|rst|java|toml))(?=$|[^\w/])/i,
+  )?.[1];
+  if (
+    direct &&
+    direct.toLowerCase() !== "readme.md" &&
+    !direct.includes("..") &&
+    !/(?:secret|credential|private|password|token)/i.test(direct) &&
+    direct.length <= 500
+  ) {
+    return [
+      { name: "github_read_file", arguments: { path: direct, ref: "main", max_bytes: 4096 } },
+    ];
+  }
+  const isCi =
+    /\b(ci|check(?:s)?|workflow|runner|regression|failing|failure|failed)\b|持续集成|流水线|构建失败/.test(
+      text,
+    );
+  const asksForJob =
+    /(?:failed|failing|broken)\s+(?:job|check|build)|check (?:the )?failed|哪个任务失败/.test(text);
+  const isDocumentation =
+    !asksForJob &&
+    /\b(readme|docs?|documentation|install(?:ation|ing)?|setup)\b|安装|项目说明|文档/.test(text);
   const isWindowsCache = isCi && /\bwindows\b/.test(text) && /\bcache\b/.test(text);
 
   if (isDocumentation) {

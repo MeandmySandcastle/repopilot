@@ -8,42 +8,29 @@
 
 请求在Worker中对原始字节完成HMAC-SHA256验签，验签通过后才进入仓库Durable Object。DO在一个SQLite事务中写入Delivery，准入为`accept`时同时创建唯一Ticket。
 
-## `GET /v1/repositories/{owner}/{repo}/tickets/{ticket_id}`
+## 控制接口
 
-```json
-{
-  "ticket_id": "t_01",
-  "repository": "owner/repo",
-  "state": "awaiting_approval",
-  "summary": "CI failure appears related to an invalid fixture path.",
-  "evidence": [
-    {"type": "check", "url": "https://github.com/owner/repo/actions/runs/1"},
-    {"type": "file", "path": "tests/fixtures/config.json", "sha": "abc123"}
-  ],
-  "pending_action": {
-    "type": "post_comment",
-    "effect_key": "t_01:post_comment:v1"
-  }
-}
-```
+下表路径均以 `/v1/repositories/{owner}/{repo}` 为前缀。控制请求使用 Bearer 令牌，审批请求的 actor 字段用于记录操作人。
 
-## `POST /v1/repositories/{owner}/{repo}/tickets/{ticket_id}/decision`
+| 请求 | 行为 |
+|---|---|
+| GET `/tickets/{ticket_id}` | 查看任务当前状态 |
+| POST `/tickets/{ticket_id}/comment-proposal` | 从已完成的回复草稿创建提案，返回 approval 和 actionHash |
+| POST `/approvals/{approval_id}/decision` | 传入下方 JSON。通过时在同一事务中创建 outbox |
+| GET `/outbox/{outbox_id}` | 核对状态、尝试次数与远端回执 |
+| POST `/outbox/{outbox_id}/deliver` | 定向领取，已完成时返回已有回执与 replayed=true |
+| POST `/outbox/dispatch` | 领取最早可执行的记录，没有候选时返回 status=idle |
 
 ```json
 {
   "decision": "approve",
-  "action_hash": "sha256:...",
-  "reason": "Reviewed draft and evidence"
+  "actor": "reviewer",
+  "actionHash": "<提案返回的 64 位十六进制摘要>"
 }
 ```
 
-`approve` 和 `deny` 都写入不可变事件。过期或 action hash 不匹配返回409。
+拒绝时 decision 使用 deny。摘要不匹配返回 409。定向领取遇到有效租约、尚未到期的退避或死信也返回 409。发布失败后应核对状态、retryable 与 next_attempt_at。租约模拟参数 now_ms、lease_ms、simulate 仅用于本地 fixture 测试，真实写入模式返回 400。
 
 ## `GET /health`
 
-只证明 Worker 可响应。
-
-## `GET /ready`
-
-检查配置、Durable Object binding、Pi 模型配置和 GitHub API 只读连通性。GitHub 写权限只在真正执行动作时再次检查。
-
+仅检查 Worker 响应能力。详见[故障恢复](outbox-recovery.md)。

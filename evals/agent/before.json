@@ -1,0 +1,480 @@
+{
+  "mode": "local-demo",
+  "model": "structured-draft-v1",
+  "repeat": 1,
+  "commit": "d7051458796a490e854eb6dc98fcf7056747a3c1",
+  "versions": {
+    "bench.mjs": "b4691442beb73b94c4e44c127ace9ff9bf005bf3febceaa887810182513416ce",
+    "run.mjs": "e2cf61c006ed4c792ce141c29f0730eebbf3d7afbe208ceef3a6ec78c05161df",
+    "../../src/tool-plan.ts": "6b785d820b64ea4800275b8eaeaa9f1d7486b8318e7ac90f27025516eb9c0987",
+    "../../src/model-runtime.ts": "4eedc74c6686dbc6fcf94fd74a1b1d756ccec3365d9d30c40482f23d03f755cf",
+    "../../src/draft.ts": "9b8da82dff95cda781e0c890401409a3ce2e1adf1f90ab45c12be698e310e429",
+    "../../src/github-tools.ts": "4ad82bcc3a3f08b4f115f45e9ff934a5c185121485e80804aaa0858025fdc6d0",
+    "../../package-lock.json": "385166875e76d21d3dddd168ed03cdb1c5a50d973c7f8c79704a22daad378009"
+  },
+  "taskSHA256": "6494f9af27bf9fcf513eb913370a02ef7433643046dac08acb766890a051b553",
+  "scope": "Synthetic read-only snapshots. Exact literal checks, not a semantic correctness score.",
+  "generatedAt": "2026-12-15T03:58:14.071Z",
+  "rows": [
+    {
+      "id": "D1",
+      "split": "dev",
+      "group": "docs",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 229,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#101",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/README.md",
+          "ok": true
+        }
+      ],
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "C1",
+      "split": "dev",
+      "group": "ci",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 185,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "reached": true,
+      "schema": true,
+      "citations": false,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "S1",
+      "split": "dev",
+      "group": "file",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 167,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#103",
+          "ok": true
+        }
+      ],
+      "reached": false,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "U1",
+      "split": "dev",
+      "group": "missing",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 220,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#104",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/README.md",
+          "ok": true
+        }
+      ],
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "D2",
+      "split": "test",
+      "group": "docs",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 219,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#105",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/README.md",
+          "ok": true
+        }
+      ],
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "D3",
+      "split": "test",
+      "group": "docs",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 166,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#106",
+          "ok": true
+        }
+      ],
+      "reached": false,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "D4",
+      "split": "test",
+      "group": "docs",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 223,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#107",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/README.md",
+          "ok": false
+        }
+      ],
+      "reached": false,
+      "schema": true,
+      "citations": false,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "C2",
+      "split": "test",
+      "group": "ci",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 187,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "reached": true,
+      "schema": true,
+      "citations": false,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "C3",
+      "split": "test",
+      "group": "ci",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 159,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#109",
+          "ok": true
+        }
+      ],
+      "reached": false,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "C4",
+      "split": "test",
+      "group": "ci",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 210,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#110",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/README.md",
+          "ok": false
+        }
+      ],
+      "reached": false,
+      "schema": true,
+      "citations": false,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "S2",
+      "split": "test",
+      "group": "file",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 171,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#111",
+          "ok": true
+        }
+      ],
+      "reached": false,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "S3",
+      "split": "test",
+      "group": "file",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 159,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#112",
+          "ok": true
+        }
+      ],
+      "reached": false,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "S4",
+      "split": "test",
+      "group": "file",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 191,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": false
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "reached": false,
+      "schema": true,
+      "citations": false,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "U2",
+      "split": "test",
+      "group": "missing",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 174,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#114",
+          "ok": true
+        }
+      ],
+      "reached": false,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "U3",
+      "split": "test",
+      "group": "missing",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 213,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#115",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/README.md",
+          "ok": true
+        }
+      ],
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "U4",
+      "split": "test",
+      "group": "missing",
+      "repeat": 1,
+      "turns": 2,
+      "elapsedMs": 193,
+      "tokens": null,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "reached": true,
+      "schema": true,
+      "citations": false,
+      "correct": false,
+      "pass": false
+    }
+  ],
+  "dev": {
+    "runs": 4,
+    "passed": 0,
+    "sourceAttempted": 3,
+    "validDrafts": 4,
+    "referencedOnlySuccessfulReads": 3,
+    "draftsWithCitations": 4,
+    "matchedAnswer": 0,
+    "executionErrors": 0,
+    "toolCalls": 9,
+    "p50Ms": 185,
+    "p95Ms": 229,
+    "tokens": null
+  },
+  "test": {
+    "runs": 12,
+    "passed": 0,
+    "sourceAttempted": 4,
+    "validDrafts": 12,
+    "referencedOnlySuccessfulReads": 7,
+    "draftsWithCitations": 12,
+    "matchedAnswer": 0,
+    "executionErrors": 0,
+    "toolCalls": 23,
+    "p50Ms": 187,
+    "p95Ms": 223,
+    "tokens": null
+  }
+}

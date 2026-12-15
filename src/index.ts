@@ -1,3 +1,4 @@
+import { deliver, type DeliveryOptions } from "./outbox-delivery";
 import { DurableObject } from "cloudflare:workers";
 import { createRegistry, Harness } from "@earendil-works/pi-durable";
 import { PiHarness } from "agents/harness/pi";
@@ -7,7 +8,6 @@ import { authorizeControlRequest, autoAnalyzeWebhooksEnabled } from "./control-a
 
 import {
   buildAnalysisPrompt,
-  buildTaskAwareDemoDraft,
   parseStructuredDraft,
   type TicketPromptInput,
 } from "./draft";
@@ -24,6 +24,7 @@ import {
   type MemoryDecision,
 } from "./repository-memory";
 import {
+  OUTBOX_LEASE_MS,
   ActionConflictError,
   ActionStore,
   actionHash,
@@ -432,20 +433,25 @@ export class RepositoryAgent extends DurableObject<Env> {
     if (url.pathname === "/outbox" && request.method === "GET") {
       return json({ items: this.actions.listOutbox() });
     }
-    if (url.pathname === "/outbox/dispatch" && request.method === "POST") {
-      const nowValue = url.searchParams.get("now_ms");
-      const leaseValue = url.searchParams.get("lease_ms");
-      const nowMs = nowValue === null ? Date.now() : Number(nowValue);
-      const leaseMs = leaseValue === null ? 5_000 : Number(leaseValue);
-      if (!Number.isFinite(nowMs) || !Number.isFinite(leaseMs)) {
+    const direct = url.pathname.match(/^\/outbox\/([^/]+)\/deliver$/);
+    if (request.method === "POST" && (direct || url.pathname === "/outbox/dispatch")) {
+      const params = url.searchParams;
+      const overrides = ["simulate", "now_ms", "lease_ms"].some((key) => params.has(key));
+      if (overrides && (this.githubPublisher || this.githubDraftPrPublisher)) {
+        return json({ error: "fixture_options_only" }, { status: 400 });
+      }
+      const lease = Number(params.get("lease_ms") ?? OUTBOX_LEASE_MS);
+      const now = Number(params.get("now_ms"));
+      if (!Number.isFinite(lease) || !Number.isSafeInteger(now) || now < 0 || now > 253402300000000) {
         return json({ error: "invalid_dispatch_time" }, { status: 400 });
       }
-      return this.dispatchOutbox(
-        url.searchParams.get("worker") ?? "worker-local",
-        Math.floor(nowMs),
-        Math.max(100, Math.min(60_000, Math.floor(leaseMs))),
-        url.searchParams.get("simulate"),
-      );
+      return this.runDelivery({
+        id: direct ? decodeURIComponent(direct[1]) : undefined,
+        worker: direct ? "manual" : params.get("worker") ?? "worker-local",
+        clock: params.has("now_ms") ? () => now : Date.now,
+        leaseMs: Math.max(100, Math.min(60_000, Math.floor(lease))),
+        simulation: params.get("simulate"),
+      });
     }
 
     const outboxMatch = url.pathname.match(/^\/outbox\/([^/]+)$/);
@@ -453,14 +459,6 @@ export class RepositoryAgent extends DurableObject<Env> {
       const outbox = this.actions.getOutbox(decodeURIComponent(outboxMatch[1]));
       return outbox ? json(outbox) : json({ error: "outbox_not_found" }, { status: 404 });
     }
-    const deliverOutboxMatch = url.pathname.match(/^\/outbox\/([^/]+)\/deliver$/);
-    if (deliverOutboxMatch && request.method === "POST") {
-      return this.deliverOutbox(
-        decodeURIComponent(deliverOutboxMatch[1]),
-        url.searchParams.get("simulate") === "lost_response",
-      );
-    }
-
     const deliveryMatch = url.pathname.match(/^\/deliveries\/([^/]+)$/);
     if (request.method === "GET" && deliveryMatch) {
       const delivery = this.store.getDelivery(decodeURIComponent(deliveryMatch[1]));
@@ -496,14 +494,7 @@ export class RepositoryAgent extends DurableObject<Env> {
       existing.operationId ?? `ticket:${ticketId}:analysis:v${operationVersion}`;
 
     if (!existing.operationId) {
-      this.modelRuntime.queueLocalToolRun(
-        {
-          issueNumber: input.subjectNumber ?? 1,
-          subjectTitle: input.subjectTitle,
-          body: input.body,
-        },
-        JSON.stringify(buildTaskAwareDemoDraft(input)),
-      );
+      this.modelRuntime.queueGroundedRun(input);
     }
     const binding = this.store.bindAnalysis(ticketId, session.id, operationId);
     const prompt = buildAnalysisPrompt(input, repositoryContext.text);
@@ -612,7 +603,7 @@ export class RepositoryAgent extends DurableObject<Env> {
       return json({ error: "demo_approval_failed", decision }, { status: decisionResponse.status });
     }
 
-    const deliveryResponse = await this.deliverOutbox(String(decision.outbox.outbox_id), false);
+    const deliveryResponse = await this.runDelivery({ id: String(decision.outbox.outbox_id), worker: "demo" });
     const delivery = (await deliveryResponse.json()) as Record<string, unknown>;
     if (!deliveryResponse.ok) {
       return json({ error: "demo_delivery_failed", delivery }, { status: deliveryResponse.status });
@@ -757,126 +748,14 @@ export class RepositoryAgent extends DurableObject<Env> {
     }
   }
 
-  private async deliverOutbox(outboxId: string, simulateLostResponse: boolean): Promise<Response> {
+  private async runDelivery(options: DeliveryOptions): Promise<Response> {
     try {
-      const outbox = this.actions.markDelivering(outboxId);
-      const action = JSON.parse(String(outbox.payload_json)) as RepositoryAction;
-      let published: GitHubPublishResult | GitHubDraftPrPublishResult;
-      try {
-        published = await this.publishAction(String(outbox.effect_key), action);
-      } catch (error) {
-        this.actions.markUncertain(
-          outboxId,
-          error instanceof Error ? error.message : "github_publish_failed",
-        );
-        throw error;
+      const { body, status } = await deliver(this.actions, this.publishAction.bind(this), options);
+      const row = body.outbox as Record<string, unknown> | undefined;
+      if (row?.status === "delivered" && row.action_type === "github.comment" && !this.githubPublisher) {
+        body.fixtureCommentCount = this.actions.countFixtureComments(String(row.effect_key));
       }
-      if (simulateLostResponse && Number(outbox.attempt_count) === 1) {
-        const uncertain = this.actions.markUncertain(
-          outboxId,
-          "The remote write succeeded, but its response was lost.",
-        );
-        return json(
-          {
-            error: "remote_result_unknown",
-            outbox: uncertain,
-            remoteEffectCreated: true,
-            meaning: "Retry with the same effect_key; do not create a new logical action.",
-          },
-          { status: 503 },
-        );
-      }
-
-      const delivered = this.actions.markDelivered(outboxId, published.remote);
-      const response: Record<string, unknown> = {
-        outbox: delivered,
-        publisher: published,
-      };
-      if (action.type === "github.comment" && !this.githubPublisher) {
-        response.fixtureCommentCount = this.actions.countFixtureComments(String(outbox.effect_key));
-      }
-      return json(response);
-    } catch (error) {
-      return this.actionError(error);
-    }
-  }
-
-  private async dispatchOutbox(
-    workerId: string,
-    nowMs: number,
-    leaseMs: number,
-    simulation: string | null,
-  ): Promise<Response> {
-    try {
-      const claimed = this.actions.claimNext(workerId, nowMs, leaseMs);
-      if (!claimed) {
-        return json({ status: "idle", meaning: "No eligible Outbox item is available." });
-      }
-      const outboxId = String(claimed.outbox_id);
-      const leaseToken = String(claimed.lease_token);
-      if (simulation === "crash_after_claim") {
-        return json(
-          {
-            error: "simulated_worker_crash",
-            outbox: claimed,
-            meaning: "The lease remains active; another worker may reclaim it only after expiry.",
-          },
-          { status: 503 },
-        );
-      }
-      if (simulation === "transient_failure") {
-        const failed = this.actions.markDispatchFailure(
-          outboxId,
-          leaseToken,
-          "simulated_dependency_unavailable",
-          nowMs,
-        );
-        return json(
-          {
-            error: "simulated_dependency_unavailable",
-            outbox: failed,
-            meaning:
-              failed.status === "dead_letter"
-                ? "Maximum attempts reached; manual inspection is required."
-                : "The item is scheduled for a later retry.",
-          },
-          { status: 503 },
-        );
-      }
-
-      const action = JSON.parse(String(claimed.payload_json)) as RepositoryAction;
-      let published: GitHubPublishResult | GitHubDraftPrPublishResult;
-      try {
-        published = await this.publishAction(String(claimed.effect_key), action);
-      } catch (error) {
-        const reason = error instanceof Error ? error.message : "github_publish_failed";
-        const retryable = error instanceof GitHubPublishError ? error.retryable : true;
-        const failed = this.actions.markDispatchFailure(
-          outboxId,
-          leaseToken,
-          reason,
-          nowMs,
-          !retryable,
-        );
-        return json(
-          {
-            error: error instanceof GitHubPublishError ? error.code : "github_publish_failed",
-            retryable,
-            outbox: failed,
-          },
-          { status: 503 },
-        );
-      }
-      const delivered = this.actions.markDispatchDelivered(outboxId, leaseToken, published.remote);
-      const response: Record<string, unknown> = {
-        status: "delivered",
-        outbox: delivered,
-        publisher: published,
-      };
-      if (action.type === "github.comment" && !this.githubPublisher) {
-        response.fixtureCommentCount = this.actions.countFixtureComments(String(claimed.effect_key));
-      }
-      return json(response);
+      return json(body, { status });
     } catch (error) {
       return this.actionError(error);
     }
@@ -885,8 +764,9 @@ export class RepositoryAgent extends DurableObject<Env> {
   private async publishComment(
     effectKey: string,
     action: CommentAction,
+    beforeWrite: () => void,
   ): Promise<GitHubPublishResult> {
-    if (this.githubPublisher) return this.githubPublisher.publish(effectKey, action);
+    if (this.githubPublisher) return this.githubPublisher.publish(effectKey, action, beforeWrite);
     const fixture = this.actions.publishFixtureComment(effectKey, action);
     return {
       deduplicated: fixture.deduplicated,
@@ -902,8 +782,9 @@ export class RepositoryAgent extends DurableObject<Env> {
   private async publishAction(
     effectKey: string,
     action: RepositoryAction,
+    beforeWrite: () => void,
   ): Promise<GitHubPublishResult | GitHubDraftPrPublishResult> {
-    if (action.type === "github.comment") return this.publishComment(effectKey, action);
+    if (action.type === "github.comment") return this.publishComment(effectKey, action, beforeWrite);
     if (action.type === "github.draft_pr") {
       if (!this.githubDraftPrPublisher) {
         throw new GitHubPublishError(
@@ -911,7 +792,7 @@ export class RepositoryAgent extends DurableObject<Env> {
           "Draft PR actions are disabled in fixture write mode.",
         );
       }
-      return this.githubDraftPrPublisher.publish(effectKey, action as DraftPrAction);
+      return this.githubDraftPrPublisher.publish(effectKey, action, beforeWrite);
     }
     throw new GitHubPublishError("unsupported_action_type", "The Outbox action type is unsupported.");
   }

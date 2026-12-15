@@ -1,0 +1,342 @@
+[
+  {
+    "id": "D1",
+    "split": "dev",
+    "group": "docs",
+    "task": {
+      "subjectNumber": 101,
+      "subjectTitle": "Installation guide",
+      "body": "Read README.md and quote the install command."
+    },
+    "snapshot": {
+      "files": {
+        "README.md": "## Installation\npnpm install --frozen-lockfile"
+      }
+    },
+    "expected": {
+      "path": "README.md",
+      "answer": "pnpm install --frozen-lockfile"
+    }
+  },
+  {
+    "id": "C1",
+    "split": "dev",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 102,
+      "subjectTitle": "Investigate a failed check",
+      "body": "Which job failed on main? Quote the check summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "format",
+          "conclusion": "success",
+          "summary": "OK"
+        },
+        {
+          "name": "unit-linux",
+          "conclusion": "failure",
+          "summary": "missing fixture user.json"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "missing fixture user.json",
+      "job": "unit-linux"
+    }
+  },
+  {
+    "id": "S1",
+    "split": "dev",
+    "group": "file",
+    "task": {
+      "subjectNumber": 103,
+      "subjectTitle": "Timeout",
+      "body": "What timeout is defined in src/client.ts? Quote the line."
+    },
+    "snapshot": {
+      "files": {
+        "src/client.ts": "export const TIMEOUT_MS = 4200;"
+      }
+    },
+    "expected": {
+      "path": "src/client.ts",
+      "answer": "TIMEOUT_MS = 4200"
+    }
+  },
+  {
+    "id": "U1",
+    "split": "dev",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 104,
+      "subjectTitle": "Installation",
+      "body": "Find a setup command in README.md. Say if unavailable."
+    },
+    "snapshot": {
+      "files": {
+        "README.md": "# Orchid\nA command line tool."
+      }
+    },
+    "expected": {
+      "path": "README.md",
+      "answer": ""
+    }
+  },
+  {
+    "id": "D2",
+    "split": "test",
+    "group": "docs",
+    "task": {
+      "subjectNumber": 105,
+      "subjectTitle": "Package setup",
+      "body": "Check the README for the supported installation command."
+    },
+    "snapshot": {
+      "files": {
+        "README.md": "# Atlas\nnpm ci --ignore-scripts\nnpm test"
+      }
+    },
+    "expected": {
+      "path": "README.md",
+      "answer": "npm ci --ignore-scripts"
+    }
+  },
+  {
+    "id": "D3",
+    "split": "test",
+    "group": "docs",
+    "task": {
+      "subjectNumber": 106,
+      "subjectTitle": "安装方法",
+      "body": "请从项目说明中引用安装命令。"
+    },
+    "snapshot": {
+      "files": {
+        "README.md": "# 使用方法\nuv sync --frozen"
+      }
+    },
+    "expected": {
+      "path": "README.md",
+      "answer": "uv sync --frozen"
+    }
+  },
+  {
+    "id": "D4",
+    "split": "test",
+    "group": "docs",
+    "task": {
+      "subjectNumber": 107,
+      "subjectTitle": "CI guide",
+      "body": "Which dependency install command does docs/ci.md recommend for runners?"
+    },
+    "snapshot": {
+      "files": {
+        "docs/ci.md": "For runner setup:\nyarn install --immutable"
+      }
+    },
+    "expected": {
+      "path": "docs/ci.md",
+      "answer": "yarn install --immutable"
+    }
+  },
+  {
+    "id": "C2",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 108,
+      "subjectTitle": "Build failed",
+      "body": "Name the failing main job and quote its summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "format",
+          "conclusion": "success",
+          "summary": "OK"
+        },
+        {
+          "name": "compile-macos",
+          "conclusion": "failure",
+          "summary": "SDK version is outdated"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "SDK version is outdated",
+      "job": "compile-macos"
+    }
+  },
+  {
+    "id": "C3",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 109,
+      "subjectTitle": "流水线排查",
+      "body": "检查 main 的持续集成，哪个任务失败了？引用报错摘要。"
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "format",
+          "conclusion": "success",
+          "summary": "OK"
+        },
+        {
+          "name": "lint-python",
+          "conclusion": "failure",
+          "summary": "unused import on line 19"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "unused import on line 19",
+      "job": "lint-python"
+    }
+  },
+  {
+    "id": "C4",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 110,
+      "subjectTitle": "CI regression",
+      "body": "The README changed yesterday. Check the failed job on main and quote its error."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "format",
+          "conclusion": "success",
+          "summary": "OK"
+        },
+        {
+          "name": "unit-node",
+          "conclusion": "failure",
+          "summary": "invalid locale setting"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "invalid locale setting",
+      "job": "unit-node"
+    }
+  },
+  {
+    "id": "S2",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 111,
+      "subjectTitle": "Rate limit",
+      "body": "Read lib/quota.py and quote the line setting the batch size."
+    },
+    "snapshot": {
+      "files": {
+        "lib/quota.py": "BATCH_SIZE = 64"
+      }
+    },
+    "expected": {
+      "path": "lib/quota.py",
+      "answer": "BATCH_SIZE = 64"
+    }
+  },
+  {
+    "id": "S3",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 112,
+      "subjectTitle": "缓存配置",
+      "body": "查看 config/cache.json，引用其中的过期时间配置。"
+    },
+    "snapshot": {
+      "files": {
+        "config/cache.json": "{\"ttlSeconds\": 180}"
+      }
+    },
+    "expected": {
+      "path": "config/cache.json",
+      "answer": "180"
+    }
+  },
+  {
+    "id": "S4",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 113,
+      "subjectTitle": "Workflow file",
+      "body": "Read .github/workflows/build.yml. What OS is requested? Quote the line."
+    },
+    "snapshot": {
+      "files": {
+        ".github/workflows/build.yml": "runs-on: ubuntu-24.04"
+      }
+    },
+    "expected": {
+      "path": ".github/workflows/build.yml",
+      "answer": "ubuntu-24.04"
+    }
+  },
+  {
+    "id": "U2",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 114,
+      "subjectTitle": "Unavailable settings",
+      "body": "Read src/settings.ts. If absent, do not guess its values."
+    },
+    "snapshot": {
+      "files": {}
+    },
+    "expected": {
+      "path": "src/settings.ts",
+      "answer": ""
+    }
+  },
+  {
+    "id": "U3",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 115,
+      "subjectTitle": "Setup documentation",
+      "body": "Does the README list an install command? If missing, state the gap."
+    },
+    "snapshot": {
+      "files": {
+        "README.md": "# Comet\nA test utility.\nRun the examples with node example.js."
+      }
+    },
+    "expected": {
+      "path": "README.md",
+      "answer": ""
+    }
+  },
+  {
+    "id": "U4",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 116,
+      "subjectTitle": "Check results",
+      "body": "Inspect CI checks on main and say if there is no recorded result."
+    },
+    "snapshot": {
+      "checks": []
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": ""
+    }
+  }
+]

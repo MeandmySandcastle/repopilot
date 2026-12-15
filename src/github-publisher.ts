@@ -1,3 +1,4 @@
+import { ActionConflictError } from "./action-store";
 import type { CommentAction } from "./action-store";
 
 export type GitHubPublishedComment = {
@@ -23,7 +24,7 @@ export class GitHubPublishError extends Error {
 }
 
 export interface GitHubCommentPublisher {
-  publish(effectKey: string, action: CommentAction): Promise<GitHubPublishResult>;
+  publish(effectKey: string, action: CommentAction, beforeWrite?: () => void): Promise<GitHubPublishResult>;
 }
 
 type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
@@ -104,7 +105,7 @@ export class HttpGitHubCommentPublisher implements GitHubCommentPublisher {
     }
   }
 
-  async publish(effectKey: string, action: CommentAction): Promise<GitHubPublishResult> {
+  async publish(effectKey: string, action: CommentAction, beforeWrite?: () => void): Promise<GitHubPublishResult> {
     const repository = normalizeRepository(action.repository);
     if (!this.allowedRepositories.has(repository)) {
       throw new GitHubPublishError(
@@ -148,6 +149,16 @@ export class HttpGitHubCommentPublisher implements GitHubCommentPublisher {
           };
         }
         pageUrl = nextPage(response.headers.get("link"));
+        if (pageUrl) {
+          const next = new URL(pageUrl);
+          const path = new URL(baseUrl).pathname;
+          // GitHub also uses the numeric repository route in Link headers.
+          const numeric = new RegExp("^/repositories/[0-9]+/issues/" + action.issueNumber + "/comments$");
+          if (next.origin !== "https://api.github.com" ||
+              (next.pathname !== path && !numeric.test(next.pathname))) {
+            throw new GitHubPublishError("invalid_pagination", "Unexpected reconciliation link.");
+          }
+        }
         pageCount += 1;
       }
 
@@ -158,6 +169,7 @@ export class HttpGitHubCommentPublisher implements GitHubCommentPublisher {
         );
       }
 
+      beforeWrite?.();
       const response = await this.request(baseUrl, {
         method: "POST",
         body: JSON.stringify({ body: `${action.body.trim()}\n\n${marker}` }),
@@ -181,7 +193,7 @@ export class HttpGitHubCommentPublisher implements GitHubCommentPublisher {
         },
       };
     } catch (error) {
-      if (error instanceof GitHubPublishError) throw error;
+      if (error instanceof GitHubPublishError || error instanceof ActionConflictError) throw error;
       throw new GitHubPublishError(
         "github_write_network_error",
         error instanceof Error ? error.message : "GitHub write request failed.",
@@ -197,7 +209,7 @@ export class HttpGitHubCommentPublisher implements GitHubCommentPublisher {
     headers.set("content-type", "application/json");
     headers.set("user-agent", "RepoPilot/0.1");
     headers.set("x-github-api-version", "2022-11-28");
-    return this.fetchFn(url, { ...init, headers });
+    return this.fetchFn(url, { ...init, headers, redirect: "error" });
   }
 }
 

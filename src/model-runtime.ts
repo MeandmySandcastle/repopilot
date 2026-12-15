@@ -8,7 +8,9 @@ import {
 import { createModels } from "@earendil-works/pi-ai/models";
 import { zaiCodingCnProvider } from "@earendil-works/pi-ai/providers/zai-coding-cn";
 
-import { buildTaskAwareToolPlan, type RepositoryTask } from "./tool-plan";
+import { buildTaskAwareToolPlan } from "./tool-plan";
+import { groundedDraft } from "./evidence";
+import type { TicketPromptInput } from "./draft";
 
 export type ModelEnv = {
   MODEL_MODE?: string;
@@ -41,8 +43,7 @@ export class RepositoryModelRuntime {
   createModels() {
     const models = createModels({
       authContext: {
-        env: async (name) =>
-          name === "ZAI_CODING_CN_API_KEY" ? this.env.GLM_API_KEY : undefined,
+        env: async (name) => (name === "ZAI_CODING_CN_API_KEY" ? this.env.GLM_API_KEY : undefined),
         fileExists: async () => false,
       },
     });
@@ -57,23 +58,21 @@ export class RepositoryModelRuntime {
     }
   }
 
-  queueLocalToolRun(task: RepositoryTask, text: string): void {
+  queueGroundedRun(ticket: TicketPromptInput): void {
     if (this.mode !== "local-demo") return;
-    const toolCalls = buildTaskAwareToolPlan(task).map((call) =>
-      fauxToolCall(call.name, call.arguments),
-    );
+    const toolCalls = buildTaskAwareToolPlan({
+      ...ticket,
+      issueNumber: ticket.subjectNumber ?? 1,
+    }).map((call) => fauxToolCall(call.name, call.arguments));
     this.faux.appendResponses([
       fauxAssistantMessage(
-        [
-          fauxThinking("I need repository evidence before drafting a response."),
-          ...toolCalls,
-        ],
+        [fauxThinking("I need repository evidence before drafting a response."), ...toolCalls],
         { stopReason: "toolUse" },
       ),
-      fauxAssistantMessage([
-        fauxThinking("The read-only tool results provide enough evidence for a cautious draft."),
-        fauxText(text),
-      ]),
+      (context) =>
+        fauxAssistantMessage([
+          fauxText(JSON.stringify(groundedDraft(ticket, toolCalls, context.messages))),
+        ]),
     ]);
   }
 }

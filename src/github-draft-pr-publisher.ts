@@ -1,3 +1,4 @@
+import { ActionConflictError } from "./action-store";
 import type { DraftPrAction } from "./action-store";
 import { GitHubPublishError, parseWriteRepositories } from "./github-publisher";
 
@@ -132,7 +133,7 @@ export class HttpGitHubDraftPrPublisher {
     }
   }
 
-  async publish(effectKey: string, rawAction: DraftPrAction): Promise<GitHubDraftPrPublishResult> {
+  async publish(effectKey: string, rawAction: DraftPrAction, beforeWrite?: () => void): Promise<GitHubDraftPrPublishResult> {
     const action = validateDraftPrAction(rawAction);
     if (!this.allowedRepositories.has(action.repository)) {
       throw new GitHubPublishError(
@@ -155,6 +156,7 @@ export class HttpGitHubDraftPrPublisher {
         throw new GitHubPublishError("github_write_invalid_response", "GitHub returned no base commit SHA.", true);
       }
 
+      beforeWrite?.();
       const branchResponse = await this.request(`/repos/${action.repository}/git/refs`, {
         method: "POST",
         body: JSON.stringify({ ref: `refs/heads/${action.branch}`, sha: baseRef.object.sha }),
@@ -230,6 +232,7 @@ export class HttpGitHubDraftPrPublisher {
       }
 
       if (!existingContentMatches) {
+        beforeWrite?.();
         const updateResponse = await this.request(`/repos/${action.repository}/contents/${encodedPath}`, {
           method: "PUT",
           body: JSON.stringify({
@@ -242,6 +245,7 @@ export class HttpGitHubDraftPrPublisher {
         if (!updateResponse.ok) throw responseError(updateResponse.status, "file update");
       }
 
+      beforeWrite?.();
       const pullResponse = await this.request(`/repos/${action.repository}/pulls`, {
         method: "POST",
         body: JSON.stringify({
@@ -256,7 +260,7 @@ export class HttpGitHubDraftPrPublisher {
       const pull = (await pullResponse.json()) as Record<string, unknown>;
       return { deduplicated: false, remote: this.toRemote(action, pull) };
     } catch (error) {
-      if (error instanceof GitHubPublishError) throw error;
+      if (error instanceof GitHubPublishError || error instanceof ActionConflictError) throw error;
       throw new GitHubPublishError(
         "github_write_network_error",
         error instanceof Error ? error.message : "GitHub draft PR request failed.",

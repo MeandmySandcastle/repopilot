@@ -21,6 +21,8 @@ stateDiagram-v2
     failed --> running: 人工明确重试
 ```
 
+上图描述 Ticket 状态机允许的流转。评论提案使用单独的 approvals 记录，分析完成后 Ticket 保持 completed，实际发布状态以 outbox 为准。
+
 ## 关键规则
 
 - 状态改变必须附带事件、时间、原因和 actor。

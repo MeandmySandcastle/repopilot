@@ -143,3 +143,26 @@ describe("GitHub comment publisher", () => {
     ]);
   });
 });
+
+describe("comment reconciliation pagination", () => {
+  it("checks the second page before posting", async () => {
+    const http = vi.fn()
+      .mockResolvedValueOnce(Response.json([], {
+        headers: { link: '<https://api.github.com/repositories/7/issues/1/comments?page=2>; rel="next"' },
+      }))
+      .mockResolvedValueOnce(Response.json([{ id: 17, html_url: "https://github.com/a",
+        body: "Approved staging comment.\n\n<!-- repopilot-effect:abc -->" }]));
+    const publisher = new HttpGitHubCommentPublisher("fixture", [action.repository], http);
+    expect((await publisher.publish("abc", action)).remote.id).toBe(17);
+    expect(http.mock.calls.map(c => c[1].method)).toEqual(["GET", "GET"]);
+  });
+
+  it("rejects an off-origin next page before a second authenticated request", async () => {
+    const http = vi.fn().mockResolvedValueOnce(Response.json([], {
+      headers: { link: '<https://example.invalid/comments>; rel="next"' },
+    }));
+    const publisher = new HttpGitHubCommentPublisher("fixture", [action.repository], http);
+    await expect(publisher.publish("abc", action)).rejects.toMatchObject({ code: "invalid_pagination" });
+    expect(http).toHaveBeenCalledTimes(1);
+  });
+});

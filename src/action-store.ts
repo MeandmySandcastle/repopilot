@@ -22,6 +22,7 @@ export type RepositoryAction = CommentAction | DraftPrAction;
 export type ApprovalDecision = "approve" | "deny";
 
 export const OUTBOX_MAX_ATTEMPTS = 3;
+export const OUTBOX_LEASE_MS = 30_000;
 
 export function computeOutboxRetryDelayMs(attemptCount: number): number {
   return Math.min(30_000, 250 * 2 ** Math.max(0, attemptCount - 1));
@@ -95,6 +96,10 @@ export class ActionStore {
     this.ensureOutboxColumn("lease_owner", "TEXT");
     this.ensureOutboxColumn("lease_token", "TEXT");
     this.ensureOutboxColumn("lease_until", "TEXT");
+    // Legacy direct deliveries have no lease or trustworthy completion status.
+    sql.exec(`UPDATE outbox SET status = 'dead_letter', last_error = 'legacy_delivery_check_remote',
+      lease_owner = NULL, lease_token = NULL, lease_until = NULL, next_attempt_at = NULL
+      WHERE status = 'delivering'`);
     sql.exec(`
       CREATE TABLE IF NOT EXISTS simulated_github_comments (
         effect_key TEXT PRIMARY KEY,
@@ -228,19 +233,31 @@ export class ActionStore {
       .toArray()[0];
   }
 
-  claimNext(workerId: string, nowMs = Date.now(), leaseMs = 5_000) {
+  claimNext(workerId: string, nowMs = Date.now(), leaseMs = OUTBOX_LEASE_MS, requestedId?: string) {
     return this.storage.transactionSync(() => {
       const now = new Date(nowMs).toISOString();
+      // A worker can disappear after consuming its final attempt. Sweep on demand,
+      // even when no other entry is eligible. Never infer remote failure from expiry.
+      this.storage.sql.exec(
+        `UPDATE outbox SET status = 'dead_letter', last_error = 'attempts_exhausted_check_remote',
+            next_attempt_at = NULL, lease_owner = NULL, lease_token = NULL, lease_until = NULL,
+            updated_at = ?
+         WHERE attempt_count >= max_attempts AND
+           (status IN ('pending', 'uncertain') OR (status = 'leased' AND lease_until <= ?))`,
+        now, now,
+      );
       const candidate = this.storage.sql
         .exec<Record<string, SqlStorageValue>>(
           `SELECT * FROM outbox
-           WHERE attempt_count < max_attempts
+           WHERE (? IS NULL OR outbox_id = ?) AND attempt_count < max_attempts
              AND (
                (status IN ('pending', 'uncertain') AND (next_attempt_at IS NULL OR next_attempt_at <= ?))
                OR (status = 'leased' AND lease_until <= ?)
              )
            ORDER BY created_at, outbox_id
            LIMIT 1`,
+          requestedId ?? null,
+          requestedId ?? null,
           now,
           now,
         )
@@ -274,6 +291,7 @@ export class ActionStore {
     reason: string,
     nowMs = Date.now(),
     permanent = false,
+    uncertain = false,
   ) {
     return this.storage.transactionSync(() => {
       const current = this.requireLease(outboxId, leaseToken);
@@ -289,7 +307,7 @@ export class ActionStore {
          SET status = ?, next_attempt_at = ?, lease_owner = NULL, lease_token = NULL,
              lease_until = NULL, last_error = ?, updated_at = ?
          WHERE outbox_id = ?`,
-        deadLetter ? "dead_letter" : "pending",
+        deadLetter ? "dead_letter" : uncertain ? "uncertain" : "pending",
         nextAttemptAt,
         reason,
         now,
@@ -317,21 +335,27 @@ export class ActionStore {
     });
   }
 
-  markDelivering(outboxId: string) {
-    return this.storage.transactionSync(() => {
-      const current = this.getOutbox(outboxId);
-      if (!current) throw new ActionConflictError("outbox_not_found", "Outbox item does not exist.");
-      if (current.status === "delivered") return current;
-      const now = new Date().toISOString();
-      this.storage.sql.exec(
-        `UPDATE outbox
-         SET status = 'delivering', attempt_count = attempt_count + 1, updated_at = ?
-         WHERE outbox_id = ?`,
-        now,
-        outboxId,
-      );
-      return this.getOutbox(outboxId)!;
-    });
+  assertPublishable(
+    snapshot: Record<string, SqlStorageValue>,
+    hash: string,
+    type: RepositoryAction["type"],
+    nowMs: number,
+  ): void {
+    const row = this.requireLease(String(snapshot.outbox_id), String(snapshot.lease_token));
+    if (!row.lease_until || String(row.lease_until) <= new Date(nowMs).toISOString()) {
+      throw new ActionConflictError("lease_lost", "Lease expired before the remote mutation.");
+    }
+    const approval = this.getApproval(String(row.approval_id));
+    if (
+      approval?.status !== "approved" ||
+      approval.action_type !== type || approval.action_hash !== hash ||
+      approval.action_payload_json !== snapshot.payload_json ||
+      row.payload_json !== snapshot.payload_json || row.action_type !== type ||
+      row.approval_id !== snapshot.approval_id || row.effect_key !== snapshot.effect_key ||
+      row.effect_key !== [type, row.approval_id, hash].join(":")
+    ) {
+      throw new ActionConflictError("approval_mismatch", "Action differs from approved payload.");
+    }
   }
 
   publishFixtureComment(effectKey: string, action: CommentAction) {
@@ -366,32 +390,6 @@ export class ActionStore {
           .toArray()[0],
       };
     });
-  }
-
-  markUncertain(outboxId: string, reason: string) {
-    const now = new Date().toISOString();
-    this.storage.sql.exec(
-      `UPDATE outbox SET status = 'uncertain', last_error = ?, updated_at = ? WHERE outbox_id = ?`,
-      reason,
-      now,
-      outboxId,
-    );
-    return this.getOutbox(outboxId)!;
-  }
-
-  markDelivered(outboxId: string, remoteResult: unknown) {
-    const now = new Date().toISOString();
-    this.storage.sql.exec(
-      `UPDATE outbox
-       SET status = 'delivered', remote_result_json = ?, last_error = NULL,
-           next_attempt_at = NULL, lease_owner = NULL, lease_token = NULL,
-           lease_until = NULL, updated_at = ?
-       WHERE outbox_id = ?`,
-      JSON.stringify(remoteResult),
-      now,
-      outboxId,
-    );
-    return this.getOutbox(outboxId)!;
   }
 
   countFixtureComments(effectKey: string): number {
