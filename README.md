@@ -170,3 +170,7 @@ Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任
 
 TypeScript、Cloudflare Workers、Durable Objects、SQLite、Cloudflare Agents SDK、Pi SDK / Pi Durable、GitHub REST、Zod、Vitest、Langfuse。
 
+
+### 真实模型实验
+
+[GLM 提示词对照与失败案例](docs/glm-prompt-trial.md) · 同一组 12 条合成检查题，基线通过 7 条，候选通过 8 条，Token 增加 11.7%。仅用于评测，未替换默认策略。
