@@ -1,3 +1,4 @@
+import { demoEvidence } from "./demo-evidence";
 import { deliver, type DeliveryOptions } from "./outbox-delivery";
 import { DurableObject } from "cloudflare:workers";
 import { createRegistry, Harness } from "@earendil-works/pi-durable";
@@ -962,6 +963,10 @@ export default {
             "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'",
         },
       });
+    }
+
+    if (request.method === "GET" && url.pathname === "/demo/api/evidence") {
+      return Response.json(demoEvidence());
     }
 
     if (request.method === "POST" && url.pathname === "/demo/api/run") {

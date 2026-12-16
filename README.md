@@ -12,7 +12,9 @@ RepoPilot 根据 GitHub Issue 中的请求排查问题，引用仓库文件与 C
 
 如果 GitHub 已经保存了评论，但本地没有收到响应，直接重试可能给用户发两条评论。RepoPilot 在重试时先查远端标记，已完成的任务则直接复用本地回执。[阅读投递机制与故障测试](docs/outbox-recovery.md)
 
-![RepoPilot 可视化演示](artifacts/repopilot-demo.png)
+[![RepoPilot 交互演示：Windows CI 诊断报告与五步执行流程](artifacts/repopilot-console.png)](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/)
+
+点击上图运行 Issue #42，查看模拟交付回执。选择「对照证据」可切换完整、缺失和截断三种文件状态。网页使用固定样例，[真实 GLM 对照实验](docs/glm-prompt-trial.md)单独计分。
 
 ## 它解决什么问题
 
@@ -67,8 +69,8 @@ npm run eval:day30
 npm run dev
 ```
 
-访问 `http://127.0.0.1:8787/` 可打开可视化演示台。点击“运行一次完整演示”会在
-`local-demo + fixture` 模式下真实执行 Durable Ticket、工具计划、结构化草稿、人工审批和
+访问 `http://127.0.0.1:8787/` 可打开可视化演示台。点击“运行演示”会在
+`local-demo + fixture` 模式下真实执行 Durable Ticket、工具计划、结构化草稿、模拟审批和
 Transactional Outbox 链路；演示不读取真实仓库，也不会产生真实 GitHub 评论。
 
 `doctor` 在没有 `.dev.vars` 时只检查配置结构并给出警告。接入真实 webhook 前复制配置并替换占位符：
@@ -162,7 +164,7 @@ Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任
 
 - 不自动合并 PR，也不默认执行 Shell 或仓库代码。
 - GitHub 评论和单文件 Draft PR 都必须经过审批，且目标仓库必须在显式白名单中；项目不自动合并 PR。
-- 可视化演示部署在 Cloudflare Workers；公开版使用固定 Fixture 隔离真实仓库和密钥，真实 webhook 通过独立 staging 做受控端到端验证。
+- 公开演示页面使用固定样例，调用 Cloudflare Worker，服务不可用时切换到独立沙盒。真实 webhook 在独立 staging 环境验证。
 - task-aware local demo 是可复现的决策策略，不等同于 LLM 的真实泛化能力。
 - GitHub 没有原生 comment idempotency key；RepoPilot 用隐藏 effect marker 做远端结果对账。若标记被人工删除或超出对账上限，仍需人工处理。
 
