@@ -1,0 +1,110 @@
+{
+  "scope": "Two different synthetic prompts, real GLM, fixture GitHub tools, local mock receiver. No Langfuse backend readback.",
+  "runs": [
+    {
+      "target": "loopback-test",
+      "traceId": "975f9cd910504b3bb0843708d7db5bf4",
+      "analysisHttp": 502,
+      "model": "glm-5.3-flash",
+      "exportStatus": "exported",
+      "exportError": null,
+      "tools": [
+        {
+          "name": "github_get_issue",
+          "status": "completed"
+        },
+        {
+          "name": "github_search_code",
+          "status": "completed"
+        },
+        {
+          "name": "github_read_file",
+          "status": "completed"
+        },
+        {
+          "name": "github_list_check_runs",
+          "status": "completed"
+        }
+      ],
+      "generation": {
+        "model": "glm-5.3-flash",
+        "captured": true,
+        "modelCalls": 3,
+        "usage": {
+          "input": 3219,
+          "output": 759,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total": 3978
+        },
+        "costUsd": 0.0008623499999999999,
+        "costSource": "catalog"
+      },
+      "scores": [
+        {
+          "name": "schema_valid",
+          "value": 0,
+          "status": "accepted"
+        }
+      ],
+      "readBack": false
+    },
+    {
+      "target": "loopback-test",
+      "traceId": "04c69c4d751b4a4492ca0861e7d0e77f",
+      "analysisHttp": 200,
+      "model": "glm-5.3-flash",
+      "exportStatus": "exported",
+      "exportError": null,
+      "tools": [
+        {
+          "name": "github_get_issue",
+          "status": "completed"
+        },
+        {
+          "name": "github_list_check_runs",
+          "status": "completed"
+        },
+        {
+          "name": "github_search_code",
+          "status": "completed"
+        },
+        {
+          "name": "github_read_file",
+          "status": "completed"
+        },
+        {
+          "name": "github_read_file",
+          "status": "error"
+        }
+      ],
+      "generation": {
+        "model": "glm-5.3-flash",
+        "captured": true,
+        "modelCalls": 3,
+        "usage": {
+          "input": 2606,
+          "output": 765,
+          "cache_read": 832,
+          "cache_write": 0,
+          "total": 4203
+        },
+        "costUsd": 0.0007983599999999999,
+        "costSource": "catalog"
+      },
+      "scores": [
+        {
+          "name": "evidence_present",
+          "value": 1,
+          "status": "accepted"
+        },
+        {
+          "name": "schema_valid",
+          "value": 1,
+          "status": "accepted"
+        }
+      ],
+      "readBack": false
+    }
+  ]
+}

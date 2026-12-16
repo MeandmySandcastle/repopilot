@@ -14,6 +14,7 @@
     "eval:compare": "node evals/compare-reports.mjs",
     "eval:heldout": "tsx evals/run-heldout-live.mjs",
     "eval:day30": "npm run eval && npm run eval:candidate && npm run eval:compare",
+    "verify:telemetry": "node scripts/verify-telemetry.mjs",
     "verify:github-write": "tsx scripts/verify-github-write.mjs",
     "verify:github-draft-pr": "tsx scripts/verify-github-draft-pr.mjs",
     "staging:configure-webhook": "node scripts/configure-github-webhook.mjs",

@@ -504,7 +504,7 @@ export class RepositoryAgent extends DurableObject<Env> {
       sessionId: session.id,
       operationId,
       repository: input.repository,
-      model: this.modelRuntime.mode,
+      model: this.modelRuntime.model.id,
       promptCharacters: prompt.length,
       memoryIds: repositoryContext.includedMemoryIds,
     });
@@ -873,6 +873,12 @@ export class RepositoryAgent extends DurableObject<Env> {
       }
       throw error;
     }
+    const messages = await this.harness.session(binding.sessionId).messages().catch(() => []);
+    try {
+      this.telemetry.captureTurn(binding.operationId, messages);
+    } catch {
+      console.warn("Unable to capture analysis observations");
+    }
     if (result.status !== "done" || !result.text) {
       const failed = this.store.failAnalysis(ticketId, result.reason ?? "model_unanswered");
       const failedTrace = this.telemetry.completeAnalysis(
@@ -904,7 +910,6 @@ export class RepositoryAgent extends DurableObject<Env> {
         );
         telemetryExport = await this.langfuse.export(traceIdValue);
       }
-      const messages = await this.harness.session(binding.sessionId).messages();
       return json({
         receipt: submittedReceipt,
         result,
@@ -918,6 +923,7 @@ export class RepositoryAgent extends DurableObject<Env> {
       const reason = error instanceof Error ? error.message : "invalid_structured_draft";
       const failed = this.store.failAnalysis(ticketId, reason);
       const failedTrace = this.telemetry.completeAnalysis(binding.operationId, result, false, reason);
+      if (failedTrace) this.telemetry.addScore(String(failedTrace.trace_id), "schema_valid", 0, "Invalid draft.");
       const telemetryExport = failedTrace
         ? await this.langfuse.export(String(failedTrace.trace_id))
         : null;

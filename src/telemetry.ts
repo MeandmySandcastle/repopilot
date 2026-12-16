@@ -1,3 +1,4 @@
+import type { EntryRecord } from "@earendil-works/pi-durable";
 export type TelemetryEnv = {
   LANGFUSE_PUBLIC_KEY?: string;
   LANGFUSE_SECRET_KEY?: string;
@@ -94,6 +95,10 @@ export class TelemetryStore {
         FOREIGN KEY (trace_id) REFERENCES agent_traces(trace_id)
       )
     `);
+    this.storage.sql.exec(`CREATE TABLE IF NOT EXISTS agent_score_exports (
+      score_id TEXT PRIMARY KEY REFERENCES agent_scores(score_id),
+      status TEXT NOT NULL, updated_at TEXT NOT NULL
+    )`);
     this.storage.sql.exec("CREATE INDEX IF NOT EXISTS idx_agent_traces_ticket ON agent_traces(ticket_id)");
     this.storage.sql.exec("CREATE INDEX IF NOT EXISTS idx_agent_observations_trace ON agent_observations(trace_id, started_at)");
   }
@@ -170,6 +175,58 @@ export class TelemetryStore {
     });
   }
 
+  // Pi persists tool results and usage in the transcript. Each retry has a new user turn.
+  captureTurn(operationId: string, entries: readonly EntryRecord[]) {
+    const messages = entries.flatMap(entry => entry.model ?? []);
+    const boundary = messages.map(message => message.role).lastIndexOf("user");
+    if (boundary < 0) return;
+    this.storage.transactionSync(() => {
+      const trace = this.getByOperation(operationId);
+      if (!trace || trace.status !== "running") return;
+      const id = String(trace.trace_id);
+      const generation = this.observations(id).find(o => o.name === "model-generation");
+      if (!generation || JSON.parse(String(generation.metadata_json)).captured) return;
+      const start = Date.parse(String(trace.started_at));
+      const turn = messages.slice(boundary + 1);
+      const usage = { input: 0, output: 0, cache_read: 0, cache_write: 0, total: 0 };
+      let calls = 0, cost = 0, billed = 0, priced = 0;
+      for (const msg of turn) {
+        if (msg.timestamp < start) continue;
+        if (msg.role === "toolResult") {
+          const end = Math.max(start, msg.timestamp);
+          const duration = msg.durationMs ?? 0;
+          this.insertObservation({
+            traceId: id, spanId: spanId(), parentSpanId: String(generation.span_id),
+            name: msg.toolName, type: "tool", status: msg.isError ? "error" : "completed",
+            startedAt: new Date(Math.max(start, end - duration)).toISOString(),
+            endedAt: new Date(end).toISOString(),
+            metadata: { callId: msg.toolCallId, durationMs: msg.durationMs ?? null },
+            output: { ok: !msg.isError },
+          });
+        }
+        if (msg.role !== "assistant" || trace.model === "structured-draft-v1") continue;
+        const u = msg.usage;
+        calls++;
+        usage.input += u.input;
+        usage.output += u.output;
+        usage.cache_read += u.cacheRead;
+        usage.cache_write += u.cacheWrite;
+        usage.total += u.totalTokens;
+        if (Number.isFinite(u.cost?.total) && (u.cost.total > 0 || u.cost.totalFromProvider)) {
+          cost += u.cost.total;
+          priced++;
+          if (u.cost.totalFromProvider) billed++;
+        }
+      }
+      const known = calls > 0 && priced === calls;
+      this.storage.sql.exec("UPDATE agent_observations SET metadata_json = ? WHERE span_id = ?",
+        toJson({ model: trace.model, captured: true, modelCalls: calls,
+          usage: usage.total > 0 ? usage : null, costUsd: known ? cost : null,
+          costSource: !known ? "unavailable" : billed === calls ? "provider" : billed ? "mixed" : "catalog" }),
+        generation.span_id);
+    });
+  }
+
   completeAnalysis(operationId: string, output: unknown, success: boolean, error?: string) {
     return this.storage.transactionSync(() => {
       const trace = this.getByOperation(operationId);
@@ -205,8 +262,8 @@ export class TelemetryStore {
     }
     this.storage.sql.exec(
       `INSERT INTO agent_scores (score_id, trace_id, name, value, comment, created_at)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      `score_${crypto.randomUUID()}`,
+       VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(score_id) DO NOTHING`,
+      `score_${traceIdValue}_${name}`,
       traceIdValue,
       name,
       value,
@@ -239,10 +296,12 @@ export class TelemetryStore {
       .toArray()[0];
     if (!trace) return undefined;
     const id = String(trace.trace_id);
+    const observations = this.observations(id);
     return {
       trace,
-      observations: this.observations(id),
+      observations,
       scores: this.scores(id),
+      generation: JSON.parse(String(observations.find(o => o.name === "model-generation")?.metadata_json ?? "null")),
     };
   }
 
@@ -258,10 +317,16 @@ export class TelemetryStore {
   scores(traceIdValue: string): Record<string, SqlStorageValue>[] {
     return this.storage.sql
       .exec<Record<string, SqlStorageValue>>(
-        "SELECT * FROM agent_scores WHERE trace_id = ? ORDER BY created_at, score_id",
+        "SELECT s.*, e.status AS sync_status FROM agent_scores s LEFT JOIN agent_score_exports e USING(score_id) WHERE s.trace_id = ? ORDER BY s.created_at, s.score_id",
         traceIdValue,
       )
       .toArray();
+  }
+
+  markScore(id: string, status: string) {
+    this.storage.sql.exec(
+      "INSERT OR REPLACE INTO agent_score_exports (score_id, status, updated_at) VALUES (?, ?, ?)",
+      id, status, new Date().toISOString());
   }
 
   markExport(traceIdValue: string, status: string, error?: string) {
@@ -282,7 +347,7 @@ export class TelemetryStore {
     const commonAttributes = [
       attribute("langfuse.session.id", sessionId),
       attribute("langfuse.trace.name", String(trace.name)),
-      attribute("langfuse.version", "day29-v1"),
+      attribute("langfuse.version", "repopilot-v2"),
       attribute("langfuse.trace.metadata.ticket_id", String(trace.ticket_id)),
       attribute("langfuse.trace.metadata.repository", String(trace.repository)),
     ];
@@ -303,10 +368,12 @@ export class TelemetryStore {
                 attributes: [
                   ...commonAttributes,
                   attribute("langfuse.observation.type", String(row.observation_type)),
+                  ...(row.observation_type === "tool"
+                    ? [attribute("langfuse.observation.metadata", String(row.metadata_json ?? "{}"))] : []),
                   attribute("langfuse.observation.input", String(row.input_json ?? "null")),
                   attribute("langfuse.observation.output", String(row.output_json ?? "null")),
                   ...(row.name === "model-generation"
-                    ? [attribute("gen_ai.request.model", String(trace.model))]
+                    ? [attribute("gen_ai.request.model", String(trace.model)), ...usageAttributes(row.metadata_json)]
                     : []),
                 ],
                 status: { code: row.status === "error" ? 2 : 1 },
@@ -351,6 +418,15 @@ export class TelemetryStore {
   }
 }
 
+function usageAttributes(raw: SqlStorageValue) {
+  const meta = JSON.parse(String(raw ?? "null"));
+  return [
+    ...(meta?.usage ? [attribute("langfuse.observation.usage_details", JSON.stringify(meta.usage))] : []),
+    ...(meta?.costUsd != null ? [attribute("langfuse.observation.cost_details", JSON.stringify({ total: meta.costUsd })),
+      attribute("langfuse.observation.metadata.cost_source", meta.costSource)] : []),
+  ];
+}
+
 function attribute(key: string, value: string) {
   return { key, value: { stringValue: value } };
 }
@@ -374,6 +450,7 @@ export class LangfuseOtlpExporter {
       const authorization = btoa(
         `${this.env.LANGFUSE_PUBLIC_KEY}:${this.env.LANGFUSE_SECRET_KEY}`,
       );
+      const signal = AbortSignal.timeout(timeoutMs);
       const response = await fetch(`${baseUrl}/api/public/otel/v1/traces`, {
         method: "POST",
         headers: {
@@ -382,10 +459,32 @@ export class LangfuseOtlpExporter {
           "x-langfuse-ingestion-version": "4",
         },
         body: JSON.stringify(this.store.toOtlp(traceIdValue)),
-        signal: AbortSignal.timeout(timeoutMs),
+        signal, redirect: "manual",
       });
       if (!response.ok) throw new Error(`langfuse_http_${response.status}`);
-      return this.store.markExport(traceIdValue, "exported");
+      const payload = await response.text();
+      if (payload && Number(JSON.parse(payload)?.partialSuccess?.rejectedSpans) > 0)
+        throw new Error("langfuse_partial_rejection");
+      const scores = this.store.scores(traceIdValue).filter(row => row.sync_status !== "accepted");
+      const results = await Promise.all(scores.map(async row => {
+        let ok = false;
+        try {
+          const res = await fetch(`${baseUrl}/api/public/scores`, {
+            method: "POST", signal, redirect: "manual",
+            headers: { authorization: `Basic ${authorization}`, "content-type": "application/json" },
+            body: JSON.stringify({ id: row.score_id, traceId: traceIdValue, name: row.name,
+              value: row.value, dataType: "NUMERIC", comment: row.comment, timestamp: row.created_at }),
+          });
+          if (res.ok && res.status !== 207) {
+            const result = await res.json() as { id?: string; message?: string };
+            ok = result.id === row.score_id || (res.status === 202 && result.message === "Accepted");
+          }
+        } catch { /* Keep local scores available for replay. */ }
+        this.store.markScore(String(row.score_id), ok ? "accepted" : "failed");
+        return ok;
+      }));
+      return results.every(Boolean) ? this.store.markExport(traceIdValue, "exported")
+        : this.store.markExport(traceIdValue, "degraded", "langfuse_score_sync_failed");
     } catch (error) {
       const reason = error instanceof Error ? error.message : "langfuse_export_failed";
       return this.store.markExport(traceIdValue, "degraded", reason);

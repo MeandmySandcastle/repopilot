@@ -44,5 +44,5 @@ export function fixture() {
     const approved = store.decideApproval(id, "approve", "reviewer", hash);
     return String(approved.outbox!.outbox_id);
   }
-  return { store, db, approve, comment };
+  return { store, storage, db, approve, comment };
 }

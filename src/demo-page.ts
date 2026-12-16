@@ -291,7 +291,7 @@ $('#guide').onclick=()=>{
  detail.append(el('h3','仓库协作 Agent'),el('p','RepoPilot 从 GitHub 评论中接收任务，检索仓库证据并生成回复。只有审批通过，系统才会把评论送入交付队列。'),
  el('h3','如何体验'),el('p',offline?'点击“回放示例”，查看一次已保存的公开演示记录。离线回放不会发起网络请求。':'点击“运行演示”，系统会为 Issue #42 创建独立任务。运行结束后，可查看诊断依据、复制回复草稿或核对交付回执。点击流程节点可查看对应数据。'),
  el('h3','数据与权限'),el('p','公开演示使用固定数据和模拟审批，不调用在线大模型，也不会修改 GitHub。本地演示需要使用 local-demo 模型和模拟仓库配置。'));
- kv(detail,'离线评测','22 / 22 条固定用例通过');kv(detail,'只读工具','5 个');kv(detail,'自动化测试','115 项通过，含 41 项投递测试');kv(detail,'合成证据检查','12 / 12，含 3 条证据不足');kv(detail,'模拟并发','两轮各 32 路，每轮仅 1 次 POST');
+ kv(detail,'离线评测','22 / 22 条固定用例通过');kv(detail,'只读工具','5 个');kv(detail,'自动化测试','120 项通过，含 41 项投递测试');kv(detail,'合成证据检查','12 / 12，含 3 条证据不足');kv(detail,'模拟并发','两轮各 32 路，每轮仅 1 次 POST');
  const link=el('a','查看真实 GLM 评测报告');link.href='https://github.com/MeandmySandcastle/repopilot/blob/main/docs/glm-prompt-trial.md';link.style.color='inherit';detail.append(link)
 };
 $('#compare').onclick=async()=>{

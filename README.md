@@ -43,7 +43,7 @@ GitHub webhook
 - 真实 GitHub Comment Publisher：仓库白名单、细粒度 Token、远端 effect marker 对账与重试去重。
 - 审批保护的单文件 Draft PR：限定 `repopilot/` 分支、相对路径与 64 KiB 内容上限；中断后校验提交范围再续跑。
 - Durable Object + SQLite 持久状态、WebSocket 状态流。
-- 本地 Trace、Langfuse 出口；Langfuse 故障可降级。
+- [工具调用追踪与评分](docs/telemetry.md)。记录每个工具结果、模型 Token 用量与费用来源，Langfuse 导出失败时保留本地记录。
 - 22 条冻结评测，覆盖准入、Schema、工具选择、证据、持久性和安全。
 - task-aware Candidate 根据任务文本选择工具并生成相应证据。
 
@@ -118,7 +118,7 @@ npm run eval:heldout     # 对 12 个冻结的陌生公开仓库执行 36 个 li
 | 证据命中率 | 66.7% | 100% | 修复证据与任务不对应 |
 | 任务成功率 | 86.4% | 100% | 修复 `t02`、`t03`、`e02` |
 | 陌生仓库 Live | - | 12/12 case、36/36 任务、48/48 断言通过 | 12 个跨生态公开仓库，P95 2.511s |
-| 回归测试 | - | 15 个文件、115 项通过 | 覆盖函数、状态机、写入去重、运行时绑定和故障路径 |
+| 回归测试 | - | 16 个文件、120 项通过 | 覆盖函数、状态机、写入去重、运行时绑定和故障路径 |
 
 Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任务上下文 SHA-256；比较脚本会拒绝不同输入的结果。表中 100% 仅指冻结的本地确定性用例。
 
