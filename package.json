@@ -23,7 +23,9 @@
     "check": "npm run typecheck && npm test",
     "eval:agent": "node --import tsx evals/agent/run.mjs local-demo",
     "eval:glm": "node --import tsx evals/agent/run.mjs glm",
-    "verify:agent": "node --import tsx evals/agent/verify.mjs"
+    "verify:agent": "node --import tsx evals/agent/verify.mjs",
+    "verify:restart": "node scripts/verify-restart.mjs",
+    "verify:audit": "node --import tsx scripts/verify-audit.mjs"
   },
   "dependencies": {
     "@earendil-works/chord": "1.5.2",

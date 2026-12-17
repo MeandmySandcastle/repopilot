@@ -3,7 +3,7 @@
 [![CI](https://github.com/MeandmySandcastle/repopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/MeandmySandcastle/repopilot/actions/workflows/ci.yml)
 
 公开代码：<https://github.com/MeandmySandcastle/repopilot>  
-交互演示（固定样例） [打开 RepoPilot](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/)
+公开仓库只读核查 [打开 RepoPilot](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/)
 
 原版 Worker [访问演示服务](https://durable-repo-agent.durable-repo-agent.workers.dev)
 真实写入沙箱：<https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1>
@@ -12,9 +12,11 @@ RepoPilot 根据 GitHub Issue 中的请求排查问题，引用仓库文件与 C
 
 如果 GitHub 已经保存了评论，但本地没有收到响应，直接重试可能给用户发两条评论。RepoPilot 在重试时先查远端标记，已完成的任务则直接复用本地回执。[阅读投递机制与故障测试](docs/outbox-recovery.md)
 
-[![RepoPilot 交互演示：Windows CI 诊断报告与五步执行流程](artifacts/repopilot-console.png)](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/)
+[![RepoPilot 公开仓库核查与评论原文](artifacts/repopilot-console.png)](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/)
 
-点击上图运行 Issue #42，查看模拟交付回执。选择「对照证据」可切换完整、缺失和截断三种文件状态。网页使用固定样例，[真实 GLM 对照实验](docs/glm-prompt-trial.md)单独计分。
+首页读取 [沙箱 Issue #1](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1) 的评论、[PR #2](https://github.com/MeandmySandcastle/repopilot-sandbox/pull/2) 的变更清单和主仓库最近三次 main 工作流。点击证据行可以对照 GitHub 原文。回复由规则生成，访客无写入权限。公开站用 R2 保存最近两个不同的核查快照，五分钟内复用。GitHub 不可用时明确标注旧记录或随版本保存的快照。读取上限为 100 条评论、20 个变更文件，标记相同只是排查线索。公开站仅保存筛选后的公开元数据和标记摘要。
+
+[运行模拟 Issue #42](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/demo) 查看模拟交付回执。选择「对照证据」可切换完整、缺失和截断三种文件状态。网页使用固定样例，[真实 GLM 对照实验](docs/glm-prompt-trial.md)单独计分。
 
 ## 它解决什么问题
 
@@ -35,7 +37,7 @@ GitHub webhook
 
 ## 已实现能力
 
-- GitHub webhook HMAC-SHA256 验签、仓库和发送者白名单、delivery id 去重。
+- GitHub webhook HMAC-SHA256 验签、仓库路径匹配和发送者白名单、delivery id 去重。
 - Ticket 显式状态机、客户端等待超时、有限重试和错误分类。
 - Pi Harness 持久 Session、稳定 `operationId` 和结构化输出边界。
 - 五个只读 GitHub 工具、Fixture 与 HTTP Adapter、参数边界和最小权限。
@@ -57,6 +59,16 @@ GitHub webhook
 
 本地测试对同一审批并发发起 16 次手动投递和 16 次队列调度。交换两个入口的首次调用顺序，两轮各发出一次模拟 POST。完成后每轮再重复请求 10 次，均从本地读取回执。测试使用 SQLite 和模拟 HTTP 传输，详见 [复现实验](docs/outbox-recovery.md)。下方的真实沙箱记录是独立的历史验证。
 
+## 重启后如何证明数据还在
+
+在 Node 24 下安装依赖后运行 `npm run verify:restart`。脚本使用独立临时目录，顺序启动三次本地 Wrangler Worker。
+
+1. 通过签名事件生成 Ticket、会话与草稿，审批后领取 Outbox，注入发布前中断。
+2. 停止并重新启动 Worker，重投同一 delivery，核对 Ticket、operationId、草稿、会话及消息数量。使用受控时钟在 500 ms 租约到期前后各投递一次，分别断言 409 和 delivered。
+3. 第三次启动后重放同一动作，回执必须相同且领取计数仍为 2。
+
+主业务状态在 Durable Object 的 SQLite 存储中。此实验使用真实本地存储、模拟模型与模拟 GitHub，脚本主动重试。它没有验证真实断电、多机容灾或无人值守调度。公开站的 R2 核查快照与业务数据库独立。`npm run verify:audit` 离线验证公开读取、快照复用、回退和重复标记检测。
+
 ## 五分钟本地验证
 
 本地与 CI 均使用 Node.js 24。请在仓库根目录运行。以下命令不需要真实 GitHub 或 GLM Key：
@@ -69,7 +81,7 @@ npm run eval:day30
 npm run dev
 ```
 
-访问 `http://127.0.0.1:8787/` 可打开可视化演示台。点击“运行演示”会在
+访问 `http://127.0.0.1:8787/` 会尝试匿名读取公开 GitHub 元数据。本地默认不绑定 R2。离线演示请直接打开 `http://127.0.0.1:8787/demo`。点击“运行演示”会在
 `local-demo + fixture` 模式下真实执行 Durable Ticket、工具计划、结构化草稿、模拟审批和
 Transactional Outbox 链路；演示不读取真实仓库，也不会产生真实 GitHub 评论。
 
@@ -164,7 +176,7 @@ Baseline 与 Candidate 使用相同的 22 条 case id、数据集 SHA-256 和任
 
 - 不自动合并 PR，也不默认执行 Shell 或仓库代码。
 - GitHub 评论和单文件 Draft PR 都必须经过审批，且目标仓库必须在显式白名单中；项目不自动合并 PR。
-- 公开演示页面使用固定样例，调用 Cloudflare Worker，服务不可用时切换到独立沙盒。真实 webhook 在独立 staging 环境验证。
+- 公开站 /demo 使用固定样例，调用 Cloudflare Worker，服务不可用时切换到独立沙盒。真实 webhook 在独立 staging 环境验证。
 - task-aware local demo 是可复现的决策策略，不等同于 LLM 的真实泛化能力。
 - GitHub 没有原生 comment idempotency key；RepoPilot 用隐藏 effect marker 做远端结果对账。若标记被人工删除或超出对账上限，仍需人工处理。
 

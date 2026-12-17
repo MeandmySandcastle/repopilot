@@ -1,3 +1,5 @@
+import { publicAudit } from "./public-audit";
+import { AUDIT_HTML } from "./audit-page";
 import { demoEvidence } from "./demo-evidence";
 import { deliver, type DeliveryOptions } from "./outbox-delivery";
 import { DurableObject } from "cloudflare:workers";
@@ -56,6 +58,7 @@ import {
 } from "./webhook";
 
 export interface Env {
+  BUCKET?: R2Bucket;
   REPOSITORY_AGENT: DurableObjectNamespace<RepositoryAgent>;
   WEBHOOK_SECRET?: string;
   ALLOWED_SENDERS?: string;
@@ -959,8 +962,11 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/demo")) {
-      return new Response(DEMO_HTML, {
+    if (request.method === "GET" && url.pathname === "/demo/api/audit") {
+      return publicAudit(env.BUCKET);
+    }
+    if (request.method === "GET" && ["/", "/demo", "/audit"].includes(url.pathname)) {
+      return new Response(url.pathname === "/demo" ? DEMO_HTML : AUDIT_HTML, {
         headers: {
           "content-type": "text/html; charset=utf-8",
           "cache-control": "public, max-age=300",
