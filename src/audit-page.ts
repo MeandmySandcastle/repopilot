@@ -19,9 +19,12 @@ article{padding:30px 34px;min-width:0}#repo{color:var(--soft);font-size:.9rem;ov
 .item{padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:6px}.ref{font: .92rem/1.6 Consolas,monospace;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#657065}
 #draft{padding:18px 0 10px;line-height:1.85}.copy{background:var(--leaf);color:var(--base);font-weight:600;border:0}.copy:hover{color:#101211;background:#ebffcc}
 .foot{padding-top:16px;flex-wrap:wrap}.foot span,#notice{font-size:.88rem;color:var(--soft)}#notice{margin-bottom:18px}footer{padding:18px 0 34px;flex-wrap:wrap}#history{margin-top:20px;font-size:.9rem;color:var(--soft)}[hidden]{display:none!important}
-@media(max-width:820px){.desk{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:7px}aside .tag,aside h2{display:none}aside button{padding:8px 4px;text-align:center}aside b{font-size:.9rem}article{padding:20px}.stamp{margin:20px 0 12px}.menu{gap:12px}.menu strong{display:none}.item{align-items:flex-start;flex-direction:column}.title{display:block}#status{display:inline-block;margin-top:9px}.wrap{width:94%}nav{min-height:58px}.cap{flex-wrap:wrap;gap:4px}.brand{font-size:1rem}}
+@media(max-width:450px){nav .menu a:last-child{display:none}}@media(max-width:820px){.desk{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:7px}aside .tag,aside h2{display:none}aside button{padding:8px 4px;text-align:center}aside b{font-size:.9rem}article{padding:20px}.stamp{margin:20px 0 12px}.menu{gap:12px}.menu strong{display:none}.item{align-items:flex-start;flex-direction:column}.title{display:block}#status{display:inline-block;margin-top:9px}.wrap{width:94%}nav{min-height:58px}.cap{flex-wrap:wrap;gap:4px}.brand{font-size:1rem}}
+#glm{margin-top:22px;padding:13px 17px;border:1px solid var(--line);background:var(--paper);border-radius:8px;overflow-wrap:anywhere}
+#glm summary{cursor:pointer;font-size:.95rem;color:var(--leaf)}#glm h2{margin:18px 0 5px}#glm p{margin:12px 0}#glm blockquote{margin:7px 0 15px;padding:0 14px;border-left:2px solid var(--leaf);color:var(--soft)}
+#glm .row{flex-wrap:wrap;font-size:.88rem;color:var(--soft)}
 </style></head>
-<body><header><nav class="wrap"><div class="brand"><svg width="25" height="27" viewBox="0 0 26 28" fill="none" stroke="#dafa9c" stroke-width="2.3"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="23" r="3"/><circle cx="20" cy="7" r="3"/><path d="M6 8v12m0-1C6 12 20 19 20 10"/></svg>RepoPilot</div><div class="menu"><strong>仓库核查</strong><a href="/demo">模拟执行 #42</a><a href="https://github.com/MeandmySandcastle/repopilot" target="_blank" rel="noopener">GitHub</a></div></nav></header>
+<body><header><nav class="wrap"><div class="brand"><svg width="25" height="27" viewBox="0 0 26 28" fill="none" stroke="#dafa9c" stroke-width="2.3"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="23" r="3"/><circle cx="20" cy="7" r="3"/><path d="M6 8v12m0-1C6 12 20 19 20 10"/></svg>RepoPilot</div><div class="menu"><strong>仓库核查</strong><a href="#glm" id="show-glm">模型实录</a><a href="/demo">模拟执行 #42</a><a href="https://github.com/MeandmySandcastle/repopilot" target="_blank" rel="noopener">GitHub</a></div></nav></header>
 <main class="wrap">
 <div class="stamp"><span id="source" role="status">正在核对 GitHub 公开记录…</span><button id="reload">重新核对</button></div>
 <p id="notice">只读访问公开仓库。核查规则生成回复草稿，页面不会发布评论。</p>
@@ -35,6 +38,13 @@ article{padding:30px 34px;min-width:0}#repo{color:var(--soft);font-size:.9rem;ov
 <div id="data" hidden><div class="cap"><strong id="heading"></strong><a id="external" class="link" target="_blank" rel="noopener">打开 GitHub 原文</a></div>
 <div id="rows"></div><div class="cap"><strong>建议回复</strong><span>只读 · 规则生成</span></div>
 <p id="draft"></p><div class="row foot"><span id="hint" role="status"></span><button id="copy" class="copy">复制草稿</button></div></div>
+<details id="glm"><summary>查看真实 GLM 的回答与原文 · 12 月 17 日运行记录</summary><section id="check-issue" hidden><h2>重试验证想证明什么？</h2>
+ <small>GLM-5.3-Flash · 1 次只读调用 · 1,381 Token · 4.40 s</small>
+ <p>The verification repeats the same logical effect. Per the issue: &quot;The verification publishes one comment and then repeats the same logical effect to prove remote reconciliation prevents a duplicate.&quot; It does this to prove that remote reconciliation prevents a duplicate.</p><a class="ref" target="_blank" rel="noopener" href="https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1">Issue #1 · 正文</a><blockquote>The verification publishes one comment and then repeats the same logical effect to prove remote reconciliation prevents a duplicate.</blockquote></section><section id="check-pr" hidden><h2>草稿 PR 和变更文件分别声明了什么？</h2>
+ <small>GLM-5.3-Flash · 2 次只读调用 · 2,029 Token · 5.29 s</small>
+ <p>The PR body states: &quot;Staging verification for RepoPilot&#x27;s approval-gated Draft PR action.&quot; The staged file claims it &quot;was proposed through RepoPilot&#x27;s constrained Draft PR publisher&quot; and lists the constraints: &quot;The action is repository-allowlisted, single-file, human-reviewable, and remotely idempotent.&quot; These are claims by the sources themselves, not verified facts.</p><a class="ref" target="_blank" rel="noopener" href="https://github.com/MeandmySandcastle/repopilot-sandbox/pull/2">PR #2 · 说明</a><blockquote>Staging verification for RepoPilot&#x27;s approval-gated Draft PR action.</blockquote><a class="ref" target="_blank" rel="noopener" href="https://github.com/MeandmySandcastle/repopilot-sandbox/blob/73e5db053e235e6a5a43b3f041ef91529979f26c/artifacts/repopilot-draft-pr-staging.md">73e5db0 · 变更文件</a><blockquote>The action is repository-allowlisted, single-file, human-reviewable, and remotely idempotent.</blockquote></section><section id="check-ci" hidden><h2>这份 CI 配置使用哪个 Node.js 版本？</h2>
+ <small>GLM-5.3-Flash · 1 次只读调用 · 1,726 Token · 3.71 s</small>
+ <p>The configured Node.js version is 24, per the YAML line: node-version: 24 (under actions/setup-node@v4 with cache: npm).</p><a class="ref" target="_blank" rel="noopener" href="https://github.com/MeandmySandcastle/repopilot/blob/c8e78c0398d09d4d36aedbed10873d3967b8da6b/.github/workflows/ci.yml">c8e78c0 · ci.yml</a><blockquote>node-version: 24</blockquote></section><div class="row"><span>历史记录 · 引文已逐字核对 · 不调用实时模型</span><a class="link" target="_blank" rel="noopener" href="https://github.com/MeandmySandcastle/repopilot/blob/main/artifacts/public-review.json">原始记录</a></div></details>
 </article></div>
 <details id="history" hidden><summary>查看上一版记录</summary><p id="before"></p></details>
 <footer><span id="saved"></span><a href="/demo" class="link">体验分析、审批与模拟投递</a></footer>
@@ -49,6 +59,7 @@ function line(href,label,meta){
  row.append(a,note);by('rows').append(row)
 }
 function draw(){
+ for(const k of ['issue','pr','ci'])by('check-'+k).hidden=k!==key;
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.key)));
  if(!payload)return;
  const {review:r,previous}=payload, x=r[key],issue=key==='issue',pr=key==='pr', ci=key==='ci';
@@ -77,5 +88,7 @@ async function load(){
  }catch{by('source').textContent='读取失败，请稍后重试。';if(!payload)by('title').textContent='暂时无法获取仓库数据'}
  finally{by('reload').disabled=false}
 }
-by('reload').onclick=load;load();
+by('show-glm').onclick=()=>{by('glm').open=true};by('reload').onclick=load;
+ if(location.hash==='#glm'){key='pr';by('glm').open=true}
+ draw();load().then(()=>{if(location.hash==='#glm')by('glm').scrollIntoView({block:'center'})});
 </script></body></html>`;

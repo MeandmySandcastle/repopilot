@@ -18,6 +18,23 @@ RepoPilot 根据 GitHub Issue 中的请求排查问题，引用仓库文件与 C
 
 [运行模拟 Issue #42](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/demo) 查看模拟交付回执。选择「对照证据」可切换完整、缺失和截断三种文件状态。网页使用固定样例，[真实 GLM 对照实验](docs/glm-prompt-trial.md)单独计分。
 
+## 用 GLM 核对真实 GitHub 原文
+
+[查看模型实录](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/#glm) · [三次只读分析记录](artifacts/public-review.json)
+
+在 Node 24 中安装依赖后，用已有的本机环境变量配置 `GLM_API_KEY`。命令会将问题与指定链接的公开文本发给 GLM，消耗模型额度。仅使用适合公开处理的内容。不会自动读取 .dev.vars，也不使用 GitHub Token。
+
+```powershell
+npm run review:github -- "What does this verification repeat? Quote the exact sentence." https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1
+npm run review:github -- --examples
+```
+
+模型可在限定范围内选择读取 Issue、PR 说明或固定提交的文本文件。一次限同一仓库 1 至 3 个 GitHub 链接、4 轮模型调用、6 次工具调用。文件 URL 需使用 40 位 SHA。工具只读，输出写到被 Git 忽略的 evals/results/agent/。任何引用缺少原文、来源不匹配、读取失败或被截断时，该来源不能支持草稿。结果未通过则拒绝输出可用草稿，返回非零退出码。
+
+本次 GLM-5.3-Flash 读取 Issue #1、PR #2 说明及变更文件、主仓库 CI 配置。3 次任务共 4 次工具调用，4 条引文逐字核对通过。合计 5,136 Token。文件取自指定提交，Issue 和 PR 正文后续可能被编辑。运行 `npm run verify:review -- --live` 可匿名重读 GitHub 并核对来源摘要和引文，不调用模型。不加 --live 只做离线协议与反例检查。
+
+这些样例来自自有仓库，逐字匹配不能保证推理正确。核查命令独立于常驻 Webhook 的审核流程，公开站展示保存的运行记录，访客不会触发模型调用。原有合成评测口径保持不变。
+
 ## 它解决什么问题
 
 普通聊天机器人一旦进程中断，任务上下文就容易丢失；直接让模型操作 GitHub，又会带来越权、重复写入和提示注入风险。RepoPilot 把一次 Agent 任务拆成可观察、可恢复、可测试的状态：

@@ -25,7 +25,9 @@
     "eval:glm": "node --import tsx evals/agent/run.mjs glm",
     "verify:agent": "node --import tsx evals/agent/verify.mjs",
     "verify:restart": "node scripts/verify-restart.mjs",
-    "verify:audit": "node --import tsx scripts/verify-audit.mjs"
+    "verify:audit": "node --import tsx scripts/verify-audit.mjs",
+    "review:github": "node --import tsx scripts/review-github.mjs",
+    "verify:review": "node --import tsx scripts/verify-public-review.mjs"
   },
   "dependencies": {
     "@earendil-works/chord": "1.5.2",
