@@ -19,6 +19,7 @@ export type DeliveryOptions = {
   worker: string;
   clock?: () => number;
   leaseMs?: number;
+  transport?: "fixture" | "github";
   simulation?: string | null;
 };
 
@@ -39,9 +40,9 @@ function parseAction(payload: string): RepositoryAction {
 export async function deliver(
   store: ActionStore,
   publish: Publish,
-  { id, worker, clock = Date.now, leaseMs = OUTBOX_LEASE_MS, simulation }: DeliveryOptions,
+  { id, worker, clock = Date.now, leaseMs = OUTBOX_LEASE_MS, simulation, transport }: DeliveryOptions,
 ): Promise<DeliveryResponse> {
-  const row = store.claimNext(worker, clock(), leaseMs, id);
+  const row = store.claimNext(worker, clock(), leaseMs, id, transport);
   if (!row) {
     if (id === undefined) return { status: 200, body: { status: "idle" } };
     const current = store.getOutbox(id);
@@ -119,6 +120,6 @@ export async function deliver(
   }
   // Keep local commit errors outside the publisher catch. A failed commit does
   // not imply a failed remote write. The next owner must reconcile first.
-  const outbox = store.markDispatchDelivered(outboxId, token, result.remote);
+  const outbox = store.markDispatchDelivered(outboxId, token, result.remote, clock());
   return { status: 200, body: { status: "delivered", outbox, publisher: result } };
 }

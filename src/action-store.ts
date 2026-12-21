@@ -19,7 +19,7 @@ export type DraftPrAction = {
 
 export type RepositoryAction = CommentAction | DraftPrAction;
 
-export type ApprovalDecision = "approve" | "deny";
+export type ApprovalDecision = "approve" | "deny" | "takeover";
 
 export const OUTBOX_MAX_ATTEMPTS = 3;
 export const OUTBOX_LEASE_MS = 30_000;
@@ -91,6 +91,8 @@ export class ActionStore {
         FOREIGN KEY (approval_id) REFERENCES approvals(approval_id)
       )
     `);
+    sql.exec("CREATE TABLE IF NOT EXISTS review_events (approval_id TEXT PRIMARY KEY REFERENCES approvals(approval_id), outcome TEXT NOT NULL, actor TEXT NOT NULL, reason TEXT, at TEXT NOT NULL, replacement_id TEXT UNIQUE REFERENCES approvals(approval_id))");
+    sql.exec("CREATE TABLE IF NOT EXISTS delivery_attempts (outbox_id TEXT NOT NULL REFERENCES outbox(outbox_id), attempt INTEGER NOT NULL, claimed_at TEXT NOT NULL, finished_at TEXT, result TEXT NOT NULL, mode TEXT NOT NULL, PRIMARY KEY(outbox_id,attempt))");
     this.ensureOutboxColumn("max_attempts", "INTEGER NOT NULL DEFAULT 3");
     this.ensureOutboxColumn("next_attempt_at", "TEXT");
     this.ensureOutboxColumn("lease_owner", "TEXT");
@@ -110,6 +112,7 @@ export class ActionStore {
         created_at TEXT NOT NULL
       )
     `);
+    sql.exec("CREATE INDEX IF NOT EXISTS idx_pending_attempts ON delivery_attempts(result,outbox_id)");
     sql.exec("CREATE INDEX IF NOT EXISTS idx_approvals_ticket ON approvals(ticket_id)");
     sql.exec("CREATE INDEX IF NOT EXISTS idx_outbox_status ON outbox(status)");
     sql.exec(
@@ -158,11 +161,45 @@ export class ActionStore {
     });
   }
 
+  async reviseBody(id: string, actor: string, expectedHash: string, body: string, reason: string) {
+    const old = this.getApproval(id);
+    if (!old) throw new ActionConflictError("approval_not_found", "Unknown proposal.");
+    const previous = JSON.parse(String(old.action_payload_json)) as RepositoryAction;
+    if (!body.trim() || body.length > 10000 || !reason.trim() || !actor.trim() ||
+        previous.body.trim() === body.trim() || await actionHash(previous) !== expectedHash) {
+      throw new ActionConflictError("invalid_revision", "Check the original action, text and reason.");
+    }
+    const action = { ...previous, body: body.trim() };
+    const hash = await actionHash(action);
+    return this.storage.transactionSync(() => {
+      const row = this.getApproval(id)!;
+      if (row.action_hash !== expectedHash || row.action_payload_json !== old.action_payload_json)
+        throw new ActionConflictError("approval_mismatch", "Stale revision.");
+      const prior = this.storage.sql.exec("SELECT replacement_id,actor,reason FROM review_events WHERE approval_id=?",id).toArray()[0];
+      if (prior?.replacement_id && prior.actor === actor && prior.reason === reason) {
+        const approval = this.getApproval(String(prior.replacement_id))!;
+        if (approval.action_hash === hash)
+          return { approval, action, actionHash: hash, deduplicated: true };
+      }
+      if (row.status !== "pending" || this.storage.sql.exec(
+        "SELECT 1 FROM approvals WHERE ticket_id=? AND action_hash=?", row.ticket_id, hash).toArray().length)
+        throw new ActionConflictError("revision_conflict", "Review a fresh proposal.");
+      const next = "apr_" + crypto.randomUUID(), now = new Date().toISOString();
+      const sql = this.storage.sql;
+      sql.exec("UPDATE approvals SET status='superseded',decided_at=?,decided_by=? WHERE approval_id=? AND status='pending'",now,actor,id);
+      sql.exec("INSERT INTO approvals(approval_id,ticket_id,action_type,action_payload_json,action_hash,status,requested_at) VALUES(?,?,?,?,?,'pending',?)",
+        next,row.ticket_id,row.action_type,JSON.stringify(action),hash,now);
+      sql.exec("INSERT INTO review_events VALUES(?,?,?,?,?,?)",id,"revised",actor,reason,now,next);
+      return { approval: this.getApproval(next)!, action, actionHash: hash, deduplicated: false };
+    });
+  }
+
   decideApproval(
     approvalId: string,
     decision: ApprovalDecision,
     actor: string,
     suppliedHash: string,
+    reason: string | null = null,
   ) {
     return this.storage.transactionSync(() => {
       const approval = this.getApproval(approvalId);
@@ -174,7 +211,13 @@ export class ActionStore {
         );
       }
 
+      if (!["approve","deny","takeover"].includes(decision) || !actor.trim() ||
+          (decision === "takeover" && !reason?.trim()))
+        throw new ActionConflictError("invalid_feedback", "Takeover needs an explicit reason.");
+      const status = decision === "approve" ? "approved" : decision === "deny" ? "denied" : "taken_over";
       if (approval.status !== "pending") {
+        if (approval.status !== status)
+          throw new ActionConflictError("review_conflict", "A different decision is already recorded.");
         return {
           deduplicated: true,
           approval,
@@ -183,15 +226,20 @@ export class ActionStore {
       }
 
       const now = new Date().toISOString();
-      const status = decision === "approve" ? "approved" : "denied";
+      const revised = this.storage.sql.exec("SELECT 1 FROM review_events WHERE replacement_id=?",approvalId).toArray().length;
+      const outcome = decision === "approve" ? (revised ? "approved_edited" : "approved_direct")
+        : decision === "deny" ? "rejected" : "taken_over";
+      this.storage.sql.exec("INSERT INTO review_events VALUES(?,?,?,?,?,NULL)",approvalId,outcome,actor,reason,now);
       this.storage.sql.exec(
-        `UPDATE approvals SET status = ?, decided_at = ?, decided_by = ? WHERE approval_id = ?`,
+        `UPDATE approvals SET status = ?, decided_at = ?, decided_by = ? WHERE approval_id = ? AND status = 'pending'`,
         status,
         now,
         actor,
         approvalId,
       );
 
+      if (this.getApproval(approvalId)?.status !== status)
+        throw new ActionConflictError("review_conflict", "Concurrent approval update.");
       let outbox: Record<string, SqlStorageValue> | null = null;
       if (decision === "approve") {
         const outboxId = `out_${crypto.randomUUID()}`;
@@ -233,7 +281,7 @@ export class ActionStore {
       .toArray()[0];
   }
 
-  claimNext(workerId: string, nowMs = Date.now(), leaseMs = OUTBOX_LEASE_MS, requestedId?: string) {
+  claimNext(workerId: string, nowMs = Date.now(), leaseMs = OUTBOX_LEASE_MS, requestedId?: string, mode = "unspecified") {
     return this.storage.transactionSync(() => {
       const now = new Date(nowMs).toISOString();
       // A worker can disappear after consuming its final attempt. Sweep on demand,
@@ -246,6 +294,7 @@ export class ActionStore {
            (status IN ('pending', 'uncertain') OR (status = 'leased' AND lease_until <= ?))`,
         now, now,
       );
+      this.storage.sql.exec("UPDATE delivery_attempts SET result='lease_expired' WHERE result='claimed' AND outbox_id IN (SELECT outbox_id FROM outbox WHERE status='dead_letter' AND last_error='attempts_exhausted_check_remote')");
       const candidate = this.storage.sql
         .exec<Record<string, SqlStorageValue>>(
           `SELECT * FROM outbox
@@ -281,6 +330,9 @@ export class ActionStore {
         now,
         candidate.outbox_id,
       );
+      this.storage.sql.exec("UPDATE delivery_attempts SET result='lease_expired' WHERE outbox_id=? AND result='claimed'",candidate.outbox_id);
+      this.storage.sql.exec("INSERT INTO delivery_attempts VALUES(?,?,?,NULL,'claimed',?)",
+        candidate.outbox_id,Number(candidate.attempt_count)+1,now,mode);
       return this.getOutbox(String(candidate.outbox_id))!;
     });
   }
@@ -313,14 +365,18 @@ export class ActionStore {
         now,
         outboxId,
       );
+      this.storage.sql.exec("UPDATE delivery_attempts SET result=?,finished_at=? WHERE outbox_id=? AND attempt=?",
+        deadLetter ? "dead_letter" : uncertain ? "uncertain" : "retryable",now,outboxId,attemptCount);
       return this.getOutbox(outboxId)!;
     });
   }
 
-  markDispatchDelivered(outboxId: string, leaseToken: string, remoteResult: unknown) {
+  markDispatchDelivered(outboxId: string, leaseToken: string, remoteResult: unknown, nowMs = Date.now()) {
     return this.storage.transactionSync(() => {
-      this.requireLease(outboxId, leaseToken);
-      const now = new Date().toISOString();
+      const current = this.requireLease(outboxId, leaseToken);
+      const now = new Date(nowMs).toISOString();
+      this.storage.sql.exec("UPDATE delivery_attempts SET result='delivered',finished_at=? WHERE outbox_id=? AND attempt=?",
+        now,outboxId,current.attempt_count);
       this.storage.sql.exec(
         `UPDATE outbox
          SET status = 'delivered', remote_result_json = ?, last_error = NULL,

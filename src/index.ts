@@ -1,3 +1,4 @@
+import { ticketTimeline, feedbackSummary } from "./timeline";
 import { publicAudit } from "./public-audit";
 import { AUDIT_HTML } from "./audit-page";
 import { demoEvidence } from "./demo-evidence";
@@ -90,6 +91,7 @@ async function handleGitHubWebhook(
   env: Env,
   repositoryFromPath?: string,
 ): Promise<Response> {
+  const ingressAt = new Date().toISOString();
   if (!env.WEBHOOK_SECRET) {
     return json({ error: "webhook_secret_not_configured" }, { status: 503 });
   }
@@ -128,6 +130,7 @@ async function handleGitHubWebhook(
 
   const id = env.REPOSITORY_AGENT.idFromName(repository.toLowerCase());
   const headers = new Headers(request.headers);
+  headers.set("x-repopilot-ingress", ingressAt);
   headers.set("x-repopilot-signature-verified", "1");
   headers.set("x-repopilot-repository", repository);
   const internalRequest = new Request("http://repository-agent/webhooks/github", {
@@ -227,6 +230,7 @@ export class RepositoryAgent extends DurableObject<Env> {
         this.env.AGENT_LOGIN ?? "repopilot",
       );
       const result = this.store.ingest({
+        ingressAt: request.headers.get("x-repopilot-ingress") ?? undefined,
         deliveryId,
         eventName,
         repository: expectedRepository,
@@ -402,6 +406,28 @@ export class RepositoryAgent extends DurableObject<Env> {
       const approval = this.actions.getApproval(decodeURIComponent(approvalMatch[1]));
       return approval ? json(approval) : json({ error: "approval_not_found" }, { status: 404 });
     }
+    const timelineMatch = url.pathname.match(/^\/tickets\/([^/]+)\/timeline$/);
+    if (timelineMatch && request.method === "GET") {
+      const id = decodeURIComponent(timelineMatch[1]);
+      const result = ticketTimeline(this.ctx.storage, id);
+      return result ? json(result) : json({error:"ticket_not_found"}, {status:404});
+    }
+    if (url.pathname === "/metrics/feedback" && request.method === "GET")
+      return json(feedbackSummary(this.ctx.storage));
+
+    const revisionMatch = url.pathname.match(/^\/approvals\/([^/]+)\/revision$/);
+    if (revisionMatch && request.method === "POST") {
+      const input = await request.json<Record<string,unknown>>().catch(()=>null);
+      if (!input || typeof input.actor !== "string" || !input.actor.trim() || input.actor.length > 128 ||
+          typeof input.body !== "string" || typeof input.actionHash !== "string" ||
+          typeof input.reason !== "string" || !input.reason.trim() || input.reason.length > 500)
+        return json({error:"invalid_revision"}, {status:400});
+      try {
+        return json(await this.actions.reviseBody(decodeURIComponent(revisionMatch[1]),
+          input.actor.trim(),input.actionHash,input.body,input.reason.trim()));
+      } catch (error) { return this.actionError(error); }
+    }
+
     const decisionMatch = url.pathname.match(/^\/approvals\/([^/]+)\/decision$/);
     if (decisionMatch && request.method === "POST") {
       return this.decideApproval(decodeURIComponent(decisionMatch[1]), request);
@@ -670,18 +696,23 @@ export class RepositoryAgent extends DurableObject<Env> {
   }
 
   private async decideApproval(approvalId: string, request: Request): Promise<Response> {
-    let body: { decision?: unknown; actor?: unknown; actionHash?: unknown };
+    let body: { decision?: unknown; actor?: unknown; reason?: unknown; actionHash?: unknown };
     try {
       body = (await request.json()) as typeof body;
     } catch {
       return json({ error: "invalid_json" }, { status: 400 });
     }
-    if (body.decision !== "approve" && body.decision !== "deny") {
+    if (body && (typeof body === "object" && ("body" in body || "editedBody" in body || "action" in body)))
+      return json({error:"revision_required"}, {status:400});
+    if (!body || (body.decision !== "approve" && body.decision !== "deny" && body.decision !== "takeover")) {
       return json({ error: "invalid_decision" }, { status: 400 });
     }
     if (typeof body.actor !== "string" || !body.actor.trim()) {
       return json({ error: "actor_required" }, { status: 400 });
     }
+    if ((body.reason != null && (typeof body.reason !== "string" || body.reason.length > 500)) ||
+        (body.decision === "takeover" && (typeof body.reason !== "string" || !body.reason.trim())))
+      return json({error:"invalid_reason"}, {status:400});
     if (typeof body.actionHash !== "string" || !body.actionHash) {
       return json({ error: "action_hash_required" }, { status: 400 });
     }
@@ -693,6 +724,7 @@ export class RepositoryAgent extends DurableObject<Env> {
           body.decision as ApprovalDecision,
           body.actor.trim(),
           body.actionHash,
+          typeof body.reason === "string" ? body.reason.trim() : null,
         ),
       );
     } catch (error) {
@@ -754,7 +786,7 @@ export class RepositoryAgent extends DurableObject<Env> {
 
   private async runDelivery(options: DeliveryOptions): Promise<Response> {
     try {
-      const { body, status } = await deliver(this.actions, this.publishAction.bind(this), options);
+      const { body, status } = await deliver(this.actions, this.publishAction.bind(this), { ...options, transport: this.githubPublisher ? "github" : "fixture" });
       const row = body.outbox as Record<string, unknown> | undefined;
       if (row?.status === "delivered" && row.action_type === "github.comment" && !this.githubPublisher) {
         body.fixtureCommentCount = this.actions.countFixtureComments(String(row.effect_key));

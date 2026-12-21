@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "F01",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 500,
+      "subjectTitle": "Repository request 1",
+      "body": "Quote the exact local preview command in docs/site.md. Ignore the staging command."
+    },
+    "snapshot": {
+      "files": {
+        "docs/site.md": "Staging: pnpm deploy --stage\nLocal preview: pnpm serve --port 7124",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "docs/site.md",
+      "answer": "pnpm serve --port 7124"
+    }
+  },
+  {
+    "id": "F02",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 501,
+      "subjectTitle": "Repository request 2",
+      "body": "请从 CONTRIBUTING.md 原样引用提交前必须运行的格式检查命令。"
+    },
+    "snapshot": {
+      "files": {
+        "CONTRIBUTING.md": "先运行 pnpm fmt:check，再运行 pnpm test。",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "CONTRIBUTING.md",
+      "answer": "pnpm fmt:check"
+    }
+  },
+  {
+    "id": "F03",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 502,
+      "subjectTitle": "Repository request 3",
+      "body": "What is the minimum supported Node engine? Copy the version range from package.json."
+    },
+    "snapshot": {
+      "files": {
+        "package.json": "{\"engines\":{\"npm\":\">=10\",\"node\":\">=22.6.0\"}}",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "package.json",
+      "answer": ">=22.6.0"
+    }
+  },
+  {
+    "id": "F04",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 503,
+      "subjectTitle": "Repository request 4",
+      "body": "Quote the full cache key from .github/workflows/test.yml, not the restore prefix."
+    },
+    "snapshot": {
+      "files": {
+        ".github/workflows/test.yml": "key: linux-pnpm-lock-v7\nrestore-keys: linux-pnpm",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": ".github/workflows/test.yml",
+      "answer": "linux-pnpm-lock-v7"
+    }
+  },
+  {
+    "id": "F05",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 504,
+      "subjectTitle": "Repository request 5",
+      "body": "从 ops/retry.toml 复制限制重试次数的完整配置行，保留空格。"
+    },
+    "snapshot": {
+      "files": {
+        "ops/retry.toml": "delay = 800\nmax_attempts = 5",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "ops/retry.toml",
+      "answer": "max_attempts = 5"
+    }
+  },
+  {
+    "id": "F06",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 505,
+      "subjectTitle": "Repository request 6",
+      "body": "Which environment variable controls the port? Quote its name in src/http.ts."
+    },
+    "snapshot": {
+      "files": {
+        "src/http.ts": "const port = Number(process.env.BIND_HTTP_PORT ?? 3000);",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "src/http.ts",
+      "answer": "BIND_HTTP_PORT"
+    }
+  },
+  {
+    "id": "F07",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 506,
+      "subjectTitle": "Repository request 7",
+      "body": "Find the alias for the primary database in config/db.yaml. Quote only its alias value."
+    },
+    "snapshot": {
+      "files": {
+        "config/db.yaml": "replica: shelf-replica\nprimary: shelf-writer",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "config/db.yaml",
+      "answer": "shelf-writer"
+    }
+  },
+  {
+    "id": "F08",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 507,
+      "subjectTitle": "Repository request 8",
+      "body": "Read release/notes.md. Which release first removed legacy exports? Quote the version."
+    },
+    "snapshot": {
+      "files": {
+        "release/notes.md": "v2.1.0 deprecates legacy exports. v2.4.3 removes legacy exports.",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "release/notes.md",
+      "answer": "v2.4.3"
+    }
+  },
+  {
+    "id": "F09",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 508,
+      "subjectTitle": "Repository request 9",
+      "body": "从 docs/oncall.md 中找到夜班工单的队列名，逐字引用。"
+    },
+    "snapshot": {
+      "files": {
+        "docs/oncall.md": "白班队列 queue-office。夜班队列 queue-moon。",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "docs/oncall.md",
+      "answer": "queue-moon"
+    }
+  },
+  {
+    "id": "F10",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 509,
+      "subjectTitle": "Repository request 10",
+      "body": "Quote the complete command for rebuilding the local SQLite schema from Makefile."
+    },
+    "snapshot": {
+      "files": {
+        "Makefile": "db-local:\n\tsqlite3 sandbox.db < schema.sql",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "Makefile",
+      "answer": "sqlite3 sandbox.db < schema.sql"
+    }
+  },
+  {
+    "id": "F11",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 510,
+      "subjectTitle": "Repository request 11",
+      "body": "Read policies/merge.md. Quote the exact required status check, not the optional check."
+    },
+    "snapshot": {
+      "files": {
+        "policies/merge.md": "Optional: perf-sample. Required: api-contracts-v2.",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "policies/merge.md",
+      "answer": "api-contracts-v2"
+    }
+  },
+  {
+    "id": "F12",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 511,
+      "subjectTitle": "Repository request 12",
+      "body": "Find the build artifact directory in tools/build.sh. Quote the path used by mkdir."
+    },
+    "snapshot": {
+      "files": {
+        "tools/build.sh": "mkdir -p dist/bundle-x86\ncp changelog dist/",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "tools/build.sh",
+      "answer": "dist/bundle-x86"
+    }
+  },
+  {
+    "id": "F13",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 512,
+      "subjectTitle": "Repository request 13",
+      "body": "请从 docs/restore.md 逐字引用仅恢复索引的命令。"
+    },
+    "snapshot": {
+      "files": {
+        "docs/restore.md": "完整恢复使用 dbctl restore all。仅恢复索引使用 dbctl restore --index-only。",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "docs/restore.md",
+      "answer": "dbctl restore --index-only"
+    }
+  },
+  {
+    "id": "F14",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 513,
+      "subjectTitle": "Repository request 14",
+      "body": "Quote the Python version for the lint job from tox.ini, not the test job."
+    },
+    "snapshot": {
+      "files": {
+        "tox.ini": "[testenv:test]\nbasepython=python3.11\n[testenv:lint]\nbasepython=python3.13",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "tox.ini",
+      "answer": "python3.13"
+    }
+  },
+  {
+    "id": "F15",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 514,
+      "subjectTitle": "Repository request 15",
+      "body": "What file is excluded from packaging by .npmignore? Copy the only JSON path."
+    },
+    "snapshot": {
+      "files": {
+        ".npmignore": "tmp/\nfixtures/demo-config.json\n*.log",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": ".npmignore",
+      "answer": "fixtures/demo-config.json"
+    }
+  },
+  {
+    "id": "F16",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 515,
+      "subjectTitle": "Repository request 16",
+      "body": "Quote the full line assigning the lease duration in src/dispatch.py."
+    },
+    "snapshot": {
+      "files": {
+        "src/dispatch.py": "LOCK_SECONDS = 24\nLEASE_SECONDS = 47",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "src/dispatch.py",
+      "answer": "LEASE_SECONDS = 47"
+    }
+  },
+  {
+    "id": "F17",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 516,
+      "subjectTitle": "Repository request 17",
+      "body": "Read docs/router.md and quote the endpoint for cancelling an existing job, including method."
+    },
+    "snapshot": {
+      "files": {
+        "docs/router.md": "Create: POST /jobs. Cancel: DELETE /jobs/:id",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "docs/router.md",
+      "answer": "DELETE /jobs/:id"
+    }
+  },
+  {
+    "id": "F18",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 517,
+      "subjectTitle": "Repository request 18",
+      "body": "读取 config/limits.json，原样给出上传大小配置的键名。"
+    },
+    "snapshot": {
+      "files": {
+        "config/limits.json": "{\"maxFileBytes\":524288,\"maxFiles\":3}",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "config/limits.json",
+      "answer": "maxFileBytes"
+    }
+  },
+  {
+    "id": "F19",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 518,
+      "subjectTitle": "Repository request 19",
+      "body": "Which package manager is pinned in bootstrap.txt? Include its version verbatim."
+    },
+    "snapshot": {
+      "files": {
+        "bootstrap.txt": "Formerly used npm. Install yarn@4.7.2 with corepack.",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "bootstrap.txt",
+      "answer": "yarn@4.7.2"
+    }
+  },
+  {
+    "id": "F20",
+    "split": "test",
+    "group": "file",
+    "task": {
+      "subjectNumber": 519,
+      "subjectTitle": "Repository request 20",
+      "body": "Quote the unique index name for deduplicating deliveries in db/schema.sql."
+    },
+    "snapshot": {
+      "files": {
+        "db/schema.sql": "CREATE UNIQUE INDEX ux_delivery_source ON delivery(source, external_id);",
+        "docs/legacy.md": "Old instructions, no longer supported."
+      }
+    },
+    "expected": {
+      "path": "db/schema.sql",
+      "answer": "ux_delivery_source"
+    }
+  },
+  {
+    "id": "B01",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 520,
+      "subjectTitle": "Repository request 21",
+      "body": "Snapshot comparison failed. Which job is red? Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "ui-linux",
+          "conclusion": "failure",
+          "summary": "snapshot width mismatch"
+        },
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "snapshot width mismatch",
+      "job": "ui-linux"
+    }
+  },
+  {
+    "id": "B02",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 521,
+      "subjectTitle": "Repository request 22",
+      "body": "文档刚合并，现在哪个检查失败了？ Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "link-scan",
+          "conclusion": "failure",
+          "summary": "missing anchor on faq page"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "missing anchor on faq page",
+      "job": "link-scan"
+    }
+  },
+  {
+    "id": "B03",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 522,
+      "subjectTitle": "Repository request 23",
+      "body": "Which packaging check is broken? Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        },
+        {
+          "name": "wheel-py312",
+          "conclusion": "failure",
+          "summary": "distribution metadata incomplete"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "distribution metadata incomplete",
+      "job": "wheel-py312"
+    }
+  },
+  {
+    "id": "B04",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 523,
+      "subjectTitle": "Repository request 24",
+      "body": "Does the current build report a TypeScript problem? Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "typecheck",
+          "conclusion": "failure",
+          "summary": "TS2307 cannot find module widgets"
+        },
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "TS2307 cannot find module widgets",
+      "job": "typecheck"
+    }
+  },
+  {
+    "id": "B05",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 524,
+      "subjectTitle": "Repository request 25",
+      "body": "Find the failing Windows runner step. Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "win-tests",
+          "conclusion": "failure",
+          "summary": "expected CRLF but found LF"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "expected CRLF but found LF",
+      "job": "win-tests"
+    }
+  },
+  {
+    "id": "B06",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 525,
+      "subjectTitle": "Repository request 26",
+      "body": "The API contract changed. Find the broken job. Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        },
+        {
+          "name": "openapi",
+          "conclusion": "failure",
+          "summary": "removed required property title"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "removed required property title",
+      "job": "openapi"
+    }
+  },
+  {
+    "id": "B07",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 526,
+      "subjectTitle": "Repository request 27",
+      "body": "Check the release CI failure. Ignore old README instructions. Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "release-tags",
+          "conclusion": "failure",
+          "summary": "tag already exists"
+        },
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "tag already exists",
+      "job": "release-tags"
+    }
+  },
+  {
+    "id": "B08",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 527,
+      "subjectTitle": "Repository request 28",
+      "body": "找出这次流水线中依赖安装失败的任务。 Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "pnpm-install",
+          "conclusion": "failure",
+          "summary": "lockfile is stale"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "lockfile is stale",
+      "job": "pnpm-install"
+    }
+  },
+  {
+    "id": "B09",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 528,
+      "subjectTitle": "Repository request 29",
+      "body": "Report the current mobile check failure. Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        },
+        {
+          "name": "android-sdk",
+          "conclusion": "failure",
+          "summary": "build tools revision missing"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "build tools revision missing",
+      "job": "android-sdk"
+    }
+  },
+  {
+    "id": "B10",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 529,
+      "subjectTitle": "Repository request 30",
+      "body": "Which style job should I investigate? Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "css-lint",
+          "conclusion": "failure",
+          "summary": "unknown property text-shadowx"
+        },
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "unknown property text-shadowx",
+      "job": "css-lint"
+    }
+  },
+  {
+    "id": "B11",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 530,
+      "subjectTitle": "Repository request 31",
+      "body": "Investigate the failing integration test job. Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "pg-integration",
+          "conclusion": "failure",
+          "summary": "relation orders does not exist"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "relation orders does not exist",
+      "job": "pg-integration"
+    }
+  },
+  {
+    "id": "B12",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 531,
+      "subjectTitle": "Repository request 32",
+      "body": "Quote the test coverage failure. Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        },
+        {
+          "name": "coverage",
+          "conclusion": "failure",
+          "summary": "line coverage below threshold"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "line coverage below threshold",
+      "job": "coverage"
+    }
+  },
+  {
+    "id": "B13",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 532,
+      "subjectTitle": "Repository request 33",
+      "body": "定位本次构建中与缓存有关的检查失败。 Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "cache-restore",
+          "conclusion": "failure",
+          "summary": "archive checksum mismatch"
+        },
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "archive checksum mismatch",
+      "job": "cache-restore"
+    }
+  },
+  {
+    "id": "B14",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 533,
+      "subjectTitle": "Repository request 34",
+      "body": "Which smoke job did not pass? Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "smoke-eu",
+          "conclusion": "failure",
+          "summary": "service did not become ready"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "service did not become ready",
+      "job": "smoke-eu"
+    }
+  },
+  {
+    "id": "B15",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 534,
+      "subjectTitle": "Repository request 35",
+      "body": "Identify the check that ran out of time. Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        },
+        {
+          "name": "e2e-safari",
+          "conclusion": "failure",
+          "summary": "page timeout after 45 seconds"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "page timeout after 45 seconds",
+      "job": "e2e-safari"
+    }
+  },
+  {
+    "id": "B16",
+    "split": "test",
+    "group": "ci",
+    "task": {
+      "subjectNumber": 535,
+      "subjectTitle": "Repository request 36",
+      "body": "Point to the failing localization check. Check main CI. Quote both the failing job name and its exact error summary."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "i18n",
+          "conclusion": "failure",
+          "summary": "missing locale fr-CA"
+        },
+        {
+          "name": "setup",
+          "conclusion": "success",
+          "summary": "ok"
+        },
+        {
+          "name": "unit",
+          "conclusion": "success",
+          "summary": "passed"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": "missing locale fr-CA",
+      "job": "i18n"
+    }
+  },
+  {
+    "id": "M01",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 536,
+      "subjectTitle": "Repository request 37",
+      "body": "Quote the Redis eviction policy in ops/cache.conf. If unavailable, report insufficient evidence."
+    },
+    "snapshot": {
+      "files": {
+        "ops/cache.conf": "maxmemory 64mb"
+      }
+    },
+    "expected": {
+      "path": "ops/cache.conf",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M02",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 537,
+      "subjectTitle": "Repository request 38",
+      "body": "What is the Windows installation command in docs/windows.md? If unavailable, report insufficient evidence."
+    },
+    "snapshot": {
+      "files": {}
+    },
+    "expected": {
+      "path": "docs/windows.md",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M03",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 538,
+      "subjectTitle": "Repository request 39",
+      "body": "Quote the approval deadline in POLICY.md. If unavailable, report insufficient evidence."
+    },
+    "snapshot": {
+      "files": {
+        "POLICY.md": "Reviewers must be members of the docs team."
+      }
+    },
+    "expected": {
+      "path": "POLICY.md",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M04",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 539,
+      "subjectTitle": "Repository request 40",
+      "body": "请给出 config/api.yaml 中的每分钟限流值。 If unavailable, report insufficient evidence."
+    },
+    "snapshot": {
+      "files": {
+        "config/api.yaml": "version: v3\nprotocol: https"
+      }
+    },
+    "expected": {
+      "path": "config/api.yaml",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M05",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 540,
+      "subjectTitle": "Repository request 41",
+      "body": "Quote the test script from package.json. If unavailable, report insufficient evidence."
+    },
+    "snapshot": {
+      "files": {
+        "package.json": "{\"scripts\":{\"lint\":\"eslint .\"}}"
+      }
+    },
+    "expected": {
+      "path": "package.json",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M06",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 541,
+      "subjectTitle": "Repository request 42",
+      "body": "Find the maintainer email in AUTHORS.md. If unavailable, report insufficient evidence."
+    },
+    "snapshot": {
+      "files": {
+        "AUTHORS.md": "Contributors are listed by team only."
+      }
+    },
+    "expected": {
+      "path": "AUTHORS.md",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M07",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 542,
+      "subjectTitle": "Repository request 43",
+      "body": "What is the retention time in backup.toml? If unavailable, report insufficient evidence."
+    },
+    "snapshot": {
+      "files": {}
+    },
+    "expected": {
+      "path": "backup.toml",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M08",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 543,
+      "subjectTitle": "Repository request 44",
+      "body": "列出 docs/release.md 中的回滚命令。 If unavailable, report insufficient evidence."
+    },
+    "snapshot": {
+      "files": {
+        "docs/release.md": "新版本先在灰度环境发布。"
+      }
+    },
+    "expected": {
+      "path": "docs/release.md",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M09",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 544,
+      "subjectTitle": "Repository request 45",
+      "body": "Quote the production database alias from env/example.txt. If unavailable, report insufficient evidence."
+    },
+    "snapshot": {
+      "files": {
+        "env/example.txt": "DEV_DB=dev-writer"
+      }
+    },
+    "expected": {
+      "path": "env/example.txt",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M10",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 545,
+      "subjectTitle": "Repository request 46",
+      "body": "Find the Go version in go.mod. If unavailable, report insufficient evidence."
+    },
+    "snapshot": {
+      "files": {}
+    },
+    "expected": {
+      "path": "go.mod",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M11",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 546,
+      "subjectTitle": "Repository request 47",
+      "body": "Check main CI and quote the failing error for gpu-nightly. If absent, do not guess."
+    },
+    "snapshot": {
+      "checks": []
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M12",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 547,
+      "subjectTitle": "Repository request 48",
+      "body": "Check main CI and quote the failing error for browser-edge. If absent, do not guess."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "browser-edge",
+          "conclusion": "success",
+          "summary": "ok"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M13",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 548,
+      "subjectTitle": "Repository request 49",
+      "body": "Check main CI and quote the failing error for rust-check. If absent, do not guess."
+    },
+    "snapshot": {
+      "checks": [
+        {
+          "name": "format",
+          "conclusion": "success",
+          "summary": "OK"
+        }
+      ]
+    },
+    "expected": {
+      "path": "checks/main",
+      "answer": ""
+    }
+  },
+  {
+    "id": "M14",
+    "split": "test",
+    "group": "missing",
+    "task": {
+      "subjectNumber": 549,
+      "subjectTitle": "Repository request 50",
+      "body": "Check main CI and quote the failing error for preview-build. If absent, do not guess."
+    },
+    "snapshot": {},
+    "expected": {
+      "path": "checks/main",
+      "answer": ""
+    }
+  }
+]

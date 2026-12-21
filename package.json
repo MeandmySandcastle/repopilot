@@ -27,7 +27,10 @@
     "verify:restart": "node scripts/verify-restart.mjs",
     "verify:audit": "node --import tsx scripts/verify-audit.mjs",
     "review:github": "node --import tsx scripts/review-github.mjs",
-    "verify:review": "node --import tsx scripts/verify-public-review.mjs"
+    "verify:review": "node --import tsx scripts/verify-public-review.mjs",
+    "verify:feedback": "node scripts/verify-feedback.mjs",
+    "eval:expanded": "node --import tsx evals/agent/expanded.mjs live",
+    "replay:expanded": "node --import tsx evals/agent/expanded.mjs replay"
   },
   "dependencies": {
     "@earendil-works/chord": "1.5.2",

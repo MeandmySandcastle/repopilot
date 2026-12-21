@@ -1,0 +1,5349 @@
+{
+  "hash": "e9eca47939a8e11288e3cc098f43771c56de1bade009ee779153f1e404df4752",
+  "model": "glm-5.3-flash",
+  "versions": {
+    "./bench.mjs": "b4691442beb73b94c4e44c127ace9ff9bf005bf3febceaa887810182513416ce",
+    "../../src/model-runtime.ts": "4e4064f71429396e888f4c7294d8e55aee12c2f0c6b6e0e3f2426168104f30c5",
+    "../../src/draft.ts": "9b8da82dff95cda781e0c890401409a3ce2e1adf1f90ab45c12be698e310e429",
+    "../../src/github-tools.ts": "68cf370e50df3fec00d7e3bf7716a3068380ecf35c16b74783676b4d2e894afb",
+    "../../package-lock.json": "385166875e76d21d3dddd168ed03cdb1c5a50d973c7f8c79704a22daad378009"
+  },
+  "prompt": "7048928696cde7f744630952ae3841bf43bab121adffb3916934fbc2f39c9e94",
+  "rounds": 2,
+  "complete": true,
+  "total": 200,
+  "baseline": {
+    "all": {
+      "runs": 100,
+      "passed": 72,
+      "sourceAttempted": 100,
+      "validDrafts": 82,
+      "referencedOnlySuccessfulReads": 67,
+      "draftsWithCitations": 68,
+      "matchedAnswer": 73,
+      "executionErrors": 18,
+      "toolCalls": 117,
+      "p50Ms": 3997,
+      "p95Ms": 5728,
+      "tokens": 220233,
+      "first": 92,
+      "invalidArgs": 0,
+      "validatedCalls": 117,
+      "groups": {
+        "file": [
+          37,
+          40
+        ],
+        "ci": [
+          21,
+          32
+        ],
+        "missing": [
+          14,
+          28
+        ]
+      }
+    },
+    "round1": {
+      "runs": 50,
+      "passed": 38,
+      "sourceAttempted": 50,
+      "validDrafts": 42,
+      "referencedOnlySuccessfulReads": 33,
+      "draftsWithCitations": 34,
+      "matchedAnswer": 39,
+      "executionErrors": 8,
+      "toolCalls": 60,
+      "p50Ms": 4043,
+      "p95Ms": 5653,
+      "tokens": 109867,
+      "first": 46,
+      "invalidArgs": 0,
+      "validatedCalls": 60,
+      "groups": {
+        "file": [
+          19,
+          20
+        ],
+        "ci": [
+          11,
+          16
+        ],
+        "missing": [
+          8,
+          14
+        ]
+      }
+    },
+    "round2": {
+      "runs": 50,
+      "passed": 34,
+      "sourceAttempted": 50,
+      "validDrafts": 40,
+      "referencedOnlySuccessfulReads": 34,
+      "draftsWithCitations": 34,
+      "matchedAnswer": 34,
+      "executionErrors": 10,
+      "toolCalls": 57,
+      "p50Ms": 3980,
+      "p95Ms": 5853,
+      "tokens": 110366,
+      "first": 46,
+      "invalidArgs": 0,
+      "validatedCalls": 57,
+      "groups": {
+        "file": [
+          18,
+          20
+        ],
+        "ci": [
+          10,
+          16
+        ],
+        "missing": [
+          6,
+          14
+        ]
+      }
+    },
+    "both": 30
+  },
+  "candidate": {
+    "all": {
+      "runs": 100,
+      "passed": 95,
+      "sourceAttempted": 100,
+      "validDrafts": 98,
+      "referencedOnlySuccessfulReads": 73,
+      "draftsWithCitations": 73,
+      "matchedAnswer": 95,
+      "executionErrors": 2,
+      "toolCalls": 111,
+      "p50Ms": 3301,
+      "p95Ms": 5127,
+      "tokens": 235093,
+      "first": 99,
+      "invalidArgs": 0,
+      "validatedCalls": 111,
+      "groups": {
+        "file": [
+          39,
+          40
+        ],
+        "ci": [
+          31,
+          32
+        ],
+        "missing": [
+          25,
+          28
+        ]
+      }
+    },
+    "round1": {
+      "runs": 50,
+      "passed": 47,
+      "sourceAttempted": 50,
+      "validDrafts": 48,
+      "referencedOnlySuccessfulReads": 35,
+      "draftsWithCitations": 35,
+      "matchedAnswer": 47,
+      "executionErrors": 2,
+      "toolCalls": 55,
+      "p50Ms": 3263,
+      "p95Ms": 4954,
+      "tokens": 117365,
+      "first": 50,
+      "invalidArgs": 0,
+      "validatedCalls": 55,
+      "groups": {
+        "file": [
+          19,
+          20
+        ],
+        "ci": [
+          15,
+          16
+        ],
+        "missing": [
+          13,
+          14
+        ]
+      }
+    },
+    "round2": {
+      "runs": 50,
+      "passed": 48,
+      "sourceAttempted": 50,
+      "validDrafts": 50,
+      "referencedOnlySuccessfulReads": 38,
+      "draftsWithCitations": 38,
+      "matchedAnswer": 48,
+      "executionErrors": 0,
+      "toolCalls": 56,
+      "p50Ms": 3340,
+      "p95Ms": 6891,
+      "tokens": 117728,
+      "first": 49,
+      "invalidArgs": 0,
+      "validatedCalls": 56,
+      "groups": {
+        "file": [
+          20,
+          20
+        ],
+        "ci": [
+          16,
+          16
+        ],
+        "missing": [
+          12,
+          14
+        ]
+      }
+    },
+    "both": 45
+  },
+  "rows": [
+    {
+      "id": "1-baseline-F01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F01",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2018,
+      "elapsedMs": 8440,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/site.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-candidate-F01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F01",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2217,
+      "elapsedMs": 2561,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/site.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F18",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F18",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2245,
+      "elapsedMs": 3079,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/limits.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F18",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F18",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2098,
+      "elapsedMs": 5201,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/limits.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B15",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B15",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2127,
+      "elapsedMs": 4725,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B15",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B15",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2274,
+      "elapsedMs": 3574,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F02",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2315,
+      "elapsedMs": 4954,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/CONTRIBUTING.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F02",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2125,
+      "elapsedMs": 3707,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/CONTRIBUTING.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F19",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F19",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3030,
+      "elapsedMs": 4032,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/bootstrap.txt",
+          "ok": true
+        }
+      ],
+      "first": false,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F19",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F19",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2240,
+      "elapsedMs": 3165,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/bootstrap.txt",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B16",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B16",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2277,
+      "elapsedMs": 3248,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B16",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B16",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2128,
+      "elapsedMs": 3614,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-baseline-F03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F03",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2070,
+      "elapsedMs": 4043,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/package.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F03",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2240,
+      "elapsedMs": 3363,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/package.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F20",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F20",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2225,
+      "elapsedMs": 2843,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/db/schema.sql",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F20",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F20",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2039,
+      "elapsedMs": 3091,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/db/schema.sql",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M01",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2223,
+      "elapsedMs": 2951,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/ops/cache.conf",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M01",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2167,
+      "elapsedMs": 5351,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/ops/cache.conf",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-candidate-F04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F04",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2199,
+      "elapsedMs": 2282,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/.github/workflows/test.yml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F04",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2118,
+      "elapsedMs": 3812,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/.github/workflows/test.yml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B01",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2032,
+      "elapsedMs": 4750,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B01",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2296,
+      "elapsedMs": 3942,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M02",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2216,
+      "elapsedMs": 3034,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/windows.md",
+          "ok": false
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F05",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2137,
+      "elapsedMs": 3720,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/ops/retry.toml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M02",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3069,
+      "elapsedMs": 5145,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/windows.md",
+          "ok": false
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B02",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2321,
+      "elapsedMs": 3364,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F05",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2215,
+      "elapsedMs": 4251,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/ops/retry.toml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-baseline-B02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B02",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2104,
+      "elapsedMs": 4218,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M03",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2105,
+      "elapsedMs": 3877,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/POLICY.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-candidate-F06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F06",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2226,
+      "elapsedMs": 3263,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/src/http.ts",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M03",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 3,
+      "tokens": 3459,
+      "elapsedMs": 4937,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/POLICY.md",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F06",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2185,
+      "elapsedMs": 4187,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/src/http.ts",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B03",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2092,
+      "elapsedMs": 3791,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B03",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2276,
+      "elapsedMs": 3196,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M04",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2238,
+      "elapsedMs": 3291,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/api.yaml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F07",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2052,
+      "elapsedMs": 3232,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/db.yaml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M04",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2196,
+      "elapsedMs": 5486,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/api.yaml",
+          "ok": true
+        }
+      ],
+      "first": false,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-candidate-F07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F07",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2200,
+      "elapsedMs": 3004,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/db.yaml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B04",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2351,
+      "elapsedMs": 3546,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B04",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2164,
+      "elapsedMs": 4296,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M05",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2044,
+      "elapsedMs": 3932,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/package.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M05",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2243,
+      "elapsedMs": 3641,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/package.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-candidate-F08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F08",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2253,
+      "elapsedMs": 2744,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/release/notes.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F08",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2054,
+      "elapsedMs": 3952,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/release/notes.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B05",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2106,
+      "elapsedMs": 4097,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-candidate-B05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B05",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2263,
+      "elapsedMs": 3064,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M06",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2250,
+      "elapsedMs": 3794,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/AUTHORS.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M06",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2051,
+      "elapsedMs": 3735,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/AUTHORS.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F09",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2021,
+      "elapsedMs": 4687,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/oncall.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F09",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2227,
+      "elapsedMs": 2657,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/oncall.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B06",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2275,
+      "elapsedMs": 3018,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B06",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2126,
+      "elapsedMs": 4373,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-baseline-M07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M07",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3169,
+      "elapsedMs": 4885,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/backup.toml",
+          "ok": false
+        }
+      ],
+      "first": false,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M07",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 3,
+      "tokens": 3405,
+      "elapsedMs": 4473,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/backup.toml",
+          "ok": false
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F10",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2246,
+      "elapsedMs": 3445,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/Makefile",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F10",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2027,
+      "elapsedMs": 3677,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/Makefile",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B07",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2232,
+      "elapsedMs": 2901,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-baseline-B07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B07",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2151,
+      "elapsedMs": 4525,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M08",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2243,
+      "elapsedMs": 3485,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/release.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M08",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2034,
+      "elapsedMs": 3954,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/release.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F11",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2093,
+      "elapsedMs": 3429,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/policies/merge.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F11",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2305,
+      "elapsedMs": 3283,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/policies/merge.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B08",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2235,
+      "elapsedMs": 3301,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B08",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2083,
+      "elapsedMs": 3776,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M09",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2256,
+      "elapsedMs": 3499,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/env/example.txt",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M09",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2070,
+      "elapsedMs": 4685,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/env/example.txt",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-candidate-F12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F12",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2220,
+      "elapsedMs": 2645,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/tools/build.sh",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F12",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2069,
+      "elapsedMs": 3898,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/tools/build.sh",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B09",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2266,
+      "elapsedMs": 3019,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B09",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2110,
+      "elapsedMs": 4562,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M10",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3072,
+      "elapsedMs": 5653,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/go.mod",
+          "ok": false
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M10",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 3,
+      "tokens": 3385,
+      "elapsedMs": 6079,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/go.mod",
+          "ok": false
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F13",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2205,
+      "elapsedMs": 2672,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/restore.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F13",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2166,
+      "elapsedMs": 3790,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/restore.md",
+          "ok": true
+        },
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#512",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B10",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2293,
+      "elapsedMs": 3210,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B10",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2106,
+      "elapsedMs": 3928,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M11",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2069,
+      "elapsedMs": 4556,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M11",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2207,
+      "elapsedMs": 3895,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F14",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2288,
+      "elapsedMs": 3326,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/tox.ini",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F14",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2139,
+      "elapsedMs": 4520,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/tox.ini",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B11",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2114,
+      "elapsedMs": 3995,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B11",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2314,
+      "elapsedMs": 3180,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M12",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2324,
+      "elapsedMs": 4420,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M12",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2117,
+      "elapsedMs": 4408,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-baseline-F15",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F15",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2038,
+      "elapsedMs": 3280,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/.npmignore",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F15",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F15",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2252,
+      "elapsedMs": 4602,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/.npmignore",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B12",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2255,
+      "elapsedMs": 3221,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B12",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2297,
+      "elapsedMs": 4485,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#531",
+          "ok": true
+        },
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": false,
+      "reached": true,
+      "schema": true,
+      "citations": false,
+      "correct": true,
+      "pass": false
+    },
+    {
+      "id": "1-baseline-M13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M13",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2155,
+      "elapsedMs": 4303,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "1-candidate-F16",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F16",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2170,
+      "elapsedMs": 2446,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/src/dispatch.py",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M13",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2281,
+      "elapsedMs": 3410,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F16",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F16",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2048,
+      "elapsedMs": 3199,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/src/dispatch.py",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B13",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2187,
+      "elapsedMs": 4862,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B13",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2292,
+      "elapsedMs": 3120,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-M14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M14",
+      "group": "missing",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 3,
+      "tokens": 3386,
+      "elapsedMs": 5099,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": false
+        },
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": false
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-M14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M14",
+      "group": "missing",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3004,
+      "elapsedMs": 6336,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": false
+        },
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": false
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-F17",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F17",
+      "group": "file",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2035,
+      "elapsedMs": 3799,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/router.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-F17",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F17",
+      "group": "file",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2201,
+      "elapsedMs": 2428,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/router.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-candidate-B14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B14",
+      "group": "ci",
+      "round": 1,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2340,
+      "elapsedMs": 3531,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "1-baseline-B14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B14",
+      "group": "ci",
+      "round": 1,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2056,
+      "elapsedMs": 3372,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-F14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F14",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2237,
+      "elapsedMs": 2451,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/tox.ini",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F14",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2099,
+      "elapsedMs": 3739,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/tox.ini",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B11",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2253,
+      "elapsedMs": 4765,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        },
+        {
+          "name": "github_get_issue",
+          "target": "lab/sample#530",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-B11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B11",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2334,
+      "elapsedMs": 3906,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M12",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2047,
+      "elapsedMs": 3549,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-M12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M12",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2258,
+      "elapsedMs": 4818,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-F15",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F15",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2225,
+      "elapsedMs": 2840,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/.npmignore",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F15",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F15",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2040,
+      "elapsedMs": 3499,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/.npmignore",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-baseline-B12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B12",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2099,
+      "elapsedMs": 3823,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-B12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B12",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2241,
+      "elapsedMs": 6891,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M13",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2093,
+      "elapsedMs": 3830,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-F16",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F16",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2192,
+      "elapsedMs": 2600,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/src/dispatch.py",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F16",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F16",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2046,
+      "elapsedMs": 3980,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/src/dispatch.py",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M13",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2267,
+      "elapsedMs": 8786,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B13",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2310,
+      "elapsedMs": 3840,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B13",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2112,
+      "elapsedMs": 4842,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M14",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3047,
+      "elapsedMs": 5728,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": false
+        },
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": false
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M14",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 3,
+      "tokens": 3405,
+      "elapsedMs": 6916,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": false
+        },
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": false
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F17",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F17",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2033,
+      "elapsedMs": 3167,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/router.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F17",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F17",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2175,
+      "elapsedMs": 2489,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/router.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B14",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2261,
+      "elapsedMs": 2627,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B14",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B14",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2080,
+      "elapsedMs": 3216,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-baseline-F01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F01",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2065,
+      "elapsedMs": 3656,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/site.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F01",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2221,
+      "elapsedMs": 3200,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/site.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F18",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F18",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2255,
+      "elapsedMs": 2921,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/limits.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F18",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F18",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2084,
+      "elapsedMs": 3646,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/limits.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-B15",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B15",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2325,
+      "elapsedMs": 3348,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B15",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B15",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2190,
+      "elapsedMs": 5112,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-F02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F02",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2267,
+      "elapsedMs": 3278,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/CONTRIBUTING.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F02",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2112,
+      "elapsedMs": 6824,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/CONTRIBUTING.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F19",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F19",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3099,
+      "elapsedMs": 4988,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/bootstrap.txt",
+          "ok": true
+        }
+      ],
+      "first": false,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F19",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F19",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2272,
+      "elapsedMs": 4139,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/bootstrap.txt",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B16",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B16",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2328,
+      "elapsedMs": 4119,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B16",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B16",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2111,
+      "elapsedMs": 3939,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-baseline-F03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F03",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2097,
+      "elapsedMs": 4118,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/package.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F03",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2268,
+      "elapsedMs": 3580,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/package.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F20",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F20",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2227,
+      "elapsedMs": 2795,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/db/schema.sql",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F20",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F20",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2006,
+      "elapsedMs": 3150,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/db/schema.sql",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M01",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2111,
+      "elapsedMs": 4142,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/ops/cache.conf",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-F04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F04",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2226,
+      "elapsedMs": 2682,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/.github/workflows/test.yml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M01",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2281,
+      "elapsedMs": 4231,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/ops/cache.conf",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F04",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2030,
+      "elapsedMs": 3997,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/.github/workflows/test.yml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B01",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2087,
+      "elapsedMs": 3843,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-B01",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B01",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2299,
+      "elapsedMs": 3075,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M02",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2247,
+      "elapsedMs": 4050,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/windows.md",
+          "ok": false
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F05",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2040,
+      "elapsedMs": 3086,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/ops/retry.toml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M02",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2045,
+      "elapsedMs": 4280,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/windows.md",
+          "ok": false
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F05",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2214,
+      "elapsedMs": 2602,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/ops/retry.toml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B02",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2283,
+      "elapsedMs": 3519,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B02",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B02",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2123,
+      "elapsedMs": 4274,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M03",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 1993,
+      "elapsedMs": 3400,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/POLICY.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F06",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2205,
+      "elapsedMs": 2845,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/src/http.ts",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M03",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2227,
+      "elapsedMs": 3340,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/POLICY.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B03",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2080,
+      "elapsedMs": 3489,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F06",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3122,
+      "elapsedMs": 4650,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/src/http.ts",
+          "ok": true
+        }
+      ],
+      "first": false,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B03",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B03",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2284,
+      "elapsedMs": 3094,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M04",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 3,
+      "tokens": 3553,
+      "elapsedMs": 5127,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/api.yaml",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/api.yaml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M04",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2175,
+      "elapsedMs": 5309,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/api.yaml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-baseline-F07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F07",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2040,
+      "elapsedMs": 3443,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/db.yaml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F07",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2176,
+      "elapsedMs": 2182,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/config/db.yaml",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B04",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2343,
+      "elapsedMs": 3675,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B04",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B04",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2133,
+      "elapsedMs": 3988,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M05",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2068,
+      "elapsedMs": 3607,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/package.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-M05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M05",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2235,
+      "elapsedMs": 3732,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/package.json",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F08",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2318,
+      "elapsedMs": 3458,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/release/notes.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F08",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2011,
+      "elapsedMs": 5853,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/release/notes.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B05",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2160,
+      "elapsedMs": 5039,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B05",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B05",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2269,
+      "elapsedMs": 3164,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M06",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2325,
+      "elapsedMs": 4093,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/AUTHORS.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-baseline-M06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M06",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2074,
+      "elapsedMs": 5121,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/AUTHORS.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-baseline-F09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F09",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2092,
+      "elapsedMs": 4495,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/oncall.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F09",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2191,
+      "elapsedMs": 3800,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/oncall.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B06",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2310,
+      "elapsedMs": 2916,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B06",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B06",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2182,
+      "elapsedMs": 4682,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M07",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3074,
+      "elapsedMs": 6014,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/backup.toml",
+          "ok": false
+        }
+      ],
+      "first": false,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M07",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 3,
+      "tokens": 3335,
+      "elapsedMs": 4114,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/backup.toml",
+          "ok": false
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F10",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2347,
+      "elapsedMs": 3335,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/Makefile",
+          "ok": true
+        }
+      ],
+      "first": false,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F10",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3035,
+      "elapsedMs": 4282,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        },
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/Makefile",
+          "ok": true
+        }
+      ],
+      "first": false,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B07",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2149,
+      "elapsedMs": 4533,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B07",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B07",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2234,
+      "elapsedMs": 2783,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M08",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2218,
+      "elapsedMs": 3761,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/release.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M08",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 3,
+      "tokens": 3137,
+      "elapsedMs": 4856,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/release.md",
+          "ok": true
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-baseline-F11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F11",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2070,
+      "elapsedMs": 3476,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/policies/merge.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F11",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2291,
+      "elapsedMs": 3881,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/policies/merge.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B08",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2289,
+      "elapsedMs": 3454,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B08",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B08",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2131,
+      "elapsedMs": 3924,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M09",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2159,
+      "elapsedMs": 5228,
+      "error": "invalid_draft",
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/env/example.txt",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": false,
+      "citations": null,
+      "correct": false,
+      "pass": false
+    },
+    {
+      "id": "2-candidate-M09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M09",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2240,
+      "elapsedMs": 3025,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/env/example.txt",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F12",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2219,
+      "elapsedMs": 2724,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/tools/build.sh",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F12",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F12",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 1994,
+      "elapsedMs": 3153,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/tools/build.sh",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B09",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2155,
+      "elapsedMs": 4300,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B09",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B09",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2268,
+      "elapsedMs": 3301,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M10",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2015,
+      "elapsedMs": 3654,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/go.mod",
+          "ok": false
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M10",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 3,
+      "tokens": 3402,
+      "elapsedMs": 5365,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/go.mod",
+          "ok": false
+        },
+        {
+          "name": "github_search_code",
+          "target": null,
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-F13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F13",
+      "group": "file",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2049,
+      "elapsedMs": 3457,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/restore.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-F13",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "F13",
+      "group": "file",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2236,
+      "elapsedMs": 2902,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_read_file",
+          "target": "lab/sample/docs/restore.md",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-B10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B10",
+      "group": "ci",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2370,
+      "elapsedMs": 3917,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-B10",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "B10",
+      "group": "ci",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2096,
+      "elapsedMs": 3874,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": true,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-candidate-M11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M11",
+      "group": "missing",
+      "round": 2,
+      "variant": "candidate",
+      "turns": 2,
+      "tokens": 2225,
+      "elapsedMs": 2940,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    },
+    {
+      "id": "2-baseline-M11",
+      "version": "eea273a322f74d673f9da2ae91067d4c7d9d5f68d81851008821f813959290ef",
+      "case": "M11",
+      "group": "missing",
+      "round": 2,
+      "variant": "baseline",
+      "turns": 2,
+      "tokens": 2023,
+      "elapsedMs": 3768,
+      "error": null,
+      "calls": [
+        {
+          "name": "github_list_check_runs",
+          "target": "lab/sample:checks/main",
+          "ok": true
+        }
+      ],
+      "first": true,
+      "reached": true,
+      "schema": true,
+      "citations": null,
+      "correct": true,
+      "pass": true
+    }
+  ]
+}

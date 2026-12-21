@@ -6,6 +6,7 @@ import {
 } from "./ticket-machine";
 
 export type DeliveryInput = {
+  ingressAt?: string;
   deliveryId: string;
   eventName: string;
   repository: string;
@@ -114,6 +115,7 @@ export class TicketStore {
         FOREIGN KEY (ticket_id) REFERENCES tickets(ticket_id)
       )
     `);
+    sql.exec("CREATE INDEX IF NOT EXISTS idx_ticket_event_type ON ticket_events(ticket_id,event_type,event_id)");
   }
 
   ingest(input: DeliveryInput): IngestionResult {
@@ -150,7 +152,7 @@ export class TicketStore {
         input.decision.direction,
         input.decision.reason,
         input.payloadJson,
-        now,
+        input.ingressAt ?? now,
       );
 
       if (ticketId) {
@@ -172,6 +174,7 @@ export class TicketStore {
           now,
         );
         this.appendEvent(ticketId, "ticket_created", null, "queued", {
+          ingressAt: input.ingressAt ?? null,
           deliveryId: input.deliveryId,
         });
         this.storage.sql.exec(
