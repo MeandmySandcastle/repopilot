@@ -23,8 +23,26 @@ article{padding:30px 34px;min-width:0}#repo{color:var(--soft);font-size:.9rem;ov
 #glm{margin-top:22px;padding:13px 17px;border:1px solid var(--line);background:var(--paper);border-radius:8px;overflow-wrap:anywhere}
 #glm summary{cursor:pointer;font-size:.95rem;color:var(--leaf)}#glm h2{margin:18px 0 5px}#glm p{margin:12px 0}#glm blockquote{margin:7px 0 15px;padding:0 14px;border-left:2px solid var(--leaf);color:var(--soft)}
 #glm .row{flex-wrap:wrap;font-size:.88rem;color:var(--soft)}
+
+#results{scroll-margin:18px;margin:26px 0 0;border-top:1px solid var(--line);padding-top:21px}
+#results .row{flex-wrap:wrap}#results h2{font-size:1.15rem}#results h3{font-size:1rem}
+#results .panes{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:19px}
+#results .panes>div{min-width:0}#results .sub{color:var(--soft);font-size:.91rem;margin:8px 0}
+#results .choices{display:flex;gap:5px;flex-wrap:wrap;margin:13px 0}
+#results button{padding:6px 10px;font-size:.89rem}#results button[aria-pressed=true]{background:#2b3528;color:var(--leaf);border-color:#526544}
+#results table{width:100%;font-size:.92rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#results td,#results th{text-align:right;padding:6px 3px;border-bottom:1px solid var(--line)}
+#results th{color:var(--soft);font-weight:500}#results tr>*:first-child{text-align:left}
+#results .leaf,#results td:last-child{color:var(--leaf)}
+#outcome{border-left:2px solid var(--leaf);padding:1px 0 1px 13px;margin:15px 0}
+#results .durations{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+#results .durations div{display:flex;gap:5px;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-size:.9rem;color:var(--soft)}
+#results em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+#results .link{font-size:.89rem;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){#results .panes{grid-template-columns:1fr}#results .choices button{padding:5px 8px}}
+@media(max-width:600px){nav{flex-wrap:wrap;padding:12px 0;gap:8px}.menu{flex-wrap:wrap;justify-content:start}.menu a{font-size:.89rem}#results .durations{grid-template-columns:1fr}}
 </style></head>
-<body><header><nav class="wrap"><div class="brand"><svg width="25" height="27" viewBox="0 0 26 28" fill="none" stroke="#dafa9c" stroke-width="2.3"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="23" r="3"/><circle cx="20" cy="7" r="3"/><path d="M6 8v12m0-1C6 12 20 19 20 10"/></svg>RepoPilot</div><div class="menu"><strong>仓库核查</strong><a href="#glm" id="show-glm">模型实录</a><a href="/demo">模拟执行 #42</a><a href="https://github.com/MeandmySandcastle/repopilot" target="_blank" rel="noopener">GitHub</a></div></nav></header>
+<body><header><nav class="wrap"><div class="brand"><svg width="25" height="27" viewBox="0 0 26 28" fill="none" stroke="#dafa9c" stroke-width="2.3"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="23" r="3"/><circle cx="20" cy="7" r="3"/><path d="M6 8v12m0-1C6 12 20 19 20 10"/></svg>RepoPilot</div><div class="menu"><a href="#results" class="link">评测与审批</a><a href="#glm" id="show-glm">模型实录</a><a href="/demo">模拟执行 #42</a><a href="https://github.com/MeandmySandcastle/repopilot" target="_blank" rel="noopener">GitHub</a></div></nav></header>
 <main class="wrap">
 <div class="stamp"><span id="source" role="status">正在核对 GitHub 公开记录…</span><button id="reload">重新核对</button></div>
 <p id="notice">只读访问公开仓库。核查规则生成回复草稿，页面不会发布评论。</p>
@@ -46,6 +64,20 @@ article{padding:30px 34px;min-width:0}#repo{color:var(--soft);font-size:.9rem;ov
  <small>GLM-5.3-Flash · 1 次只读调用 · 1,726 Token · 3.71 s</small>
  <p>The configured Node.js version is 24, per the YAML line: node-version: 24 (under actions/setup-node@v4 with cache: npm).</p><a class="ref" target="_blank" rel="noopener" href="https://github.com/MeandmySandcastle/repopilot/blob/c8e78c0398d09d4d36aedbed10873d3967b8da6b/.github/workflows/ci.yml">c8e78c0 · ci.yml</a><blockquote>node-version: 24</blockquote></section><div class="row"><span>历史记录 · 引文已逐字核对 · 不调用实时模型</span><a class="link" target="_blank" rel="noopener" href="https://github.com/MeandmySandcastle/repopilot/blob/main/artifacts/public-review.json">原始记录</a></div></details>
 </article></div>
+<section id="results" aria-labelledby="results-title">
+<div class="row"><h2 id="results-title">评测与审批回放</h2><a class="link" href="https://github.com/MeandmySandcastle/repopilot/blob/main/docs/expanded-review.md" target="_blank" rel="noopener">实验方法与复现命令</a></div>
+<div class="panes">
+<div><h3>GLM-5.3-Flash · 50 题双轮对照</h3>
+<p class="sub">真实模型读取合成仓库快照。固定 20 道文件题、16 道 CI 题和 14 道缺证据题，比较两版提示词。</p>
+<div class="choices" id="rounds" aria-label="评测轮次"><button>两轮合计</button><button>第一轮</button><button>第二轮</button></div>
+<table><thead><tr><th>指标</th><th>原提示</th><th>候选</th></tr></thead><tbody id="score-body" aria-live="polite"></tbody></table>
+<p id="trial-note" class="sub"></p>
+<a class="link" href="https://github.com/MeandmySandcastle/repopilot/blob/main/docs/expanded-results.json" target="_blank" rel="noopener">查看 200 次逐题结果</a></div>
+<div><h3>从 Webhook 到投递回执</h3><p class="sub">以下是本地 Worker 的四次测试记录，审批由脚本模拟。切换结果可查看各段用时，不会向 GitHub 发出写请求。</p>
+<div class="choices" id="reviews" aria-label="审批结果"><button>直接批准</button><button>修改后批准</button><button>拒绝</button><button>人工接管</button></div>
+<div id="outcome" aria-live="polite"></div><div class="durations" id="stages"></div>
+<p class="sub">未执行的阶段显示为“—”。测试中的审核用时不代表实际人工处理速度。</p>
+<a class="link" target="_blank" rel="noopener" href="https://github.com/MeandmySandcastle/repopilot/blob/main/artifacts/feedback-example.json">查看分段记录</a></div></div></section>
 <details id="history" hidden><summary>查看上一版记录</summary><p id="before"></p></details>
 <footer><span id="saved"></span><a href="/demo" class="link">体验分析、审批与模拟投递</a></footer>
 </main><script>
@@ -88,6 +120,35 @@ async function load(){
  }catch{by('source').textContent='读取失败，请稍后重试。';if(!payload)by('title').textContent='暂时无法获取仓库数据'}
  finally{by('reload').disabled=false}
 }
+
+(function(){
+ const scores=[[[72,100,82,5728,220233,92],[95,100,98,5127,235093,99]],[[38,50,42,5653,109867,46],[47,50,48,4954,117365,50]],[[34,50,40,5853,110366,46],[48,50,50,6891,117728,49]]], reviews=[{"feedback":"approved_direct","versions":1,"stagesMs":[2,25,928,24,10,17,1],"delivery":"delivered","attempts":1,"totalMs":1007},{"feedback":"rejected","versions":1,"stagesMs":[1,20,876,21,8,null,null],"delivery":null,"attempts":0,"totalMs":null},{"feedback":"taken_over","versions":1,"stagesMs":[1,19,866,21,9,null,null],"delivery":null,"attempts":0,"totalMs":null},{"feedback":"approved_edited","versions":2,"stagesMs":[1,18,899,23,48,35,1],"delivery":"delivered","attempts":1,"totalMs":1025}];
+ function options(id,render){
+  const list=Array.from(by(id).querySelectorAll('button'));
+  function pick(i){list.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));render(i)}
+  list.forEach((b,i)=>b.onclick=()=>pick(i));pick(0)
+ }
+ options('rounds',i=>{
+  const pair=scores[i],root=by('score-body');root.replaceChildren();
+  for(const [label,fmt] of [
+   ['任务通过',r=>r[0]+' / '+r[1]],['首步命中来源',r=>r[5]+' / '+r[1]],['草稿结构合规',r=>r[2]+' / '+r[1]],
+   ['分析 P95',r=>(r[3]/1000).toFixed(3)+' s'],['总 Token',r=>r[4].toLocaleString('en-US')]]){
+   const tr=document.createElement('tr');for(const t of [label,...pair.map(fmt)]){const cell=document.createElement('td');cell.textContent=t;tr.append(cell)}root.append(tr);
+  }
+  by('trial-note').textContent=['两轮都通过的题目从 30 道增至 45 道。总 Token 增加 6.7%，分析耗时不包含审批和发布。','候选有两次缺少回复字段，一次在缺证据时仍给出引文。','候选通过 48 道，分析 P95 却多了 1.038 秒。两题未满足缺证据返回规则。'][i];
+ });
+ options('reviews',i=>{
+  const sample=reviews.find(t=>t.feedback===['approved_direct','approved_edited','rejected','taken_over'][i]);
+  by('outcome').textContent=['原稿获批，模拟发布一次并保存回执。','旧版本失效，新正文重新获批后模拟发布一次。','提案被拒绝，没有创建投递任务。','由维护者接手，不再自动投递该提案。'][i];
+  const root=by('stages');root.replaceChildren();
+  ['验签与建单','进入分析前','分析至草稿','生成提案','审批等待','投递排队','领取至回执','总耗时'].forEach((name,j)=>{
+    const v=j===7?sample.totalMs:sample.stagesMs[j],line=document.createElement('div'),val=document.createElement('em');
+    line.append(name);val.textContent=v==null?'—':v+' ms';line.append(val);root.append(line)
+  });
+ });
+ if(location.hash==='#results')by('results').scrollIntoView();
+})();
+
 by('show-glm').onclick=()=>{by('glm').open=true};by('reload').onclick=load;
  if(location.hash==='#glm'){key='pr';by('glm').open=true}
  draw();load().then(()=>{if(location.hash==='#glm')by('glm').scrollIntoView({block:'center'})});

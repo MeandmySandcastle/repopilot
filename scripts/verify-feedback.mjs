@@ -1,6 +1,6 @@
 import { unstable_dev } from "wrangler";
 import { randomUUID, createHmac } from "node:crypto";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import assert from "node:assert/strict";
@@ -45,6 +45,17 @@ try {
   assert.equal((await api('/metrics/feedback')).takeoverRate,null);
   const unauth = await worker.fetch('/v1/repositories/demo/repopilot/metrics/feedback');
   assert.notEqual(unauth.status,200);
+  const samples = [];
+  async function capture(url) {
+    const t = await api(url);
+    const a = t.actions.at(-1);
+    samples.push({
+      feedback:a.feedback, versions:t.actions.length,
+      stagesMs:[t.admissionMs,t.queueMs,t.analysisThroughDraftMs,a.draftToProposalMs,a.reviewMs,
+        a.dispatchWaitMs,a.dispatchThroughReceiptMs],
+      delivery:a.delivery, attempts:a.attempts.length, totalMs:a.endToEndMs
+    });
+  }
   let last;
   for (const choice of ['approve','deny','takeover','edit']) {
     const ref=randomUUID(), id=await ingest(ref), ticket='/tickets/'+id;
@@ -73,6 +84,7 @@ try {
       assert.equal(d.outbox,null);
       await decide(p,'approve',409);
       assert.equal((await api(url)).actions[0].endToEndMs,null);
+      await capture(url);
       continue;
     }
     assert.equal(JSON.parse(d.outbox.payload_json).body,p.action.body);
@@ -93,6 +105,7 @@ try {
     for(const v of [t.admissionMs,t.queueMs,t.analysisThroughDraftMs,action.reviewMs,action.dispatchWaitMs,action.endToEndMs,action.attempts[0].attemptMs])
       assert.ok(Number.isFinite(v)&&v>=0,JSON.stringify(t));
     assert.equal(action.endToEndMs,t.admissionMs+t.queueMs+t.analysisThroughDraftMs+action.draftToProposalMs+action.reviewMs+action.dispatchWaitMs+action.dispatchThroughReceiptMs);
+    await capture(url);
     last={url,action};
   }
   await boot();
@@ -100,6 +113,9 @@ try {
   const m=await api('/metrics/feedback');
   assert.deepEqual(m.decisions,{approved_direct:1,approved_edited:1,rejected:1,taken_over:1});
   assert.equal(m.tickets,4);assert.equal(m.unresolved,0);assert.equal(m.takeoverRate,0.25);
+  if (process.argv.includes('--capture')) {
+    await writeFile('artifacts/feedback-example.json', JSON.stringify({mode:'local-demo / fixture',samples},null,2)+'\n');
+  }
   console.log('Local fixture only. All four outcomes, receipt timing, deduplication and restart verified.');
 } finally {
   await worker?.stop();

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/MeandmySandcastle/repopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/MeandmySandcastle/repopilot/actions/workflows/ci.yml)
 
-[50 题双轮评测、四类审批反馈与交付时间线](docs/expanded-review.md) · [逐题结果](docs/expanded-results.json)
+[在线查看评测与审批回放](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/#results) · [50 题双轮评测、四类审批反馈与交付时间线](docs/expanded-review.md) · [逐题结果](docs/expanded-results.json)
 
 公开代码：<https://github.com/MeandmySandcastle/repopilot>  
 公开仓库只读核查 [打开 RepoPilot](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/)
