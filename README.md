@@ -14,7 +14,7 @@ RepoPilot 根据 GitHub Issue 中的请求排查问题，引用仓库文件与 C
 
 如果 GitHub 已经保存了评论，但本地没有收到响应，直接重试可能给用户发两条评论。RepoPilot 在重试时先查远端标记，已完成的任务则直接复用本地回执。[阅读投递机制与故障测试](docs/outbox-recovery.md)
 
-[![RepoPilot 公开仓库核查与评论原文](artifacts/repopilot-console.png)](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/)
+[![RepoPilot 公开仓库核查与评论原文](artifacts/repopilot-console.jpg)](https://repopilot-console-yh.ripplingeagle16.chatgpt.site/)
 
 首页读取 [沙箱 Issue #1](https://github.com/MeandmySandcastle/repopilot-sandbox/issues/1) 的评论、[PR #2](https://github.com/MeandmySandcastle/repopilot-sandbox/pull/2) 的变更清单和主仓库最近三次 main 工作流。点击证据行可以对照 GitHub 原文。回复由规则生成，访客无写入权限。公开站用 R2 保存最近两个不同的核查快照，五分钟内复用。GitHub 不可用时明确标注旧记录或随版本保存的快照。读取上限为 100 条评论、20 个变更文件，标记相同只是排查线索。公开站仅保存筛选后的公开元数据和标记摘要。
 

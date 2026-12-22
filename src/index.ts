@@ -1,3 +1,4 @@
+import { DESIGN_FONT_CSS } from "./design-font";
 import { ticketTimeline, feedbackSummary } from "./timeline";
 import { publicAudit } from "./public-audit";
 import { AUDIT_HTML } from "./audit-page";
@@ -993,6 +994,7 @@ export class RepositoryAgent extends DurableObject<Env> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/assets/repopilot-font.css") return new Response(DESIGN_FONT_CSS, {headers: {"Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=86400"}});
 
     if (request.method === "GET" && url.pathname === "/demo/api/audit") {
       return publicAudit(env.BUCKET);
